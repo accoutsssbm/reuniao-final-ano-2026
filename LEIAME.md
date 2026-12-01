@@ -22,3 +22,7 @@ Na primeira abertura, o painel grava o conteúdo inicial na planilha. Depois dis
 
 ## Se precisar mudar o script
 Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar. O URL continua o mesmo.
+
+## Sons da premiação
+`audio/rufar.mp3` toca em loop no slide de destaque até o clique que revela o vencedor; `audio/aplausos.mp3` toca nessa revelação. Para trocar, substitua os arquivos mantendo os nomes.
+Origem (Wikimedia Commons): "Drum Roll - Concert Band - United States Air Force Band" (domínio público) e "Sound Effects - Applause after a concert" (CC0), recortados.
