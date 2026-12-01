@@ -676,18 +676,22 @@ function fitShow() { const st = $('#showstage'); if (!$('#show').classList.conta
 /* som da premiação: rufar de tambor antes de revelar e aplausos na revelação (gravações em audio/) */
 const SOM = { rufar: new Audio('audio/rufar.mp3'), aplausos: new Audio('audio/aplausos.mp3') };
 SOM.rufar.loop = true; Object.values(SOM).forEach(a => { a.preload = 'auto'; });
-function tocar(a) { a.pause(); a.currentTime = 0; a.volume = 1; a.play().catch(() => { }); }
-function parar(a) { a.pause(); a.currentTime = 0; }
-function pararSom() { parar(SOM.rufar); }
-function suspense() { parar(SOM.aplausos); tocar(SOM.rufar); }
-function aplausos() { parar(SOM.rufar); tocar(SOM.aplausos); }
+/* muda o volume aos poucos; ao chegar a zero, pausa e volta ao início */
+function fade(a, alvo, ms) {
+  clearInterval(a._f); const ini = a.volume, t0 = Date.now(), sobe = alvo > ini;
+  a._f = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, ini + (alvo - ini) * (sobe ? p * p : p)));
+    if (p >= 1) { clearInterval(a._f); if (alvo === 0) { a.pause(); a.currentTime = 0; } } }, 40);
+}
+function iniciar(a, vol) { clearInterval(a._f); a.pause(); a.currentTime = 0; a.volume = vol; a.play().catch(() => { }); }
+function suspense() { fade(SOM.aplausos, 0, 2500); iniciar(SOM.rufar, .05); fade(SOM.rufar, 1, 9000); }
+function aplausos() { fade(SOM.rufar, 0, 300); iniciar(SOM.aplausos, 1); }
+function pararSom(rapido) { fade(SOM.rufar, 0, rapido ? 400 : 800); fade(SOM.aplausos, 0, rapido ? 400 : 2500); }
 let somKey = '';
 function somShow(s) {
   const on = $('#show').classList.contains('on');
   const key = s && on && s.tipo === 'premio' ? s.id + (reveal[s.id] ? ':r' : ':s') : '';
-  if (!on) parar(SOM.aplausos);
   if (key === somKey) return; const antes = somKey; somKey = key;
-  if (!key) return pararSom();
+  if (!key) return pararSom(!on);
   if (key.endsWith(':s')) suspense(); else if (antes === s.id + ':s') aplausos(); else pararSom();
 }
 function drawShow() { const L = sorted(); const s = L[si]; $('#showstage').innerHTML = s ? slideHTML(s, !!reveal[s.id] || !['quem', 'premio'].includes(s.tipo)) : ''; $('#shownum').textContent = `${si + 1} / ${L.length}`; fitShow(); somShow(s); }
