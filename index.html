@@ -673,33 +673,22 @@ $('#paldlg').addEventListener('input', e => { const k = e.target.dataset.pk; if 
 /* tela cheia */
 let si = 0;
 function fitShow() { const st = $('#showstage'); if (!$('#show').classList.contains('on')) return; const k = Math.min(innerWidth / 1600, innerHeight / 900); st.style.transform = `translate(${(innerWidth - 1600 * k) / 2}px,${(innerHeight - 900 * k) / 2}px) scale(${k})`; }
-/* som da premiação: suspense antes de revelar, aplausos na revelação (gerado no navegador, sem arquivos) */
-let actx = null, somKey = '', suspT = null, suspG = null;
-function ac() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } } if (actx.state === 'suspended') actx.resume(); return actx; }
-function ruido(c, seg) { const b = c.createBuffer(1, Math.floor(c.sampleRate * seg), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
-function pararSom(fade) { const c = actx; clearInterval(suspT); suspT = null; if (suspG && c) { const g = suspG; g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0, c.currentTime + (fade || .4)); setTimeout(() => { try { g.disconnect(); } catch { } }, (fade || .4) * 1000 + 200); } suspG = null; }
-function suspense() {
-  const c = ac(); if (!c) return; pararSom(.1);
-  const g = c.createGain(), t0 = c.currentTime; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.35, t0 + 1); g.gain.linearRampToValueAtTime(.9, t0 + 14); g.connect(c.destination); suspG = g;
-  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220; const dg = c.createGain(); dg.gain.value = .22; lp.connect(dg); dg.connect(g);
-  [55, 55.6, 82.4].forEach(f => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(t0); });
-  const nb = ruido(c, .2), bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .7; bp.connect(g);
-  let prox = t0 + .05;
-  const agenda = () => { while (prox < c.currentTime + .25) { const s = c.createBufferSource(), e = c.createGain(); s.buffer = nb; e.gain.setValueAtTime(.5 + Math.random() * .25, prox); e.gain.exponentialRampToValueAtTime(.001, prox + .06); s.connect(e); e.connect(bp); s.start(prox); s.stop(prox + .08); prox += .045 + Math.random() * .01; } };
-  agenda(); suspT = setInterval(agenda, 100);
-}
-function aplausos() {
-  const c = ac(); if (!c) return; pararSom(.15);
-  const t0 = c.currentTime, sr = c.sampleRate, dur = 7, b = c.createBuffer(2, sr * dur, sr);
-  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let k = 0; k < 2600; k++) { const t = Math.pow(Math.random(), 1.6) * (dur - .1), p = Math.floor(t * sr), a = (.25 + Math.random() * .5) * Math.min(1, t * 4) * Math.max(0, 1 - Math.max(0, t - 3.5) / 3.4), len = Math.floor(sr * (.008 + Math.random() * .012)); for (let i = 0; i < len && p + i < d.length; i++) d[p + i] += (Math.random() * 2 - 1) * a * Math.exp(-i / (len / 4)); } }
-  const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = .5; const g = c.createGain(); g.gain.value = .5; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0);
-  const cs = c.createBufferSource(); cs.buffer = ruido(c, 2.5); const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5000; const cg = c.createGain(); cg.gain.setValueAtTime(.45, t0); cg.gain.exponentialRampToValueAtTime(.001, t0 + 2.4); cs.connect(hp); hp.connect(cg); cg.connect(c.destination); cs.start(t0);
-}
+/* som da premiação: rufar de tambor antes de revelar e aplausos na revelação (gravações em audio/) */
+const SOM = { rufar: new Audio('audio/rufar.mp3'), aplausos: new Audio('audio/aplausos.mp3') };
+SOM.rufar.loop = true; Object.values(SOM).forEach(a => { a.preload = 'auto'; });
+function tocar(a) { a.pause(); a.currentTime = 0; a.volume = 1; a.play().catch(() => { }); }
+function parar(a) { a.pause(); a.currentTime = 0; }
+function pararSom() { parar(SOM.rufar); }
+function suspense() { parar(SOM.aplausos); tocar(SOM.rufar); }
+function aplausos() { parar(SOM.rufar); tocar(SOM.aplausos); }
+let somKey = '';
 function somShow(s) {
-  const key = s && $('#show').classList.contains('on') && s.tipo === 'premio' ? s.id + (reveal[s.id] ? ':r' : ':s') : '';
+  const on = $('#show').classList.contains('on');
+  const key = s && on && s.tipo === 'premio' ? s.id + (reveal[s.id] ? ':r' : ':s') : '';
+  if (!on) parar(SOM.aplausos);
   if (key === somKey) return; const antes = somKey; somKey = key;
-  if (!key) return pararSom(.4);
-  if (key.endsWith(':s')) suspense(); else if (antes === s.id + ':s') aplausos(); else pararSom(.4);
+  if (!key) return pararSom();
+  if (key.endsWith(':s')) suspense(); else if (antes === s.id + ':s') aplausos(); else pararSom();
 }
 function drawShow() { const L = sorted(); const s = L[si]; $('#showstage').innerHTML = s ? slideHTML(s, !!reveal[s.id] || !['quem', 'premio'].includes(s.tipo)) : ''; $('#shownum').textContent = `${si + 1} / ${L.length}`; fitShow(); somShow(s); }
 function step(d) { const L = sorted(); const s = L[si]; if (d > 0 && s && ['quem', 'premio'].includes(s.tipo) && !reveal[s.id]) { reveal[s.id] = 1; drawShow(); return; } si = Math.max(0, Math.min(L.length - 1, si + d)); drawShow(); }
