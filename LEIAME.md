@@ -1,0 +1,24 @@
+# Painel da Reunião de Final de Ano 2026
+
+Página: `index.html` (GitHub Pages). Dados: Planilha Google, pelo script `Code.gs`.
+
+## 1. Planilha e script (uma vez)
+1. No Google Drive, crie uma planilha em branco chamada "Painel Reunião 2026 - dados".
+2. Menu Extensões > Apps Script. Apague o conteúdo de `Código.gs` e cole todo o `Code.gs` deste repositório. Salve.
+3. Implantar > Nova implantação > engrenagem > App da Web.
+   - Executar como: Eu
+   - Quem pode acessar: Qualquer pessoa
+4. Clique em Implantar e autorize com a sua conta Google (aviso "app não verificado": Avançado > Acessar).
+5. Copie o URL do App da Web (termina em `/exec`).
+
+## 2. Repositório no GitHub
+1. Crie um repositório público, por exemplo `reuniao-final-ano-2026`.
+2. Add file > Upload files: envie `index.html`, `config.js`, `robots.txt` e a pasta `img`.
+3. Edite `config.js` no próprio GitHub e cole o URL do passo 1.5 entre as aspas. Commit.
+4. Settings > Pages > Source: Deploy from a branch > `main` / `(root)` > Save.
+5. Em 1 a 2 minutos o painel fica em `https://SEU-USUARIO.github.io/reuniao-final-ano-2026/`.
+
+Na primeira abertura, o painel grava o conteúdo inicial na planilha. Depois disso, tudo que alguém editar é salvo sozinho e aparece para os outros em até 20 segundos.
+
+## Se precisar mudar o script
+Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar. O URL continua o mesmo.

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Reunião Final de Ano 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel de trabalho da comissão, direto e operacional
+   IDEA: o "farol" gerencial Sotreq, um quadro de controle com faixa amarela e grafite
+   PICTURE: a contagem regressiva até 11/12 e a linha do tempo dos prazos
+   COLOUR and TYPE: amarelo Sotreq #FFCD11, grafite, branco; Barlow Condensed nos títulos, Inter no texto
+   LAYOUT: cabeçalho grafite com abas; cada aba é uma ferramenta que abre pronta para uso */
+:root{color-scheme:light dark;--y:#FFCD11;--k:#141414;--g:#4D4D4D;
+--bg:light-dark(#F4F4F1,#121212);--card:light-dark(#FFFFFF,#1C1C1C);--ink:light-dark(#151515,#EDEDEA);--mut:light-dark(#5E5E5A,#A9A9A3);--line:light-dark(#DEDDD6,#33332F);--soft:light-dark(#F0EFEA,#242421)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #C79A00;outline-offset:2px}
+.top{background:var(--k);color:#fff;border-bottom:5px solid var(--y)}
+.topin{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 0;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center}
+.brand img{height:40px;display:block}
+.brand h1{margin:0;font:800 clamp(24px,3vw,34px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.brand p{margin:2px 0 0;color:#cfcfc8;font-size:13px}
+.count{display:flex;gap:10px;align-items:baseline;padding-bottom:12px}
+.count b{font:800 46px/1 'Barlow Condensed',sans-serif;color:var(--y)}
+.count span{color:#d8d8d0;font-size:14px;line-height:1.2}
+.tabs{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px);display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#d8d8d0;text-decoration:none;padding:12px 18px 10px;font-weight:600;border-radius:8px 8px 0 0}
+.tabs a[aria-current=page]{background:var(--y);color:var(--k)}
+.tabs a:hover{color:#fff}.tabs a[aria-current=page]:hover{color:var(--k)}
+.note{max-width:1320px;margin:10px auto 0;padding:0 max(3vw,16px);font-size:13px;color:var(--mut)}
+.note:empty{display:none}
+main{max-width:1320px;margin:0 auto;padding:22px max(3vw,16px) 60px}
+section[hidden]{display:none}
+h2{font:700 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:8px;font-weight:600;min-height:40px}
+.btn:hover{border-color:var(--mut)}
+.btn.y{background:var(--y);border-color:var(--y);color:#141414}
+.btn.k{background:var(--k);border-color:var(--k);color:#fff}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.savebar{background:var(--card);border-bottom:1px solid var(--line)}
+.sbin{max-width:1320px;margin:0 auto;padding:9px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sp{flex:1}.sstat{font-weight:600;font-size:14px}.sstat.erro{color:#B33A1E}.sstat.ok{color:#2E7D3B}.sstat.ing{color:#8A6A00}.sstat.local{color:var(--mut)}
+.who{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.who input{border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:var(--bg);color:var(--ink);font-size:15px;width:200px}
+/* plano */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:800 40px/1 'Barlow Condensed',sans-serif}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.hot{background:var(--k);color:#fff;border-color:var(--k)}.kpi.hot b{color:var(--y)}.kpi.hot span{color:#cfcfc8}
+.kpi.bad b{color:#C4321B}
+.bar{height:8px;background:var(--soft);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y)}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.tlg{display:grid;grid-template-columns:repeat(11,minmax(84px,1fr));gap:6px;min-width:940px}
+.day{border-radius:8px;padding:8px;background:var(--soft);min-height:118px;font-size:12px}
+.day h4{margin:0 0 6px;font:700 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.day.today{outline:2px solid #C79A00}
+.day.party{background:var(--y);color:#141414}
+.day.past{opacity:.6}
+.chip{display:block;border-radius:5px;padding:3px 6px;margin-top:4px;background:var(--card);border-left:4px solid var(--g);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.feito{border-left-color:#2E8540;text-decoration:line-through;opacity:.7}
+.chip.andamento{border-left-color:#C79A00}
+.chip.late{border-left-color:#C4321B}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fchip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;font-size:13px;min-height:34px}
+.fchip[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;background:var(--k);color:#fff;padding:9px 8px}
+.tbl td{border-top:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tbl tr.late td:first-child{box-shadow:inset 4px 0 #C4321B}
+.tbl tr.feito td{opacity:.62}
+.tbl input,.tbl select{width:100%;border:1px solid transparent;background:transparent;padding:6px;border-radius:6px;font-size:14px}
+.tbl input:hover,.tbl select:hover,.tbl input:focus,.tbl select:focus{border-color:var(--line);background:var(--bg)}
+.st{font-weight:600}.st.feito{color:#2E8540}.st.andamento{color:#9A7400}.st.afazer{color:var(--ink)}.st.bloqueado{color:#C4321B}
+.del{border:0;background:transparent;color:var(--mut);font-size:18px;min-width:36px;min-height:36px;border-radius:6px}
+.del:hover{background:var(--soft);color:#C4321B}
+.del.arm{background:#C4321B;color:#fff;font-size:12px}
+.grp{font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;background:var(--soft)!important;color:var(--ink)!important;letter-spacing:.4px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr 1fr;padding:8px}.tbl td{border:0;padding:2px}.tbl td.t{grid-column:1/-1}.tbl td.n{grid-column:1/-1}}
+/* proposta */
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:900px;margin:0 auto;overflow:hidden}
+.dochead{background:var(--k);color:#fff;padding:26px 34px;border-bottom:6px solid var(--y)}
+.dochead h3{margin:0;font:800 38px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.dochead p{margin:6px 0 0;color:#cfcfc8}
+.sec{padding:22px 34px;border-top:1px solid var(--line);position:relative}
+.sec h3{margin:0 0 10px;font:700 17px/1.3 Inter,sans-serif;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.sec h3 .n{background:var(--y);color:#141414;padding:1px 8px;border-radius:4px}
+.sec p{margin:0 0 10px;text-align:justify;text-indent:1.25cm;line-height:1.65}
+.sec ul{margin:0 0 10px 1.25cm;padding:0}
+.sec .ed{position:absolute;right:20px;top:18px}
+.sec textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);line-height:1.55}
+.sec input.tt{width:100%;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--bg)}
+.ctbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px}
+.ctbl th{background:var(--k);color:#fff;text-align:left;padding:6px}
+.ctbl td{border:1px solid var(--line);padding:0}
+.ctbl input{width:100%;border:0;padding:6px;background:transparent}
+.cap{text-align:center;font-size:12px;color:var(--mut);margin:4px 0 0}
+/* flyer */
+.fly{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.flyprev{background:var(--soft);border-radius:12px;padding:16px;position:sticky;top:10px}
+.flybox{width:100%;overflow:hidden;position:relative}
+.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.form h4{margin:8px 0 0;font:700 16px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.form label{display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
+.form input,.form textarea,.form select{border:1px solid var(--line);border-radius:7px;padding:8px;background:var(--bg);font-size:15px;color:var(--ink);font-weight:400}
+.form textarea{min-height:64px;resize:vertical}
+.it{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:72px 1fr auto;gap:6px}
+.it .w{grid-column:1/-1;display:grid;grid-template-columns:1fr 120px;gap:6px}
+.imgf{display:flex;gap:8px;align-items:center}
+.imgf img{width:64px;height:44px;object-fit:contain;border-radius:6px;background:var(--soft)}
+@media(max-width:980px){.fly{grid-template-columns:1fr}.flyprev{position:static}}
+/* deck */
+.deckbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.deck{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:14px;align-items:start}
+.thumbs{display:grid;gap:8px;max-height:78vh;overflow:auto;padding-right:4px}
+.th{border:2px solid transparent;border-radius:8px;background:var(--card);padding:4px;text-align:left;width:100%}
+.th[aria-current=true]{border-color:#C79A00}
+.th small{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--mut);padding:3px 2px 0}
+.th .tw{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:4px;background:#fff}
+.stagewrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff}
+.scaler{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.insp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:9px;max-height:78vh;overflow:auto}
+.insp label{display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
+.insp input,.insp textarea,.insp select{border:1px solid var(--line);border-radius:7px;padding:7px;background:var(--bg);font-size:14px;color:var(--ink);font-weight:400}
+.insp textarea{min-height:90px;resize:vertical}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--soft);font-weight:600}
+.badge.ok{background:#DDEFD9;color:#1F5F2B}.badge.pend{background:#FFF0B8;color:#6B5200}
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pal label{display:flex;gap:6px;align-items:center;font-size:12px}
+.pal input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.pre{display:flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--card);align-items:center;font-size:12px;min-height:34px}
+.pre i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:1180px){.deck{grid-template-columns:150px minmax(0,1fr)}.insp{grid-column:1/-1;max-height:none}}
+@media(max-width:700px){.deck{grid-template-columns:1fr}.thumbs{grid-auto-flow:column;grid-auto-columns:150px;max-height:none;overflow-x:auto}}
+dialog{border:0;border-radius:12px;padding:20px;max-width:560px;width:92vw;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+/* apresentação em tela cheia */
+#show{position:fixed;inset:0;background:#000;z-index:50;display:none}
+#show.on{display:block}
+#show .scaler{transition:none}
+#show .hud{position:absolute;right:14px;bottom:12px;color:#aaa;font-size:13px;display:flex;gap:8px;align-items:center;opacity:.25}
+#show .hud:hover{opacity:1}
+#show .hud button{background:#222;color:#eee;border:1px solid #444;border-radius:6px;min-height:34px;padding:4px 10px}
+/* ===== slides (palco 1600x900) ===== */
+.sl{position:absolute;inset:0;background:var(--sb);color:var(--st);font-family:Inter,sans-serif;overflow:hidden}
+.sl .bars{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--sm)}
+.sl .bars:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:var(--sp)}
+.sl .logo{position:absolute;right:40px;top:26px;height:44px}
+.sl .ttl{position:absolute;left:90px;top:34px;right:300px;font:300 54px/1.1 Inter,sans-serif;color:var(--sk)}
+.sl .tag{display:inline-block;background:var(--sp);color:var(--spt);font:700 18px/1 Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:8px 14px}
+.sl .body{position:absolute;left:90px;right:60px;top:140px;bottom:56px}
+.sl .foot{position:absolute;left:90px;bottom:18px;font-size:16px;color:var(--sm)}
+.sl .pnl{background:var(--sl);border-radius:16px;padding:26px 30px;position:relative}
+.sl .pnl .tag{position:absolute;left:24px;top:-17px}
+.sl ul.bl{margin:0;padding:0;list-style:none;display:grid;gap:14px;font-size:28px;line-height:1.3}
+.sl ul.bl li{padding-left:34px;position:relative}
+.sl ul.bl li:before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;background:var(--sp);border-radius:3px}
+.sl .ph{background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 14px,rgba(0,0,0,.09) 14px 28px);display:grid;place-items:center;color:var(--sm);font-size:22px;text-align:center}
+.sl img.cov{width:100%;height:100%;object-fit:cover;display:block}
+.sl .disp{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.92}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand"><img id="toplogo" alt="Sotreq CAT" src=""><div><h1>Reunião de Final de Ano 2026</h1><p id="evline">11/12/2026 · Hotel Vale dos Carajás · 8h às 13h30</p></div></div>
+    <div class="count" aria-live="polite"><b id="cd">–</b><span id="cdl">dias para<br>a festa</span></div>
+  </div>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#plano" data-t="plano">Plano de ação</a>
+    <a href="#proposta" data-t="proposta">Proposta</a>
+    <a href="#flyer" data-t="flyer">Flyer</a>
+    <a href="#apresentacao" data-t="apresentacao">Apresentação</a>
+  </nav>
+</header>
+<div class="savebar"><div class="sbin"><span id="sstat" class="sstat"></span><span class="sp"></span><label class="who">Seu nome <input id="quem" autocomplete="name" placeholder="para registrar quem editou"></label></div></div>
+<p class="note" id="note"></p>
+<main>
+  <section id="v-plano">
+    <h2>Plano de ação</h2>
+    <p class="sub">O que está feito, o que falta e os prazos até a festa. Clique em qualquer campo para editar; tudo é salvo automaticamente na planilha.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="tl"><div class="tlg" id="tl"></div></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <div class="filters" id="fresp"></div>
+      <div class="row"><select class="btn sm" id="fst" aria-label="Filtrar status"><option value="">Todos os status</option><option value="pendentes">Somente pendentes</option><option value="afazer">A fazer</option><option value="andamento">Em andamento</option><option value="bloqueado">Bloqueado</option><option value="feito">Feito</option></select><button class="btn y sm" id="addt">+ Nova ação</button></div>
+    </div>
+    <table class="tbl" id="tt"><thead><tr><th style="width:36%">Ação</th><th>Responsável</th><th style="width:140px">Prazo</th><th style="width:140px">Status</th><th>Observação</th><th style="width:44px"></th></tr></thead><tbody></tbody></table>
+    <datalist id="pessoas"></datalist>
+  </section>
+
+  <section id="v-proposta" hidden>
+    <h2>Proposta de programação</h2>
+    <p class="sub">Texto da proposta validada com a comissão. Use “Editar” em cada seção; o cronograma é editado direto na tabela.</p>
+    <div class="doc" id="doc"></div>
+  </section>
+
+  <section id="v-flyer" hidden>
+    <h2>Flyer do roteiro</h2>
+    <p class="sub">Edite textos, horários e fotos à direita. O flyer é atualizado na hora e pode ser baixado em PNG.</p>
+    <div class="fly"><div class="flyprev"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Pré-visualização</b><button class="btn y sm" id="flypng">Baixar PNG</button></div><div class="flybox" id="flybox"></div></div><div class="form" id="flyform"></div></div>
+  </section>
+
+  <section id="v-apresentacao" hidden>
+    <h2>Apresentação</h2>
+    <p class="sub">Modelo no padrão do Farol Sotreq, cobrindo todo o roteiro. Selecione um slide para editar à direita. Cada slide mostra quem deve preencher.</p>
+    <div class="deckbar">
+      <button class="btn k" id="present">▶ Apresentar em tela cheia</button>
+      <button class="btn" id="presentHere">▶ A partir deste slide</button>
+      <select class="btn" id="addtype" aria-label="Tipo de slide novo"></select>
+      <button class="btn" id="addslide">+ Adicionar slide</button>
+      <button class="btn" id="dup">Duplicar</button>
+      <button class="btn" id="up" aria-label="Mover para cima">↑</button>
+      <button class="btn" id="down" aria-label="Mover para baixo">↓</button>
+      <button class="btn" id="delslide">Excluir</button>
+      <button class="btn" id="palbtn">Cores e logo</button>
+    </div>
+    <div class="deck"><div class="thumbs" id="thumbs"></div><div><div class="stagewrap" id="stagewrap"><div class="scaler" id="stage"></div></div><p class="cap" id="slmeta"></p></div><div class="insp" id="insp"></div></div>
+  </section>
+</main>
+
+<dialog id="paldlg"><h3 style="margin-top:0">Cores da apresentação</h3><p class="sub" style="margin-bottom:10px">Escolha uma paleta pronta ou ajuste cada cor. Vale para todos os slides.</p><div class="presets" id="presets"></div><h4>Personalizar</h4><div class="pal" id="palf"></div><h4>Logo dos slides</h4><div class="imgf" id="logof"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn y" id="palclose">Fechar</button></div></dialog>
+
+<div id="show" role="dialog" aria-label="Apresentação"><div class="scaler" id="showstage"></div><div class="hud"><span id="shownum"></span><button id="sprev">◀</button><button id="snext">▶</button><button id="sexit">Sair (Esc)</button></div></div>
+<input type="file" id="filein" accept="image/*" hidden>
+
+<script>
+{
+const SEED = {"tasks": [{"id": "t01", "ordem": 1, "titulo": "Brindes (necessaires) recebidos", "resp": "Wendel", "prazo": "2026-11-30", "status": "feito", "obs": "65 unidades"}, {"id": "t02", "ordem": 2, "titulo": "Flyer do roteiro (primeira versão)", "resp": "Vitoria", "prazo": "2026-11-30", "status": "feito", "obs": "Agora editável na aba Flyer"}, {"id": "t03", "ordem": 3, "titulo": "Revisar a proposta com a comissão", "resp": "Comissão", "prazo": "2026-12-01", "status": "feito", "obs": "Reunião de 01/12"}, {"id": "t04", "ordem": 4, "titulo": "Criar o painel e o plano de ação", "resp": "Vitoria", "prazo": "2026-12-01", "status": "feito", "obs": ""}, {"id": "t05", "ordem": 5, "titulo": "Criar o Forms: nome, foto de infância (obrigatória) e curiosidade (opcional)", "resp": "Vitoria", "prazo": "2026-12-01", "status": "afazer", "obs": "Combinado para hoje na reunião"}, {"id": "t06", "ordem": 6, "titulo": "Aplicar a logomarca nos brindes", "resp": "Wendel", "prazo": "2026-12-04", "status": "andamento", "obs": "Levados em 01/12; fornecedor entrega em 3 dias"}, {"id": "t07", "ordem": 7, "titulo": "Validar a programação com o Júlio e marcar a apresentação", "resp": "Daniela", "prazo": "2026-12-02", "status": "afazer", "obs": "Prazo sugerido; é a decisão que destrava o resto"}, {"id": "t08", "ordem": 8, "titulo": "Enviar o Forms a todos, logo após a validação", "resp": "Vitoria", "prazo": "2026-12-02", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t09", "ordem": 9, "titulo": "Relação de participantes por equipe", "resp": "Wendel", "prazo": "2026-12-03", "status": "afazer", "obs": "Prazo sugerido; base para o mapa de mesas"}, {"id": "t10", "ordem": 10, "titulo": "Foto e logo do DET para a capa e o cronograma impresso", "resp": "Wendel e Daniela", "prazo": "2026-12-03", "status": "afazer", "obs": "Logo feita pelo Roni Erisson; Daniela também vai pedir ao Cleiton"}, {"id": "t11", "ordem": 11, "titulo": "Comunicar os coordenadores: 15 min, organograma, resultados 2026, desafios 2027 e o modelo de slide", "resp": "Wendel", "prazo": "2026-12-03", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t12", "ordem": 12, "titulo": "Montar a apresentação e mostrar ao Júlio", "resp": "Vitoria", "prazo": "2026-12-03", "status": "andamento", "obs": "Modelo pronto na aba Apresentação"}, {"id": "t13", "ordem": 13, "titulo": "Distribuir o flyer aos participantes", "resp": "Vitoria", "prazo": "2026-12-03", "status": "afazer", "obs": "Somente depois da validação"}, {"id": "t14", "ordem": 14, "titulo": "Prazo para as respostas do Forms", "resp": "Participantes", "prazo": "2026-12-04", "status": "afazer", "obs": "Fim da semana; cobrar quem não respondeu"}, {"id": "t15", "ordem": 15, "titulo": "Definir se entram as premiações de Segurança e Treinamentos (avaliar brinde simples)", "resp": "Júlio e Wendel", "prazo": "2026-12-04", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t16", "ordem": 16, "titulo": "Música ao vivo (cerca de 1 h) e karaokê: levantar contato e preço", "resp": "Wendel", "prazo": "2026-12-04", "status": "afazer", "obs": "Júlio pediu para não exagerar nos custos"}, {"id": "t17", "ordem": 17, "titulo": "Definir o modelo das placas (coordenadores e Melhor Estagiário)", "resp": "Wendel e Celiane", "prazo": "2026-12-04", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t18", "ordem": 18, "titulo": "Caixas dos coordenadores", "resp": "Wendel", "prazo": "2026-12-05", "status": "andamento", "obs": "Chegada prevista para sábado, 05/12"}, {"id": "t19", "ordem": 19, "titulo": "Confirmar com o hotel o chá (cidreira ou canela) e os biscoitos do break", "resp": "Wendel", "prazo": "2026-12-05", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t20", "ordem": 20, "titulo": "Confirmar com o hotel o apoio na montagem e para afastar as mesas", "resp": "Wendel", "prazo": "2026-12-05", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t21", "ordem": 21, "titulo": "Imprimir as fotos em formato polaroid (cerca de 65)", "resp": "Wendel", "prazo": "2026-12-07", "status": "afazer", "obs": "Segunda-feira, combinado na reunião"}, {"id": "t22", "ordem": 22, "titulo": "Votação dos Destaques do Ano e do Melhor Estagiário com os coordenadores", "resp": "Wendel", "prazo": "2026-12-08", "status": "afazer", "obs": "Após o último destaque do mês (04/12); avisar no grupo que haverá prêmio de estagiário"}, {"id": "t23", "ordem": 23, "titulo": "Mapa de distribuição das pessoas nas mesas (sorteio)", "resp": "Vitoria", "prazo": "2026-12-08", "status": "afazer", "obs": "Depende da relação por equipe"}, {"id": "t24", "ordem": 24, "titulo": "Elaborar o cronograma impresso das mesas (só tópicos, dinâmicas sem nome)", "resp": "Vitoria", "prazo": "2026-12-08", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t25", "ordem": 25, "titulo": "Comprar barbante de crochê amarelo e preto", "resp": "Wendel", "prazo": "2026-12-08", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t26", "ordem": 26, "titulo": "Comprar mini grampos de madeira", "resp": "Wendel", "prazo": "2026-12-08", "status": "afazer", "obs": "Para prender a foto e o papel na plantinha"}, {"id": "t27", "ordem": 27, "titulo": "Comprar post-its ou papel e uma caneta por pessoa", "resp": "Wendel", "prazo": "2026-12-08", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t28", "ordem": 28, "titulo": "Comprar o cartão do jantar no Vale dos Karajás (ou pedir ao hotel)", "resp": "Celiane", "prazo": "2026-12-08", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t29", "ordem": 29, "titulo": "Comprar festão para a decoração", "resp": "Comissão", "prazo": "2026-12-08", "status": "afazer", "obs": "Ideia citada na reunião; confirmar quem compra"}, {"id": "t30", "ordem": 30, "titulo": "Coordenadores preenchem os slides da equipe", "resp": "Coordenadores", "prazo": "2026-12-09", "status": "afazer", "obs": "Direto na aba Apresentação"}, {"id": "t31", "ordem": 31, "titulo": "Júlio preenche os slides de resultados gerais e desafios", "resp": "Júlio", "prazo": "2026-12-09", "status": "afazer", "obs": "Direto na aba Apresentação"}, {"id": "t32", "ordem": 32, "titulo": "Capa com as fotos de infância e os nomes; slides do “Quem é quem?”", "resp": "Vitoria", "prazo": "2026-12-09", "status": "afazer", "obs": "Depende das respostas do Forms"}, {"id": "t33", "ordem": 33, "titulo": "Imprimir o cronograma das mesas", "resp": "Wendel", "prazo": "2026-12-09", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t34", "ordem": 34, "titulo": "Montar os kits das mesas: plantinha, polaroid no grampo, necessaire, cronograma, post-it e caneta", "resp": "Comissão", "prazo": "2026-12-10", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t35", "ordem": 35, "titulo": "Testar a apresentação no telão do hotel", "resp": "Vitoria", "prazo": "2026-12-10", "status": "afazer", "obs": "Prazo sugerido"}, {"id": "t36", "ordem": 36, "titulo": "Chegar mais cedo e montar as mesas", "resp": "Comissão", "prazo": "2026-12-11", "status": "afazer", "obs": "Dia da festa"}], "slides": [{"id": "sl01", "ordem": 1, "tipo": "capa", "resp": "Vitoria", "status": "pronto", "notas": "", "eyebrow": "Reunião de Final de Ano 2026", "titulo": "De onde viemos, até onde podemos chegar", "subtitulo": "Equipe do gestor Júlio Pereira", "data": "11 de dezembro de 2026 · Hotel Vale dos Carajás", "rodape": "Comissão organizadora: Daniela Guimarães, Celiane Vale, Wendel Oliveira e Vitoria Sousa", "img": "img/d11.jpg"}, {"id": "sl02", "ordem": 2, "tipo": "mural", "resp": "Vitoria", "status": "pendente", "notas": "Fica na tela enquanto as pessoas chegam. Fotos e nomes vêm do Forms.", "titulo": "De onde viemos", "subtitulo": "Cada foto é uma história que chegou até aqui.", "fotos": []}, {"id": "sl03", "ordem": 3, "tipo": "agenda", "resp": "Vitoria", "status": "pronto", "notas": "", "titulo": "Roteiro do dia", "usarCrono": true, "itens": ""}, {"id": "sl04", "ordem": 4, "tipo": "divisor", "resp": "Júlio", "status": "pronto", "notas": "", "numero": "01", "titulo": "Boas-vindas", "subtitulo": "Júlio Pereira"}, {"id": "sl05", "ordem": 5, "tipo": "topicos", "resp": "Júlio", "status": "pendente", "notas": "Júlio, ajuste as frases com as suas palavras.", "titulo": "Por que fotos de infância?", "tag": "De onde viemos", "img": "img/foto-infancia.jpg", "itens": "As fotos lembram quem cada um é e a trajetória que trouxe cada pessoa até a equipe.\nHoje ninguém procurou o lugar pelo nome: cada um se reconheceu na própria foto.\nA foto está presa à plantinha, que é o começo do que vamos fazer crescer em 2027."}, {"id": "sl06", "ordem": 6, "tipo": "divisor", "resp": "Júlio", "status": "pronto", "notas": "", "numero": "02", "titulo": "Resultados 2026", "subtitulo": "e desafios para 2027"}, {"id": "sl07", "ordem": 7, "tipo": "kpis", "resp": "Júlio", "status": "pendente", "notas": "Uma linha por indicador, no formato nome | valor | meta | comentário.", "titulo": "Resultados gerais 2026", "tag": "Indicadores", "kpis": "Nome do indicador | valor 2026 | meta | comentário\nNome do indicador | valor 2026 | meta | comentário\nNome do indicador | valor 2026 | meta | comentário", "texto": ""}, {"id": "sl08", "ordem": 8, "tipo": "topicos", "resp": "Júlio", "status": "pendente", "notas": "", "titulo": "O que marcou 2026", "tag": "Destaques do ano", "itens": "Entrega ou conquista importante\nEntrega ou conquista importante\nEntrega ou conquista importante", "img": ""}, {"id": "sl09", "ordem": 9, "tipo": "topicos", "resp": "Júlio", "status": "pendente", "notas": "", "titulo": "Desafios para 2027", "tag": "Para onde vamos", "itens": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl10", "ordem": 10, "tipo": "divisor", "resp": "Vitoria", "status": "pronto", "notas": "", "numero": "Break", "titulo": "15 minutos", "subtitulo": "Chá e biscoito. Voltamos às 09:40."}, {"id": "sl11", "ordem": 11, "tipo": "dinamica", "resp": "Vitoria", "status": "pronto", "notas": "", "titulo": "Dinâmica da plantinha", "tag": "Sonhos para 2027", "img": "img/plantinha.jpg", "passos": "Pegue o papel ou post-it que está na sua mesa.\nEscreva um sonho ou uma meta para 2027.\nPrenda o papel no vaso com o mini grampo, junto da sua foto.\nToda vez que regar a planta, lembre do que você quer alcançar.", "aviso": "A foto é de onde viemos. A planta é até onde podemos chegar."}, {"id": "sl12", "ordem": 12, "tipo": "divisor", "resp": "Vitoria", "status": "pronto", "notas": "", "numero": "03", "titulo": "Resultados por equipe", "subtitulo": "5 coordenadores · até 15 minutos cada"}, {"id": "sl13", "ordem": 13, "tipo": "coord", "resp": "Coordenador 1", "status": "pendente", "notas": "Tempo máximo: 15 minutos.", "titulo": "Equipe (nome da equipe)", "nome": "Coordenador(a): nome", "organo": "Nome | Função\nNome | Função\nNome | Função", "resultados": "Resultado 1\nResultado 2\nResultado 3", "desafios": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl14", "ordem": 14, "tipo": "quem", "resp": "Vitoria", "status": "pendente", "notas": "Clique para revelar a resposta.", "curiosidade": "Curiosidade enviada no formulário", "resposta": "Nome da pessoa", "img": ""}, {"id": "sl15", "ordem": 15, "tipo": "coord", "resp": "Coordenador 2", "status": "pendente", "notas": "Tempo máximo: 15 minutos.", "titulo": "Equipe (nome da equipe)", "nome": "Coordenador(a): nome", "organo": "Nome | Função\nNome | Função\nNome | Função", "resultados": "Resultado 1\nResultado 2\nResultado 3", "desafios": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl16", "ordem": 16, "tipo": "quem", "resp": "Vitoria", "status": "pendente", "notas": "Clique para revelar a resposta.", "curiosidade": "Curiosidade enviada no formulário", "resposta": "Nome da pessoa", "img": ""}, {"id": "sl17", "ordem": 17, "tipo": "coord", "resp": "Coordenador 3", "status": "pendente", "notas": "Tempo máximo: 15 minutos.", "titulo": "Equipe (nome da equipe)", "nome": "Coordenador(a): nome", "organo": "Nome | Função\nNome | Função\nNome | Função", "resultados": "Resultado 1\nResultado 2\nResultado 3", "desafios": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl18", "ordem": 18, "tipo": "quem", "resp": "Vitoria", "status": "pendente", "notas": "Clique para revelar a resposta.", "curiosidade": "Curiosidade enviada no formulário", "resposta": "Nome da pessoa", "img": ""}, {"id": "sl19", "ordem": 19, "tipo": "coord", "resp": "Coordenador 4", "status": "pendente", "notas": "Tempo máximo: 15 minutos.", "titulo": "Equipe (nome da equipe)", "nome": "Coordenador(a): nome", "organo": "Nome | Função\nNome | Função\nNome | Função", "resultados": "Resultado 1\nResultado 2\nResultado 3", "desafios": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl20", "ordem": 20, "tipo": "quem", "resp": "Vitoria", "status": "pendente", "notas": "Clique para revelar a resposta.", "curiosidade": "Curiosidade enviada no formulário", "resposta": "Nome da pessoa", "img": ""}, {"id": "sl21", "ordem": 21, "tipo": "coord", "resp": "Coordenador 5", "status": "pendente", "notas": "Tempo máximo: 15 minutos.", "titulo": "Equipe (nome da equipe)", "nome": "Coordenador(a): nome", "organo": "Nome | Função\nNome | Função\nNome | Função", "resultados": "Resultado 1\nResultado 2\nResultado 3", "desafios": "Desafio 1\nDesafio 2\nDesafio 3", "img": ""}, {"id": "sl22", "ordem": 22, "tipo": "divisor", "resp": "Júlio", "status": "pronto", "notas": "", "numero": "04", "titulo": "Homenagens", "subtitulo": "Reconhecimento aos coordenadores"}, {"id": "sl23", "ordem": 23, "tipo": "homenagem", "resp": "Júlio", "status": "pendente", "notas": "", "titulo": "Reconhecimento aos coordenadores", "nomes": "Coordenador 1\nCoordenador 2\nCoordenador 3\nCoordenador 4\nCoordenador 5", "texto": "Mensagem do Júlio aos coordenadores.", "img": ""}, {"id": "sl24", "ordem": 24, "tipo": "divisor", "resp": "Wendel", "status": "pronto", "notas": "", "numero": "05", "titulo": "Destaques do Ano", "subtitulo": "Premiação 2026"}, {"id": "sl25", "ordem": 25, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Engenheiro/Consultor", "descricao": "", "vencedor": "", "img": ""}, {"id": "sl26", "ordem": 26, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Projetos", "descricao": "", "vencedor": "", "img": ""}, {"id": "sl27", "ordem": 27, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Revelação", "descricao": "", "vencedor": "", "img": ""}, {"id": "sl28", "ordem": 28, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Consultor Técnico", "descricao": "", "vencedor": "", "img": ""}, {"id": "sl29", "ordem": 29, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Segurança", "descricao": "Maior número de alertas registrados", "vencedor": "", "img": ""}, {"id": "sl30", "ordem": 30, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Treinamentos", "descricao": "Maior número de treinamentos realizados", "vencedor": "", "img": ""}, {"id": "sl31", "ordem": 31, "tipo": "premio", "resp": "Wendel", "status": "pendente", "notas": "Vencedor definido na votação com os coordenadores. Clique para revelar.", "categoria": "Melhor Estagiário", "descricao": "Placa e jantar no Vale dos Karajás com acompanhante", "vencedor": "", "img": ""}, {"id": "sl32", "ordem": 32, "tipo": "dinamica", "resp": "Vitoria", "status": "pronto", "notas": "", "titulo": "Dinâmica do barbante", "tag": "Encerramento", "img": "img/barbante.jpg", "aviso": "Antes de começar: ajudem a afastar as mesas e cadeiras.", "passos": "Todos de pé, em roda, dentro da sala.\nQuem recebe o rolo diz o nome e uma palavra sobre 2026.\nSegure a ponta e jogue o rolo para alguém de outra equipe.\nNo fim, a rede mostra: se alguém solta, ela afrouxa."}, {"id": "sl33", "ordem": 33, "tipo": "fim", "resp": "Vitoria", "status": "pronto", "notas": "", "titulo": "Obrigado por 2026.", "titulo2": "Vamos juntos para 2027.", "texto": "Agora é hora do almoço: churrasco com música.", "img": "img/frota.jpg"}], "secs": [{"id": "s01", "ordem": 1, "num": "1", "titulo": "Introdução", "texto": "Este documento apresenta a proposta de programação da reunião de final de ano de 2026 da equipe do gestor Júlio, prevista para 11 de dezembro de 2026. A proposta reúne as ideias discutidas pela comissão organizadora e organiza em um único cronograma as apresentações de resultados, as dinâmicas de integração, as homenagens e as premiações.\n\nO objetivo é obter a validação do gestor para o formato do dia, em especial a duração do evento, e registrar as pendências que precisam ser resolvidas até a data da reunião."}, {"id": "s02", "ordem": 2, "num": "2", "titulo": "Informações gerais", "texto": "O evento será realizado no hotel Vale dos Carajás. A equipe do hotel monta e reorganiza as mesas ao longo do dia. A distribuição dos participantes nas mesas será feita por sorteio, para misturar pessoas de equipes diferentes, e seguirá um mapa de mesas elaborado a partir da relação de participantes por equipe. Os membros da comissão chegarão mais cedo para montar as mesas.\n\nO conceito que conduz o dia é “de onde viemos, até onde podemos chegar”: as fotos de infância marcam a chegada e os sonhos para 2027 acompanham o brinde entregue a cada participante. A comissão organizadora é formada por Daniela Guimarães, Celiane Vale, Wendel e Vitoria."}, {"id": "s03", "ordem": 3, "num": "3", "titulo": "Cronograma proposto", "texto": "O cronograma concentra toda a programação no período da manhã e encerra com o almoço. O bloco do gestor abre o dia; após o intervalo ocorrem a dinâmica da plantinha e as apresentações dos coordenadores; em seguida vêm as homenagens e a premiação, e a dinâmica do barbante encerra a programação antes do almoço. Os tempos de apresentação são fixos para evitar atrasos, conforme apontado pela comissão.\n\nNão há folga entre os blocos. Caso alguma apresentação exceda o tempo previsto, o ajuste será feito no break, reduzido de 15 para 10 minutos. Se ainda houver atraso, o início do almoço pode ser postergado.", "tabela": "cronograma"}, {"id": "s04", "ordem": 4, "num": "4.1", "titulo": "Recepção e identificação pela foto de infância", "texto": "Antes do evento, um formulário eletrônico solicitará a cada participante uma foto de infância (obrigatória), sem explicar o motivo, e uma curiosidade pouco conhecida sobre si (opcional). As fotos serão impressas em formato polaroid, sem o nome da pessoa. No dia, ninguém procurará o lugar pelo nome, mas pela própria foto de infância: o participante precisa se reconhecer para encontrar onde vai sentar.\n\nNa decoração das mesas, cada lugar terá a plantinha com a foto polaroid presa por um mini grampo de madeira, o brinde (necessaire personalizada), o cronograma impresso, um papel ou post-it e uma caneta.\n\nAs fotos representam a primeira parte do conceito do dia: “de onde viemos”. Elas lembram quem cada um é e a trajetória que trouxe cada pessoa até a equipe. O gestor Júlio explica esse significado logo após as boas-vindas, e a capa da apresentação reunirá todas as fotos, com os nomes de cada pessoa, para que todos vejam ao entrar na sala."}, {"id": "s05", "ordem": 5, "num": "4.2", "titulo": "Abertura e resultados gerais", "texto": "O gestor Júlio faz as boas-vindas, apresenta o cronograma do dia e explica o significado das fotos de infância, em 10 minutos. Em seguida apresenta os resultados gerais de 2026 e os desafios de 2027, em 45 minutos."}, {"id": "s06", "ordem": 6, "num": "4.3", "titulo": "Dinâmica da plantinha: sonhos para 2027", "texto": "A plantinha já estará na mesa desde a chegada, pronta para regar e com a foto de infância de cada participante presa a ela. Após o intervalo, cada um escreve no papel ou post-it um sonho ou meta para 2027 e o prende ao vaso com o mini grampo, junto da foto. A apresentação terá um slide com a ilustração da plantinha para guiar a atividade.\n\nO objetivo é que a meta fique sempre à vista: toda vez que regar a planta, a pessoa relembra o que deseja alcançar em 2027, o que ajuda a manter o foco ao longo do ano. Cuidar da planta representa a constância necessária para que o sonho cresça. A dinâmica completa o conceito da reunião: a foto representa “de onde viemos” e a planta, “até onde podemos chegar”, ou seja, o que cada um pretende fazer crescer no próximo ano."}, {"id": "s07", "ordem": 7, "num": "4.4", "titulo": "Resultados por equipe", "texto": "Cinco coordenadores apresentam os resultados das respectivas equipes, com no máximo 15 minutos cada. Cada apresentação contempla o organograma da equipe, os resultados de 2026 da equipe e os desafios de 2027 da equipe. O tempo e o conteúdo serão comunicados com antecedência para que o material seja preparado dentro do limite. Entre as apresentações, a tela exibe uma curiosidade coletada no formulário e as mesas tentam adivinhar a quem pertence (jogo “Quem é quem?”)."}, {"id": "s08", "ordem": 8, "num": "4.5", "titulo": "Homenagens", "texto": "O momento de homenagens é dedicado aos coordenadores, que recebem a placa de reconhecimento e o brinde. A entrega é feita pelo gestor Júlio."}, {"id": "s09", "ordem": 9, "num": "4.6", "titulo": "Premiação Destaques do Ano", "texto": "O bloco é conduzido pelo gestor Júlio. Os ganhadores serão definidos pelo Wendel, em votação com os coordenadores, após o fechamento do último destaque do mês, em 04/12/2026; o Melhor Estagiário também será escolhido nessa votação. Considerando cerca de 5 minutos por categoria, para anúncio, entrega e foto, o bloco totaliza 35 minutos. Categorias propostas:\n\n- Destaque Engenheiro/Consultor (definida)\n- Destaque Projetos (definida)\n- Destaque Revelação (definida)\n- Destaque Consultor Técnico (definida)\n- Destaque em Segurança, maior número de alertas registrados (a confirmar)\n- Destaque em Treinamentos, maior número de treinamentos realizados (a confirmar)\n- Melhor Estagiário: placa e jantar no Vale dos Karajás com acompanhante, em cartão vale-presente (definida)"}, {"id": "s10", "ordem": 10, "num": "4.7", "titulo": "Dinâmica do barbante: encerramento", "texto": "A dinâmica encerra a programação, logo após a premiação, dentro da própria sala. A apresentação terá um slide pedindo que todos ajudem a afastar as mesas e cadeiras, com apoio da equipe do hotel. Com todos em pé, um rolo de barbante de crochê passa de mão em mão. Quem o recebe diz o nome e uma palavra sobre 2026, segura a ponta e lança o rolo para alguém de outra equipe.\n\nAo final forma-se uma rede que representa as conexões construídas ao longo de 2026. Cada pessoa sustenta uma parte da rede: se alguém solta a ponta, ela afrouxa. A mensagem é que os resultados do ano dependeram de todos e que a equipe se mantém forte quando cada um segura a sua parte, o que fecha o dia antes do almoço."}, {"id": "s11", "ordem": 11, "num": "4.8", "titulo": "Almoço", "texto": "Após a dinâmica do barbante, o dia termina com almoço em formato de churrasco no hotel. A proposta é ter música ao vivo, com cerca de 1 hora, e karaokê caso o grupo queira estender; a atração ainda será definida."}, {"id": "s12", "ordem": 12, "num": "5", "titulo": "Pendências e responsáveis", "texto": "A definição que condiciona as demais é a validação desta programação pelo gestor. O formulário das fotos e o material de divulgação aos participantes devem ser enviados logo após essa validação, pois o retorno das fotos precisa chegar a tempo da impressão. As pendências, os responsáveis e os prazos estão na aba Plano de ação deste painel."}, {"id": "s13", "ordem": 13, "num": "6", "titulo": "Considerações finais", "texto": "A proposta organiza a reunião em torno do conceito “de onde viemos, até onde podemos chegar”, combinando a apresentação de resultados com momentos de integração e reconhecimento. A programação foi concentrada no período da manhã, encerrando com o almoço, conforme alinhado pela comissão. Após a validação do gestor, a comissão finaliza as pendências do plano de ação e distribui o roteiro aos participantes."}], "cfg": {"evento": {"dataTxt": "11/12/2026 (sexta)", "horario": "8h às 13h30", "local": "Hotel Vale dos Carajás", "publico": "65 pessoas"}, "cronograma": [{"h": "08:00 – 08:30", "d": "30 min", "a": "Recepção e café da manhã; identificação dos lugares pela foto de infância", "r": "Comissão e hotel"}, {"h": "08:30 – 08:40", "d": "10 min", "a": "Boas-vindas, apresentação do cronograma e significado das fotos de infância", "r": "Júlio"}, {"h": "08:40 – 09:25", "d": "45 min", "a": "Resultados gerais de 2026 e desafios de 2027", "r": "Júlio"}, {"h": "09:25 – 09:40", "d": "15 min", "a": "Break com chá e biscoito", "r": "Hotel"}, {"h": "09:40 – 09:55", "d": "15 min", "a": "Dinâmica da plantinha: sonhos para 2027", "r": "Comissão"}, {"h": "09:55 – 11:15", "d": "80 min", "a": "Resultados por equipe: 5 coordenadores, 15 min cada, com o “Quem é quem?” nos intervalos", "r": "Coordenadores"}, {"h": "11:15 – 11:40", "d": "25 min", "a": "Homenagens", "r": "Júlio"}, {"h": "11:40 – 12:15", "d": "35 min", "a": "Premiação Destaques do Ano e Melhor Estagiário", "r": "Júlio e Wendel"}, {"h": "12:15 – 12:30", "d": "15 min", "a": "Dinâmica do barbante: encerramento", "r": "Comissão"}, {"h": "12:30 – 13:30", "d": "60 min", "a": "Almoço (churrasco) com música", "r": "Hotel"}], "palette": {"cores": {"sp": "#FFCD11", "spt": "#141414", "sk": "#3A3A3A", "sm": "#4D4D4D", "sl": "#ECECEC", "sb": "#FFFFFF", "st": "#1A1A1A", "sd": "#141414"}, "logo": "img/logo.png"}}, "flyer": {"hero": "img/d11.jpg", "band": "img/frota.jpg", "logo": "img/logo.png", "eyebrow": "Reunião de Final de Ano", "t1": "Roteiro", "t2": "do dia 2026", "tagline": "De onde viemos, até onde podemos chegar.", "data": "11 DEZ", "dataSub": "sexta-feira", "hora": "8h às 13h30", "horaSub": "chegue às 8h", "local": "Hotel Vale dos Carajás", "localSub": "", "secao": "O que vai acontecer", "nota": "horários aproximados", "itens": [{"h": "08:00", "t": "Café da manhã e recepção", "s": "Encontre o seu lugar à mesa: tem surpresa esperando.", "ic": "cafe", "dest": false}, {"h": "08:30", "t": "Boas-vindas", "s": "Júlio abre o encontro e apresenta o dia.", "ic": "mic", "dest": false}, {"h": "08:40", "t": "Resultados 2026 e desafios 2027", "s": "O ano da equipe com o Júlio.", "ic": "grafico", "dest": false}, {"h": "09:25", "t": "Break", "s": "Chá e biscoito para recarregar.", "ic": "relogio", "dest": false}, {"h": "09:40", "t": "Dinâmica", "s": "Um momento para pensar em 2027.", "ic": "planta", "dest": false}, {"h": "09:55", "t": "Resultados por equipe", "s": "Os coordenadores apresentam, com o jogo \"Quem é quem?\".", "ic": "equipe", "dest": false}, {"h": "11:15", "t": "Homenagens", "s": "Um momento para quem construiu essa história.", "ic": "estrela", "dest": false}, {"h": "11:40", "t": "Destaques do Ano", "s": "Premiação dos melhores de 2026 e do Melhor Estagiário.", "ic": "trofeu", "dest": true}, {"h": "12:15", "t": "Dinâmica de encerramento", "s": "Todos juntos para fechar a manhã.", "ic": "rede", "dest": false}, {"h": "12:30", "t": "Almoço", "s": "Churrasco com música para fechar o ano.", "ic": "talher", "dest": false}], "fim1": "Obrigado por 2026.", "fim2": "Vamos juntos para 2027.", "org": "Organização\nDaniela · Celiane\nWendel · Vitoria"}};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg = u => (typeof u === 'string' && /^(data:image\/|img\/[\w.-]+$|https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+$)/.test(u)) ? u : '';
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+const FESTA = '2026-12-11';
+const DIAS = ['2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11'];
+const WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+const todayISO = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const dnum = iso => Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)) / 864e5;
+const fmt = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
+const wd = iso => WD[new Date(Date.UTC(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10))).getUTCDay()];
+
+const S = { tasks: [], slides: [], secs: [], cfg: {}, flyer: {} };
+let db = null, assets = null, downloads = null, live = false;
+const note = t => { $('#note').textContent = t || ''; };
+
+/* ---------- persistência: Planilha Google via Apps Script ---------- */
+const API = String(window.PAINEL_API || '').trim();
+const pending = {};
+let flushing = false, seeded = false, lastOk = null;
+const nome = () => { const v = ($('#quem') && $('#quem').value || '').trim(); return v; };
+function setStat(k) {
+  const el = $('#sstat'); if (!el) return;
+  const hh = d => d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const T = { ok: '✓ Salvo na planilha' + (lastOk ? ' às ' + hh(lastOk) : ''), ing: '● Salvando…', erro: '● Sem conexão com a planilha. Tentando de novo…', local: 'Modo local: configure o endereço da planilha no arquivo config.js para salvar.', load: 'Carregando dados da planilha…' };
+  el.textContent = T[k] || ''; el.className = 'sstat ' + k;
+}
+async function api(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.erro || 'erro'); return j;
+}
+function save(path, data) { pending[path] = { data: clone(data) }; later('flush', flush, 700); setStat(API ? 'ing' : 'local'); return Promise.resolve(); }
+function remove(path) { pending[path] = { del: true }; later('flush', flush, 400); setStat(API ? 'ing' : 'local'); }
+async function flush() {
+  if (!API) { setStat('local'); return; }
+  if (flushing) { later('flush', flush, 800); return; }
+  const sent = Object.assign({}, pending); const ops = Object.entries(sent).map(([path, v]) => v.del ? { op: 'delete', path } : { op: 'set', path, data: v.data });
+  if (!ops.length) return;
+  flushing = true;
+  try { await api({ op: 'batch', ops, por: nome() }); for (const k in sent) if (pending[k] === sent[k]) delete pending[k]; lastOk = new Date(); setStat('ok'); note(''); }
+  catch (e) { setStat('erro'); if (String(e.message).includes('grande demais')) note('Um item ficou grande demais para a planilha: use menos texto ou menos fotos nele.'); later('flush', flush, 6000); }
+  finally { flushing = false; }
+  if (Object.keys(pending).length) later('flush', flush, 700);
+}
+const timers = {};
+function later(key, fn, ms = 700) { clearTimeout(timers[key]); timers[key] = setTimeout(fn, ms); }
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+try { localStorage.getItem('x'); } catch { }
+
+/* ---------- abas ---------- */
+const TABS = ['plano','proposta','flyer','apresentacao'];
+function route() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plano';
+  for (const k of TABS) $('#v-'+k).hidden = k !== t;
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? 'page' : 'false'));
+  if (t === 'flyer') renderFlyer();
+  if (t === 'apresentacao') renderDeck();
+}
+addEventListener('hashchange', route);
+
+/* ---------- ícones ---------- */
+const IC = {
+  cafe:'<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  rede:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7 6h10M6 8l5 9M18 8l-5 9"/>',
+  mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  grafico:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  planta:'<path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5Z"/>',
+  equipe:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.6 4 4"/>',
+  estrela:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/>',
+  trofeu:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  talher:'<path d="M4 3v7a2 2 0 0 0 4 0V3M6 12v9"/><path d="M18 3c-2 0-3 2-3 5s1 4 3 4v9"/>',
+  musica:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  foto:'<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>'
+};
+const ICN = {cafe:'Café',rede:'Rede/barbante',mic:'Microfone',grafico:'Gráfico',relogio:'Relógio',planta:'Planta',equipe:'Equipe',estrela:'Estrela',trofeu:'Troféu',talher:'Talheres',musica:'Música',foto:'Foto'};
+const icon = (k, size, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.estrela}</svg>`;
+
+/* ================= PLANO ================= */
+const STATUS = {afazer:'A fazer', andamento:'Em andamento', bloqueado:'Bloqueado', feito:'Feito'};
+let fResp = '';
+function isLate(t) { return t.status !== 'feito' && t.prazo && t.prazo < todayISO(); }
+function renderHeader() {
+  const left = dnum(FESTA) - dnum(todayISO());
+  $('#cd').textContent = left > 0 ? left : (left === 0 ? 'Hoje' : '✓');
+  $('#cdl').innerHTML = left > 1 ? 'dias para<br>a festa' : left === 1 ? 'dia para<br>a festa' : left === 0 ? 'é dia de<br>festa' : 'festa<br>realizada';
+  const ev = S.cfg.evento || {};
+  $('#evline').textContent = [ev.dataTxt, ev.local, ev.horario].filter(Boolean).join(' · ');
+  const lg = safeImg((S.cfg.palette || {}).logo);
+  $('#toplogo').src = lg; $('#toplogo').hidden = !lg;
+}
+function renderPlano() {
+  renderHeader();
+  const T = S.tasks, tdy = todayISO();
+  const done = T.filter(t => t.status === 'feito').length;
+  const late = T.filter(isLate).length;
+  const soon = T.filter(t => t.status !== 'feito' && t.prazo >= tdy && dnum(t.prazo) - dnum(tdy) <= 3).length;
+  const pct = T.length ? Math.round(done / T.length * 100) : 0;
+  const left = Math.max(0, dnum(FESTA) - dnum(tdy));
+  $('#kpis').innerHTML = `
+    <div class="kpi hot"><b>${left}</b><span>dias até 11/12 (sexta)</span></div>
+    <div class="kpi"><b>${done}/${T.length}</b><span>ações concluídas · ${pct}%</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="kpi ${late ? 'bad' : ''}"><b>${late}</b><span>atrasadas</span></div>
+    <div class="kpi"><b>${soon}</b><span>vencem nos próximos 3 dias</span></div>`;
+  // linha do tempo
+  $('#tl').innerHTML = DIAS.map(d => {
+    const its = T.filter(t => t.prazo === d).sort((a, b) => (a.status === 'feito') - (b.status === 'feito'));
+    const cls = ['day', d === tdy ? 'today' : '', d === FESTA ? 'party' : '', d < tdy ? 'past' : ''].join(' ');
+    return `<div class="${cls}"><h4>${wd(d)} ${fmt(d)}${d === FESTA ? ' · festa' : ''}</h4>${its.slice(0, 6).map(t => `<span class="chip ${t.status} ${isLate(t) ? 'late' : ''}" title="${esc(t.titulo)} (${esc(t.resp)})">${esc(t.resp ? t.resp.split(/,| e |\s/)[0] + ': ' : '')}${esc(t.titulo)}</span>`).join('')}${its.length > 6 ? `<span class="chip">+${its.length - 6}</span>` : ''}</div>`;
+  }).join('');
+  // filtros por responsável
+  const pessoas = [...new Set(T.flatMap(t => String(t.resp || '').split(/,| e /).map(s => s.trim()).filter(Boolean)))].sort();
+  $('#pessoas').innerHTML = pessoas.map(p => `<option value="${esc(p)}">`).join('');
+  $('#fresp').innerHTML = `<button class="fchip" data-r="" aria-pressed="${!fResp}">Todos</button>` + pessoas.map(p => `<button class="fchip" data-r="${esc(p)}" aria-pressed="${fResp === p}">${esc(p)}</button>`).join('');
+  const fs = $('#fst').value;
+  let rows = T.filter(t => !fResp || String(t.resp || '').includes(fResp))
+    .filter(t => !fs || (fs === 'pendentes' ? t.status !== 'feito' : t.status === fs))
+    .sort((a, b) => (a.status === 'feito') - (b.status === 'feito') || String(a.prazo || '9').localeCompare(String(b.prazo || '9')) || (a.ordem || 0) - (b.ordem || 0));
+  const body = $('#tt tbody');
+  if (document.activeElement && body.contains(document.activeElement)) return; // não atrapalha quem está digitando
+  let html = '', lastG = '';
+  for (const t of rows) {
+    const g = t.status === 'feito' ? 'Concluídas' : isLate(t) ? 'Atrasadas' : (t.prazo && dnum(t.prazo) - dnum(tdy) <= 3) ? 'Próximos 3 dias' : 'Mais adiante';
+    if (g !== lastG) { html += `<tr><td colspan="6" class="grp">${g}</td></tr>`; lastG = g; }
+    html += `<tr class="${t.status} ${isLate(t) ? 'late' : ''}" data-id="${esc(t.id)}">
+      <td class="t"><input data-f="titulo" value="${esc(t.titulo)}" aria-label="Ação"></td>
+      <td><input data-f="resp" list="pessoas" value="${esc(t.resp)}" aria-label="Responsável"></td>
+      <td><input type="date" data-f="prazo" value="${esc(t.prazo)}" aria-label="Prazo"></td>
+      <td><select data-f="status" class="st ${esc(t.status)}" aria-label="Status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${t.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
+      <td class="n"><input data-f="obs" value="${esc(t.obs)}" aria-label="Observação" placeholder="—"></td>
+      <td><button class="del" data-del aria-label="Excluir ação">×</button></td></tr>`;
+  }
+  body.innerHTML = html || `<tr><td colspan="6" style="padding:20px;color:var(--mut)">Nenhuma ação neste filtro.</td></tr>`;
+}
+$('#fresp').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; fResp = b.dataset.r; renderPlano(); });
+$('#fst').addEventListener('change', renderPlano);
+$('#tt').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr[data-id]'); if (!tr || !el.dataset.f) return;
+  const t = S.tasks.find(x => x.id === tr.dataset.id); if (!t) return;
+  t[el.dataset.f] = el.value; t.atualizado = new Date().toISOString();
+  const { id, ...data } = t; save('tasks/' + id, data);
+  if (el.dataset.f === 'status' || el.dataset.f === 'prazo') { el.blur(); renderPlano(); }
+});
+$('#tt').addEventListener('focusout', () => setTimeout(() => { if (!$('#tt tbody').contains(document.activeElement)) renderPlano(); }, 50));
+$('#tt').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Excluir?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = '×'; }, 3000); return; }
+  const id = b.closest('tr').dataset.id; S.tasks = S.tasks.filter(t => t.id !== id); remove('tasks/' + id); renderPlano();
+});
+$('#addt').addEventListener('click', () => {
+  const t = { id: newId('t'), titulo: 'Nova ação', resp: '', prazo: todayISO() <= FESTA ? todayISO() : FESTA, status: 'afazer', obs: '', ordem: 999 };
+  S.tasks.push(t); const { id, ...d } = t; save('tasks/' + id, d); $('#fst').value = ''; fResp = ''; renderPlano();
+  const inp = document.querySelector(`tr[data-id="${t.id}"] input`); if (inp) { inp.focus(); inp.select(); }
+});
+
+/* ================= PROPOSTA ================= */
+let editingSec = null;
+function paras(txt) {
+  const out = []; let list = [];
+  for (const block of String(txt || '').split(/\n\s*\n/)) {
+    const lines = block.split('\n');
+    if (lines.every(l => /^\s*-\s+/.test(l))) out.push('<ul>' + lines.map(l => `<li>${esc(l.replace(/^\s*-\s+/, ''))}</li>`).join('') + '</ul>');
+    else out.push(`<p>${esc(block.trim())}</p>`);
+  }
+  return out.join('');
+}
+function cronoTable() {
+  const c = (S.cfg.cronograma || []);
+  return `<p class="cap"><b>Quadro 1</b> – Cronograma da reunião</p><table class="ctbl" id="crono"><thead><tr><th style="width:120px">Horário</th><th style="width:80px">Duração</th><th>Atividade</th><th style="width:150px">Responsável</th><th style="width:36px"></th></tr></thead><tbody>${c.map((r, i) => `<tr data-i="${i}"><td><input data-k="h" value="${esc(r.h)}" aria-label="Horário"></td><td><input data-k="d" value="${esc(r.d)}" aria-label="Duração"></td><td><input data-k="a" value="${esc(r.a)}" aria-label="Atividade"></td><td><input data-k="r" value="${esc(r.r)}" aria-label="Responsável"></td><td><button class="del" data-cdel aria-label="Remover linha">×</button></td></tr>`).join('')}</tbody></table><div class="row" style="justify-content:space-between"><button class="btn sm" id="cadd">+ Linha</button><p class="cap">Fonte: elaborado pela comissão organizadora (2026).</p></div>`;
+}
+function renderProposta() {
+  const doc = $('#doc');
+  if (doc.contains(document.activeElement) && document.activeElement.matches('textarea,input')) return;
+  const ev = S.cfg.evento || {};
+  const secs = [...S.secs].sort((a, b) => a.ordem - b.ordem);
+  doc.innerHTML = `<div class="dochead"><h3>Proposta de programação 2026</h3><p>${esc([ev.dataTxt, ev.horario, ev.local, ev.publico].filter(Boolean).join(' · '))}</p></div>` +
+    secs.map(s => `<div class="sec" data-id="${esc(s.id)}">${editingSec === s.id
+      ? `<input class="tt" value="${esc(s.titulo)}" aria-label="Título da seção"><textarea aria-label="Texto da seção">${esc(s.texto)}</textarea><p class="cap" style="text-align:left">Separe parágrafos com uma linha em branco. Linhas iniciadas com “- ” viram lista.</p><div class="row"><button class="btn y sm" data-sv>Salvar</button><button class="btn sm" data-cx>Cancelar</button></div>`
+      : `<button class="btn sm ed" data-ed>Editar</button><h3>${s.num ? `<span class="n">${esc(s.num)}</span>` : ''}${esc(s.titulo)}</h3>${paras(s.texto)}${s.tabela === 'cronograma' ? cronoTable() : ''}`}</div>`).join('') +
+    `<div class="sec"><button class="btn sm" id="addsec">+ Nova seção</button></div>`;
+}
+$('#doc').addEventListener('click', e => {
+  const sec = e.target.closest('.sec');
+  if (e.target.closest('[data-ed]')) { editingSec = sec.dataset.id; renderProposta(); sec.ownerDocument.querySelector(`.sec[data-id="${editingSec}"] textarea`)?.focus(); return; }
+  if (e.target.closest('[data-cx]')) { editingSec = null; document.activeElement.blur(); renderProposta(); return; }
+  if (e.target.closest('[data-sv]')) {
+    const s = S.secs.find(x => x.id === sec.dataset.id);
+    s.titulo = sec.querySelector('.tt').value; s.texto = sec.querySelector('textarea').value;
+    const { id, ...d } = s; save('proposta/' + id, d); editingSec = null; document.activeElement.blur(); renderProposta(); return;
+  }
+  if (e.target.id === 'addsec') { const s = { id: newId('s'), ordem: Math.max(0, ...S.secs.map(x => x.ordem)) + 1, num: String(S.secs.filter(x => x.num).length + 1), titulo: 'Nova seção', texto: '' }; S.secs.push(s); const { id, ...d } = s; save('proposta/' + id, d); editingSec = s.id; renderProposta(); return; }
+  if (e.target.id === 'cadd') { S.cfg.cronograma = [...(S.cfg.cronograma || []), { h: '', d: '', a: '', r: '' }]; saveCfg(); renderProposta(); return; }
+  const cd = e.target.closest('[data-cdel]');
+  if (cd) { const i = +cd.closest('tr').dataset.i; S.cfg.cronograma.splice(i, 1); saveCfg(); renderProposta(); }
+});
+$('#doc').addEventListener('input', e => {
+  const tr = e.target.closest('#crono tr[data-i]'); if (!tr) return;
+  S.cfg.cronograma[+tr.dataset.i][e.target.dataset.k] = e.target.value; later('cfg', saveCfg, 900);
+});
+$('#doc').addEventListener('focusout', () => setTimeout(() => { if (!editingSec && !$('#doc').contains(document.activeElement)) renderProposta(); }, 60));
+function saveCfg() { save('config/geral', clone(S.cfg)); }
+
+/* ================= UPLOAD DE IMAGEM ================= */
+let pickCb = null, pickMax = 1400;
+function pickImage(cb, max) { pickCb = cb; pickMax = max || 1400; $('#filein').value = ''; $('#filein').click(); }
+$('#filein').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f || !pickCb) return;
+  const cb = pickCb; pickCb = null;
+  note('Enviando imagem…');
+  try {
+    const dataUrl = await shrink(f, pickMax);
+    if (API) { const r = await api({ op: 'img', dataUrl }); cb(r.url); note(''); }
+    else { cb(dataUrl); note('Modo local: a imagem não será salva na planilha.'); }
+  } catch { note('Não foi possível enviar essa imagem. Tente de novo.'); }
+});
+function shrink(file, max) {
+  return new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const r = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .78)); };
+    img.onerror = bad; img.src = url;
+  });
+}
+
+/* ================= FLYER ================= */
+function flyerHTML(F) {
+  const hero = safeImg(F.hero), band = safeImg(F.band), logo = safeImg(F.logo);
+  const it = (F.itens || []).map((x, i, a) => `
+    <div style="display:flex;align-items:center;gap:28px;padding:18px 0;border-top:1px solid #2E2E2E;${i === a.length - 1 ? 'border-bottom:1px solid #2E2E2E' : ''}">
+      <span style="width:120px;flex-shrink:0;font:700 40px 'Barlow Condensed',sans-serif;color:#FFCD11">${esc(x.h)}</span>
+      <span style="width:64px;height:64px;flex-shrink:0;border-radius:32px;${x.dest ? 'background:#FFCD11' : 'background:#1F1F1F;border:2px solid #FFCD11'};display:flex;align-items:center;justify-content:center">${icon(x.ic, 32, x.dest ? '#111' : '#FFCD11')}</span>
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font:600 32px Barlow,sans-serif;color:#fff">${esc(x.t)}</span><span style="font:400 23px Barlow,sans-serif;color:#B8B8B0">${esc(x.s)}</span></div></div>`).join('');
+  return `<div id="flyart" style="width:1080px;background:#111;font-family:Barlow,sans-serif;color:#F4F4F0;display:flex;flex-direction:column">
+    <div style="position:relative;height:640px;background:#222 ${hero ? `url('${hero}') 62% 60%/cover` : ''}">
+      <div style="position:absolute;inset:0;background:rgba(10,10,10,.55)"></div>
+      <div style="position:relative;height:100%;padding:56px 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+        ${logo ? `<img src="${logo}" alt="" style="height:84px;align-self:flex-start">` : '<span></span>'}
+        <div><div style="font:600 30px 'Barlow Condensed',sans-serif;letter-spacing:6px;text-transform:uppercase;color:#FFCD11">${esc(F.eyebrow)}</div>
+        <div style="font:800 150px/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;margin-top:14px">${esc(F.t1)}<br>${esc(F.t2)}</div>
+        <p style="margin:22px 0 0;font:500 34px Barlow,sans-serif">${esc(F.tagline)}</p></div></div></div>
+    <div style="background:#FFCD11;color:#111;display:grid;grid-template-columns:repeat(3,1fr)">
+      ${[['Data', F.data, F.dataSub], ['Horário', F.hora, F.horaSub], ['Local', F.local, F.localSub]].map((c, i) => `<div style="padding:30px 36px 30px ${i ? 36 : 72}px;${i < 2 ? 'border-right:2px solid rgba(17,17,17,.18)' : ''};display:flex;flex-direction:column;gap:4px"><span style="font:600 20px Barlow,sans-serif;letter-spacing:3px;text-transform:uppercase">${c[0]}</span><span style="font:800 ${String(c[1] || '').length > 14 ? 38 : 48}px/1.02 'Barlow Condensed',sans-serif">${esc(c[1])}</span><span style="font:500 22px Barlow,sans-serif">${esc(c[2])}</span></div>`).join('')}
+    </div>
+    <div style="padding:64px 72px 48px"><div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px"><span style="font:800 64px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff">${esc(F.secao)}</span><span style="font:400 22px Barlow,sans-serif;color:#B8B8B0">${esc(F.nota)}</span></div>${it}</div>
+    <div style="position:relative;height:230px;background:#222 ${band ? `url('${band}') center 40%/cover` : ''}"><div style="position:absolute;inset:0;background:rgba(10,10,10,.62)"></div>
+      <div style="position:relative;height:100%;padding:0 72px;display:flex;align-items:center;justify-content:space-between"><span style="font:800 54px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff">${esc(F.fim1)}<br><span style="color:#FFCD11">${esc(F.fim2)}</span></span><span style="font:400 20px/1.4 Barlow,sans-serif;color:#D8D8D0;text-align:right;white-space:pre-line">${esc(F.org)}</span></div></div></div>`;
+}
+function fitFlyer() {
+  const box = $('#flybox'), art = $('#flyart'); if (!art) return;
+  const s = box.clientWidth / 1080; art.style.transform = `scale(${s})`; art.style.transformOrigin = '0 0'; box.style.height = (art.offsetHeight * s) + 'px';
+}
+function renderFlyer() {
+  const F = S.flyer || {};
+  $('#flybox').innerHTML = flyerHTML(F); fitFlyer();
+  const form = $('#flyform');
+  if (form.contains(document.activeElement)) return;
+  const fld = (k, l, ta) => `<label>${l}${ta ? `<textarea data-k="${k}">${esc(F[k])}</textarea>` : `<input data-k="${k}" value="${esc(F[k])}">`}</label>`;
+  const imgf = (k, l) => `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l}</div><div class="imgf"><img src="${safeImg(F[k])}" alt=""><button class="btn sm" data-img="${k}">Trocar foto</button></div></div>`;
+  form.innerHTML = `<h4>Topo</h4>${imgf('hero', 'Foto de fundo do topo')}${imgf('logo', 'Logo')}${fld('eyebrow', 'Linha acima do título')}${fld('t1', 'Título, linha 1')}${fld('t2', 'Título, linha 2')}${fld('tagline', 'Frase')}
+    <h4>Faixa amarela</h4><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${fld('data', 'Data')}${fld('dataSub', 'Abaixo da data')}${fld('hora', 'Horário')}${fld('horaSub', 'Abaixo do horário')}${fld('local', 'Local')}${fld('localSub', 'Abaixo do local')}</div>
+    <h4>Roteiro</h4>${fld('secao', 'Título da seção')}${fld('nota', 'Observação ao lado')}
+    <div id="flyitems" style="display:grid;gap:8px">${(F.itens || []).map((x, i) => `<div class="it" data-i="${i}"><input data-ik="h" value="${esc(x.h)}" aria-label="Horário"><input data-ik="t" value="${esc(x.t)}" aria-label="Atividade"><button class="del" data-idel aria-label="Remover">×</button><div class="w"><input data-ik="s" value="${esc(x.s)}" aria-label="Descrição"><select data-ik="ic" aria-label="Ícone">${Object.keys(IC).map(k => `<option value="${k}" ${x.ic === k ? 'selected' : ''}>${ICN[k]}</option>`).join('')}</select></div><label style="display:flex;gap:6px;align-items:center;grid-column:1/-1;font-weight:400"><input type="checkbox" data-ik="dest" ${x.dest ? 'checked' : ''}> Destacar em amarelo</label></div>`).join('')}</div>
+    <div class="row"><button class="btn sm" id="fiadd">+ Item</button><button class="btn sm" id="fiup">Ordenar por horário</button></div>
+    <h4>Rodapé</h4>${imgf('band', 'Foto do rodapé')}${fld('fim1', 'Frase final, linha 1')}${fld('fim2', 'Frase final, linha 2 (amarela)')}${fld('org', 'Organização (uma linha por nome)', true)}`;
+}
+function saveFlyer() { later('flyer', () => save('config/flyer', clone(S.flyer)), 800); }
+$('#flyform').addEventListener('input', e => {
+  const k = e.target.dataset.k, ik = e.target.dataset.ik;
+  if (k) S.flyer[k] = e.target.value;
+  else if (ik) { const i = +e.target.closest('.it').dataset.i; S.flyer.itens[i][ik] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; }
+  else return;
+  $('#flybox').innerHTML = flyerHTML(S.flyer); fitFlyer(); saveFlyer();
+});
+$('#flyform').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.img) { pickImage(url => { S.flyer[b.dataset.img] = url; save('config/flyer', clone(S.flyer)); document.activeElement.blur(); renderFlyer(); }); return; }
+  if (b.id === 'fiadd') { S.flyer.itens = [...(S.flyer.itens || []), { h: '00:00', t: 'Nova atividade', s: '', ic: 'estrela', dest: false }]; }
+  else if (b.id === 'fiup') { S.flyer.itens.sort((a, c) => String(a.h).localeCompare(String(c.h))); }
+  else if (b.hasAttribute('data-idel')) { S.flyer.itens.splice(+b.closest('.it').dataset.i, 1); }
+  else return;
+  save('config/flyer', clone(S.flyer)); b.blur(); renderFlyer();
+});
+addEventListener('resize', () => { fitFlyer(); fitStage(); fitShow(); });
+$('#flypng').addEventListener('click', async () => {
+  note('Gerando imagem…');
+  try {
+    if (!window.html2canvas) await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+    const wrap = document.createElement('div'); wrap.style.cssText = 'position:fixed;left:-20000px;top:0'; wrap.innerHTML = flyerHTML(S.flyer); document.body.appendChild(wrap);
+    await document.fonts.ready;
+    const canvas = await window.html2canvas(wrap.firstElementChild, { scale: 1, useCORS: true, backgroundColor: '#111111' });
+    wrap.remove();
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'Flyer_Roteiro_Reuniao_2026.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); note('');
+  } catch (e) { note('Não foi possível gerar o PNG. Se o flyer usa uma foto enviada pelo painel, baixe a foto e use pela pasta img do repositório.'); }
+});
+
+/* ================= APRESENTAÇÃO ================= */
+const PRESETS = {
+  'Sotreq (amarelo e grafite)': { sp: '#FFCD11', spt: '#141414', sk: '#3A3A3A', sm: '#4D4D4D', sl: '#ECECEC', sb: '#FFFFFF', st: '#1A1A1A', sd: '#141414' },
+  'Farol (cinza e ouro)': { sp: '#F2B705', spt: '#141414', sk: '#595959', sm: '#595959', sl: '#E7E6E6', sb: '#FFFFFF', st: '#404040', sd: '#3B3B3B' },
+  'Noite (fundo escuro)': { sp: '#FFCD11', spt: '#141414', sk: '#F4F4F0', sm: '#5A5A5A', sl: '#262626', sb: '#141414', st: '#ECECEA', sd: '#000000' },
+  'Final de ano (verde e dourado)': { sp: '#D4A017', spt: '#14261C', sk: '#1E4D35', sm: '#1E4D35', sl: '#EEF2EC', sb: '#FFFFFF', st: '#1B2A22', sd: '#14261C' },
+  'Azul corporativo': { sp: '#FFCD11', spt: '#0E2240', sk: '#0E2240', sm: '#0E2240', sl: '#E9EEF6', sb: '#FFFFFF', st: '#14213A', sd: '#0E2240' }
+};
+const PALN = { sp: 'Destaque', spt: 'Texto no destaque', sk: 'Títulos', sm: 'Barra lateral', sl: 'Painéis', sb: 'Fundo', st: 'Texto', sd: 'Fundo das capas' };
+const TYPES = {
+  capa: { n: 'Capa', f: [['eyebrow', 'Linha acima'], ['titulo', 'Título'], ['subtitulo', 'Subtítulo'], ['data', 'Data / linha final'], ['rodape', 'Rodapé'], ['img', 'Foto à direita', 'img']] },
+  mural: { n: 'Mural de fotos', f: [['titulo', 'Título'], ['subtitulo', 'Subtítulo'], ['fotos', 'Fotos (nome)', 'fotos']] },
+  agenda: { n: 'Agenda / cronograma', f: [['titulo', 'Título'], ['usarCrono', 'Usar o cronograma da Proposta', 'check'], ['itens', 'Itens (horário | atividade), um por linha', 'area']] },
+  divisor: { n: 'Divisor de seção', f: [['numero', 'Número ou rótulo'], ['titulo', 'Título'], ['subtitulo', 'Subtítulo'], ['img', 'Foto (opcional)', 'img']] },
+  topicos: { n: 'Tópicos', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['itens', 'Tópicos, um por linha', 'area'], ['img', 'Imagem (opcional)', 'img']] },
+  kpis: { n: 'Indicadores', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['kpis', 'Indicadores: nome | valor | meta | comentário, um por linha', 'area'], ['texto', 'Comentário geral', 'area']] },
+  coord: { n: 'Coordenador (equipe)', f: [['titulo', 'Equipe / título'], ['nome', 'Coordenador(a)'], ['organo', 'Organograma: nome | função, um por linha', 'area'], ['img', 'Organograma em imagem (opcional)', 'img'], ['resultados', 'Resultados 2026, um por linha', 'area'], ['desafios', 'Desafios 2027, um por linha', 'area']] },
+  dinamica: { n: 'Dinâmica', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['passos', 'Passos, um por linha', 'area'], ['aviso', 'Aviso em destaque'], ['img', 'Imagem', 'img']] },
+  quem: { n: 'Quem é quem?', f: [['curiosidade', 'Curiosidade', 'area'], ['resposta', 'Resposta (aparece no clique)'], ['img', 'Foto da resposta (opcional)', 'img']] },
+  premio: { n: 'Premiação', f: [['categoria', 'Categoria'], ['descricao', 'Descrição do prêmio'], ['vencedor', 'Vencedor(a) (aparece no clique)'], ['img', 'Foto do vencedor (opcional)', 'img']] },
+  homenagem: { n: 'Homenagem', f: [['titulo', 'Título'], ['nomes', 'Homenageados, um por linha', 'area'], ['texto', 'Mensagem', 'area'], ['img', 'Foto', 'img']] },
+  fim: { n: 'Encerramento', f: [['titulo', 'Título'], ['titulo2', 'Segunda linha (destaque)'], ['texto', 'Texto'], ['img', 'Foto de fundo', 'img']] }
+};
+const COMMON = [['resp', 'Quem preenche'], ['status', 'Situação', 'status'], ['notas', 'Notas do apresentador', 'area']];
+let cur = 0, reveal = {};
+const sorted = () => [...S.slides].sort((a, b) => a.ordem - b.ordem);
+const lines = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
+const pipes = t => lines(t).map(l => l.split('|').map(s => s.trim()));
+function palVars() { const p = Object.assign({}, PRESETS['Sotreq (amarelo e grafite)'], (S.cfg.palette || {}).cores || {}); return Object.entries(p).map(([k, v]) => `--${k}:${esc(v)}`).join(';'); }
+const LOGO = () => safeImg((S.cfg.palette || {}).logo);
+const frame = (inner, t) => `<div class="bars"></div>${LOGO() ? `<img class="logo" src="${LOGO()}" alt="">` : ''}${t ? `<div class="ttl">${esc(t)}</div>` : ''}${inner}`;
+const imgOr = (u, label, st) => safeImg(u) ? `<img class="cov" src="${safeImg(u)}" alt="" style="${st || ''}">` : `<div class="ph" style="width:100%;height:100%;${st || ''}">${esc(label)}</div>`;
+
+function slideHTML(s, rv) {
+  const R = {
+    capa: () => `<div class="bars"></div><div style="position:absolute;right:0;top:0;bottom:0;width:820px;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)">${imgOr(s.img, 'Foto da capa')}</div>
+      <div style="position:absolute;left:90px;top:250px;width:640px"><div style="font:600 24px Inter;letter-spacing:4px;text-transform:uppercase;color:var(--sp)">${esc(s.eyebrow)}</div><div style="font:300 76px/1.05 Inter;color:var(--sk);margin-top:16px">${esc(s.titulo)}</div><div style="height:2px;background:var(--sm);opacity:.4;margin:26px 0 18px;width:560px"></div><div style="font:400 28px/1.35 Inter;color:var(--st)">${esc(s.subtitulo)}</div><div style="font:600 24px Inter;color:var(--sm);margin-top:16px">${esc(s.data)}</div></div>
+      <div style="position:absolute;left:90px;bottom:34px;width:560px;font-size:18px;line-height:1.35;color:var(--sm)">${esc(s.rodape)}</div>${LOGO() ? `<img src="${LOGO()}" alt="" style="position:absolute;right:0;bottom:0;height:70px">` : ''}`,
+    mural: () => { const f = s.fotos || []; const n = Math.max(f.length, 1); const cols = Math.min(13, Math.max(4, Math.ceil(Math.sqrt(n * 2.1)))); const rows = Math.ceil(n / cols); const w = Math.floor((1430 - (cols - 1) * 12) / cols); const h = Math.min(Math.floor((640 - (rows - 1) * 12) / rows), Math.round(w * 1.25));
+      return frame(`<div style="position:absolute;left:90px;top:112px;font-size:24px;color:var(--sm)">${esc(s.subtitulo)}</div><div style="position:absolute;left:90px;right:60px;top:170px;bottom:40px;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:12px;align-content:center">${f.length ? f.map(p => `<div style="background:#fff;padding:${Math.max(4, w * .06)}px ${Math.max(4, w * .06)}px 0;box-shadow:0 2px 8px rgba(0,0,0,.22);height:${h}px;display:flex;flex-direction:column"><div style="flex:1;min-height:0;background:#ddd">${safeImg(p.img) ? `<img src="${safeImg(p.img)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : ''}</div><div style="font:600 ${Math.max(10, Math.min(18, w / 8))}px/1.6 Inter;color:#222;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.nome)}</div></div>`).join('') : `<div class="ph" style="grid-column:1/-1;height:560px">As fotos de infância entram aqui depois do formulário</div>`}</div>`, s.titulo); },
+    agenda: () => { const its = s.usarCrono ? (S.cfg.cronograma || []).map(r => [r.h.split(/\s*[–-]\s*/)[0], r.a]) : pipes(s.itens); const half = Math.ceil(its.length / 2);
+      const col = arr => arr.map(([h, a]) => `<div style="display:flex;gap:22px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1)"><span style="font:700 34px 'Barlow Condensed';color:var(--sk);width:96px;flex:none">${esc(h)}</span><span style="font:400 24px/1.25 Inter">${esc(a)}</span></div>`).join('');
+      return frame(`<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;top:150px">${'<div>' + col(its.slice(0, half)) + '</div><div>' + col(its.slice(half)) + '</div>'}</div>`, s.titulo); },
+    divisor: () => `<div style="position:absolute;inset:0;background:var(--sd)"></div><div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--sp)"></div>${safeImg(s.img) ? `<div style="position:absolute;right:0;top:0;bottom:0;width:640px;opacity:.85">${imgOr(s.img, '')}</div>` : ''}
+      <div style="position:absolute;left:110px;top:270px;width:${safeImg(s.img) ? 760 : 1300}px"><div class="disp" style="font-size:120px;color:var(--sp)">${esc(s.numero)}</div><div class="disp" style="font-size:110px;color:#fff;margin-top:6px">${esc(s.titulo)}</div><div style="font:400 30px Inter;color:#cfcfc8;margin-top:22px">${esc(s.subtitulo)}</div></div>${LOGO() ? `<img src="${LOGO()}" alt="" style="position:absolute;right:40px;bottom:30px;height:50px">` : ''}`,
+    topicos: () => frame(`<div class="body" style="display:grid;grid-template-columns:${safeImg(s.img) ? '1fr 560px' : '1fr'};gap:50px;top:170px"><div class="pnl" style="padding-top:44px">${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}<ul class="bl">${lines(s.itens).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>${safeImg(s.img) ? `<div style="border-radius:16px;overflow:hidden">${imgOr(s.img, '')}</div>` : ''}</div>`, s.titulo),
+    kpis: () => { const k = pipes(s.kpis); const c = Math.min(3, Math.max(1, k.length));
+      return frame(`<div class="body" style="top:160px;display:flex;flex-direction:column;gap:26px">${s.tag ? `<span class="tag" style="align-self:flex-start">${esc(s.tag)}</span>` : ''}<div style="display:grid;grid-template-columns:repeat(${c},1fr);gap:22px">${k.map(([n, v, m, cm]) => `<div class="pnl" style="padding:22px 26px"><div style="font:600 20px Inter;color:var(--sm);text-transform:uppercase;letter-spacing:1px">${esc(n)}</div><div class="disp" style="font-size:78px;color:var(--sk);margin-top:6px">${esc(v || '—')}</div>${m ? `<div style="font:500 20px Inter;margin-top:4px">Meta: ${esc(m)}</div>` : ''}${cm ? `<div style="font:400 18px/1.35 Inter;color:var(--sm);margin-top:8px">${esc(cm)}</div>` : ''}</div>`).join('')}</div>${s.texto ? `<div style="font:400 24px/1.45 Inter;border-left:6px solid var(--sp);padding-left:20px">${esc(s.texto)}</div>` : ''}</div>`, s.titulo); },
+    coord: () => { const org = pipes(s.organo);
+      return frame(`<div style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.nome)}</div><div class="body" style="top:180px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+        <div class="pnl" style="padding-top:44px"><span class="tag">Organograma</span>${safeImg(s.img) ? `<div style="height:520px">${imgOr(s.img, '', 'object-fit:contain')}</div>` : `<div style="display:grid;gap:10px">${org.map(([n, f]) => `<div style="background:var(--sb);border-radius:10px;padding:10px 14px;border-left:6px solid var(--sp)"><div style="font:600 22px Inter">${esc(n)}</div><div style="font:400 18px Inter;color:var(--sm)">${esc(f)}</div></div>`).join('')}</div>`}</div>
+        <div class="pnl" style="padding-top:44px"><span class="tag">Resultados 2026</span><ul class="bl" style="font-size:24px">${lines(s.resultados).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+        <div class="pnl" style="padding-top:44px"><span class="tag">Desafios 2027</span><ul class="bl" style="font-size:24px">${lines(s.desafios).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div></div>`, s.titulo); },
+    dinamica: () => frame(`<div class="body" style="top:170px;display:grid;grid-template-columns:1fr 560px;gap:50px"><div style="display:flex;flex-direction:column;gap:24px"><div class="pnl" style="padding-top:44px">${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}<ol style="margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:p">${lines(s.passos).map((l, i) => `<li style="display:flex;gap:18px;align-items:flex-start;font:400 27px/1.3 Inter"><span style="flex:none;width:46px;height:46px;border-radius:23px;background:var(--sp);color:var(--spt);font:800 26px/46px 'Barlow Condensed';text-align:center">${i + 1}</span><span>${esc(l)}</span></li>`).join('')}</ol></div>${s.aviso ? `<div style="background:var(--sd);color:#fff;border-radius:14px;padding:20px 26px;font:600 28px/1.3 Inter;display:flex;gap:16px;align-items:center">${icon('estrela', 36, 'currentColor')}<span>${esc(s.aviso)}</span></div>` : ''}</div><div style="border-radius:16px;overflow:hidden">${imgOr(s.img, 'Imagem da dinâmica')}</div></div>`, s.titulo),
+    quem: () => frame(`<div style="position:absolute;left:90px;top:130px"><span class="tag">Quem é quem?</span></div><div style="position:absolute;left:140px;right:140px;top:240px;text-align:center"><div style="font:300 120px/1 Inter;color:var(--sp)">“</div><div style="font:400 46px/1.3 Inter;color:var(--sk)">${esc(s.curiosidade)}</div></div>
+      <div style="position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:24px">${rv ? `${safeImg(s.img) ? `<img src="${safeImg(s.img)}" alt="" style="width:130px;height:130px;object-fit:cover;border-radius:65px;border:5px solid var(--sp)">` : ''}<span class="disp" style="font-size:80px;color:var(--sk);animation:pop .5s">${esc(s.resposta)}</span>` : `<span style="font:500 26px Inter;color:var(--sm);border:2px dashed var(--sm);border-radius:40px;padding:14px 30px">Clique para revelar</span>`}</div>`),
+    premio: () => `<div style="position:absolute;inset:0;background:var(--sd)"></div><div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--sp)"></div>${LOGO() ? `<img src="${LOGO()}" alt="" style="position:absolute;right:40px;top:30px;height:50px">` : ''}
+      <div style="position:absolute;left:0;right:0;top:110px;text-align:center"><div style="display:inline-block">${icon('trofeu', 110, 'var(--sp)')}</div><div style="font:600 26px Inter;letter-spacing:5px;text-transform:uppercase;color:var(--sp);margin-top:10px">Destaques do Ano 2026</div><div class="disp" style="font-size:104px;color:#fff;margin-top:12px">${esc(s.categoria)}</div><div style="font:400 26px Inter;color:#cfcfc8;margin-top:12px">${esc(s.descricao)}</div></div>
+      <div style="position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:30px">${rv ? `${safeImg(s.img) ? `<img src="${safeImg(s.img)}" alt="" style="width:170px;height:170px;object-fit:cover;border-radius:85px;border:6px solid var(--sp)">` : ''}<span class="disp" style="font-size:96px;color:var(--sp);animation:pop .6s">${esc(s.vencedor || 'A definir')}</span>` : `<span style="font:500 28px Inter;color:#cfcfc8;border:2px dashed #888;border-radius:40px;padding:16px 34px;animation:drum 1s infinite">E o destaque vai para…</span>`}</div>`,
+    homenagem: () => frame(`<div class="body" style="top:170px;display:grid;grid-template-columns:560px 1fr;gap:56px"><div style="border-radius:16px;overflow:hidden">${imgOr(s.img, 'Foto da homenagem')}</div><div style="display:flex;flex-direction:column;justify-content:center;gap:24px"><span class="tag" style="align-self:flex-start">Homenagem</span><div style="display:grid;gap:6px">${lines(s.nomes).map(n => `<div class="disp" style="font-size:64px;color:var(--sk)">${esc(n)}</div>`).join('')}</div><div style="font:400 28px/1.45 Inter">${esc(s.texto)}</div></div></div>`, s.titulo),
+    fim: () => `<div style="position:absolute;inset:0;background:var(--sd)">${safeImg(s.img) ? `<img class="cov" src="${safeImg(s.img)}" alt="" style="opacity:.42">` : ''}</div><div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--sp)"></div>
+      <div style="position:absolute;left:110px;bottom:180px"><div class="disp" style="font-size:130px;color:#fff">${esc(s.titulo)}</div><div class="disp" style="font-size:130px;color:var(--sp)">${esc(s.titulo2)}</div><div style="font:400 32px Inter;color:#e6e6e0;margin-top:22px">${esc(s.texto)}</div></div>${LOGO() ? `<img src="${LOGO()}" alt="" style="position:absolute;right:40px;bottom:30px;height:56px">` : ''}`
+  };
+  return `<div class="sl" style="${palVars()}">${(R[s.tipo] || R.topicos)()}</div>`;
+}
+const styleAnim = document.createElement('style');
+styleAnim.textContent = '@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes drum{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.sl *{animation:none!important}}';
+document.head.appendChild(styleAnim);
+
+function fitStage() { const w = $('#stagewrap'); if (w) $('#stage').style.transform = `scale(${w.clientWidth / 1600})`; }
+function renderDeck() {
+  const L = sorted(); if (cur >= L.length) cur = Math.max(0, L.length - 1);
+  $('#addtype').innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
+  $('#thumbs').innerHTML = L.map((s, i) => `<button class="th" data-i="${i}" aria-current="${i === cur}"><div class="tw"><div class="scaler" style="transform:scale(${180 / 1600})">${slideHTML(s, true)}</div></div><small><span>${i + 1}. ${esc(TYPES[s.tipo]?.n || '')}</span><span class="badge ${s.status === 'pronto' ? 'ok' : 'pend'}">${s.status === 'pronto' ? 'pronto' : esc(s.resp || 'a preencher')}</span></small></button>`).join('') || '<p class="sub">Nenhum slide ainda.</p>';
+  document.querySelectorAll('.th .scaler').forEach(sc => { const tw = sc.parentElement; sc.style.transform = `scale(${(tw.clientWidth || 180) / 1600})`; });
+  const s = L[cur];
+  $('#stage').innerHTML = s ? slideHTML(s, true) : ''; fitStage();
+  $('#slmeta').textContent = s ? `Slide ${cur + 1} de ${L.length} · ${TYPES[s.tipo]?.n || ''} · preenche: ${s.resp || '—'}` : '';
+  renderInsp();
+}
+function renderInsp() {
+  const box = $('#insp'); if (box.contains(document.activeElement) && document.activeElement.matches('input,textarea,select')) return;
+  const s = sorted()[cur]; if (!s) { box.innerHTML = ''; return; }
+  const T = TYPES[s.tipo] || TYPES.topicos;
+  const f = ([k, l, kind]) => {
+    if (kind === 'img') return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l}</div><div class="imgf"><img src="${safeImg(s[k])}" alt=""><button class="btn sm" data-simg="${k}">Escolher foto</button>${s[k] ? `<button class="btn sm" data-sclr="${k}">Remover</button>` : ''}</div></div>`;
+    if (kind === 'area') return `<label>${l}<textarea data-sk="${k}">${esc(s[k])}</textarea></label>`;
+    if (kind === 'check') return `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sk="${k}" ${s[k] ? 'checked' : ''}> ${l}</label>`;
+    if (kind === 'status') return `<label>${l}<select data-sk="${k}"><option value="pendente" ${s[k] !== 'pronto' ? 'selected' : ''}>A preencher</option><option value="pronto" ${s[k] === 'pronto' ? 'selected' : ''}>Pronto</option></select></label>`;
+    if (kind === 'fotos') return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l}</div><div style="display:grid;gap:6px">${(s.fotos || []).map((p, i) => `<div class="imgf" data-fi="${i}"><img src="${safeImg(p.img)}" alt=""><input data-fn value="${esc(p.nome)}" aria-label="Nome" style="flex:1"><button class="del" data-fdel aria-label="Remover">×</button></div>`).join('')}</div><button class="btn sm" data-fadd style="margin-top:6px">+ Adicionar foto</button></div>`;
+    return `<label>${l}<input data-sk="${k}" value="${esc(s[k])}"></label>`;
+  };
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(T.n)}</b><span class="badge">${cur + 1}/${S.slides.length}</span></div>${T.f.map(f).join('')}<hr style="border:0;border-top:1px solid var(--line);width:100%">${COMMON.map(f).join('')}`;
+}
+function saveSlide(s, now) { const { id, ...d } = s; if (now) save('slides/' + id, clone(d)); else later('sl' + id, () => save('slides/' + id, clone(d)), 700); }
+function refreshStage() { const s = sorted()[cur]; $('#stage').innerHTML = s ? slideHTML(s, true) : ''; const th = document.querySelector(`.th[data-i="${cur}"] .scaler`); if (th && s) th.innerHTML = slideHTML(s, true); }
+$('#insp').addEventListener('input', e => {
+  const s = sorted()[cur]; if (!s) return; const el = e.target;
+  if (el.dataset.sk) s[el.dataset.sk] = el.type === 'checkbox' ? el.checked : el.value;
+  else if (el.hasAttribute('data-fn')) s.fotos[+el.closest('[data-fi]').dataset.fi].nome = el.value;
+  else return;
+  refreshStage(); saveSlide(s);
+});
+$('#insp').addEventListener('focusout', () => setTimeout(() => { if (!$('#insp').contains(document.activeElement)) renderDeck(); }, 80));
+$('#insp').addEventListener('click', e => {
+  const s = sorted()[cur]; const b = e.target.closest('button'); if (!s || !b) return;
+  if (b.dataset.simg) { pickImage(url => { s[b.dataset.simg] = url; saveSlide(s, true); renderDeck(); }); }
+  else if (b.dataset.sclr) { s[b.dataset.sclr] = ''; saveSlide(s, true); renderDeck(); }
+  else if (b.hasAttribute('data-fadd')) { pickImage(url => { s.fotos = [...(s.fotos || []), { img: url, nome: '' }]; saveSlide(s, true); renderDeck(); }, 600); }
+  else if (b.hasAttribute('data-fdel')) { s.fotos.splice(+b.closest('[data-fi]').dataset.fi, 1); saveSlide(s, true); renderDeck(); }
+});
+$('#thumbs').addEventListener('click', e => { const b = e.target.closest('.th'); if (!b) return; cur = +b.dataset.i; renderDeck(); });
+function renumber(L) { L.forEach((s, i) => { if (s.ordem !== i + 1) { s.ordem = i + 1; saveSlide(s, true); } }); }
+$('#addslide').addEventListener('click', () => { const L = sorted(); const t = $('#addtype').value; const s = { id: newId('sl'), tipo: t, ordem: 0, resp: '', status: 'pendente', titulo: TYPES[t].n }; L.splice(cur + 1, 0, s); S.slides.push(s); renumber(L); cur = cur + 1; renderDeck(); });
+$('#dup').addEventListener('click', () => { const L = sorted(); const o = L[cur]; if (!o) return; const s = Object.assign(clone(o), { id: newId('sl') }); L.splice(cur + 1, 0, s); S.slides.push(s); renumber(L); cur++; renderDeck(); });
+$('#up').addEventListener('click', () => { const L = sorted(); if (cur < 1) return; [L[cur - 1], L[cur]] = [L[cur], L[cur - 1]]; renumber(L); cur--; renderDeck(); });
+$('#down').addEventListener('click', () => { const L = sorted(); if (cur >= L.length - 1) return; [L[cur + 1], L[cur]] = [L[cur], L[cur + 1]]; renumber(L); cur++; renderDeck(); });
+$('#delslide').addEventListener('click', e => {
+  const b = e.currentTarget; if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Confirmar exclusão'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Excluir'; }, 3000); return; }
+  delete b.dataset.arm; b.textContent = 'Excluir';
+  const L = sorted(); const s = L[cur]; if (!s) return; S.slides = S.slides.filter(x => x.id !== s.id); remove('slides/' + s.id); L.splice(cur, 1); renumber(L); cur = Math.max(0, cur - 1); renderDeck();
+});
+/* paleta */
+function renderPal() {
+  const P = S.cfg.palette = S.cfg.palette || {}; const c = Object.assign({}, PRESETS['Sotreq (amarelo e grafite)'], P.cores || {});
+  $('#presets').innerHTML = Object.entries(PRESETS).map(([n, p]) => `<button class="pre" data-pre="${esc(n)}"><i style="background:${p.sp}"></i><i style="background:${p.sd}"></i><i style="background:${p.sl}"></i>&nbsp;${esc(n)}</button>`).join('');
+  $('#palf').innerHTML = Object.entries(PALN).map(([k, n]) => `<label><input type="color" data-pk="${k}" value="${esc(c[k])}">${n}</label>`).join('');
+  $('#logof').innerHTML = `<img src="${LOGO()}" alt="" style="width:120px;object-fit:contain"><button class="btn sm" id="logobtn">Trocar logo</button>`;
+}
+$('#palbtn').addEventListener('click', () => { renderPal(); $('#paldlg').showModal(); });
+$('#palclose').addEventListener('click', () => $('#paldlg').close());
+$('#paldlg').addEventListener('click', e => {
+  const p = e.target.closest('[data-pre]');
+  if (p) { S.cfg.palette.cores = clone(PRESETS[p.dataset.pre]); saveCfg(); renderPal(); renderDeck(); }
+  if (e.target.id === 'logobtn') pickImage(url => { S.cfg.palette.logo = url; saveCfg(); renderPal(); renderDeck(); renderHeader(); });
+});
+$('#paldlg').addEventListener('input', e => { const k = e.target.dataset.pk; if (!k) return; S.cfg.palette.cores = Object.assign({}, PRESETS['Sotreq (amarelo e grafite)'], S.cfg.palette.cores || {}, { [k]: e.target.value }); later('cfg', saveCfg, 600); refreshStage(); });
+/* tela cheia */
+let si = 0;
+function fitShow() { const st = $('#showstage'); if (!$('#show').classList.contains('on')) return; const k = Math.min(innerWidth / 1600, innerHeight / 900); st.style.transform = `translate(${(innerWidth - 1600 * k) / 2}px,${(innerHeight - 900 * k) / 2}px) scale(${k})`; }
+function drawShow() { const L = sorted(); const s = L[si]; $('#showstage').innerHTML = s ? slideHTML(s, !!reveal[s.id] || !['quem', 'premio'].includes(s.tipo)) : ''; $('#shownum').textContent = `${si + 1} / ${L.length}`; fitShow(); }
+function step(d) { const L = sorted(); const s = L[si]; if (d > 0 && s && ['quem', 'premio'].includes(s.tipo) && !reveal[s.id]) { reveal[s.id] = 1; drawShow(); return; } si = Math.max(0, Math.min(L.length - 1, si + d)); drawShow(); }
+async function startShow(from) { reveal = {}; si = from; $('#show').classList.add('on'); drawShow(); try { await $('#show').requestFullscreen(); } catch { } fitShow(); }
+function endShow() { $('#show').classList.remove('on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
+$('#present').addEventListener('click', () => startShow(0));
+$('#presentHere').addEventListener('click', () => startShow(cur));
+$('#sexit').addEventListener('click', endShow); $('#snext').addEventListener('click', () => step(1)); $('#sprev').addEventListener('click', () => step(-1));
+$('#showstage').addEventListener('click', () => step(1));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('#show').classList.remove('on'); else fitShow(); });
+document.addEventListener('keydown', e => {
+  if (!$('#show').classList.contains('on')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); step(1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); step(-1); }
+  else if (e.key === 'Escape') endShow();
+});
+
+/* ================= DADOS ================= */
+function renderAll() { renderPlano(); renderProposta(); if (!$('#v-flyer').hidden) renderFlyer(); if (!$('#v-apresentacao').hidden) renderDeck(); }
+function useSeed(msg) {
+  if (!SEED) return;
+  S.tasks = clone(SEED.tasks); S.slides = clone(SEED.slides); S.secs = clone(SEED.secs); S.cfg = clone(SEED.cfg); S.flyer = clone(SEED.flyer);
+  note(msg); renderAll();
+}
+function applyDocs(docs) {
+  for (const [p, v] of Object.entries(pending)) { if (v.del) delete docs[p]; else docs[p] = v.data; }
+  const coll = c => Object.keys(docs).filter(k => k.startsWith(c + '/')).map(k => Object.assign({ id: k.slice(c.length + 1) }, clone(docs[k])));
+  S.tasks = coll('tasks'); S.secs = coll('proposta');
+  const sel = sorted()[cur]; S.slides = coll('slides'); if (sel) { const i = sorted().findIndex(x => x.id === sel.id); if (i >= 0) cur = i; }
+  S.cfg = clone(docs['config/geral'] || {});
+  if (!$('#flyform').contains(document.activeElement)) S.flyer = clone(docs['config/flyer'] || {});
+  renderPlano(); renderProposta(); renderHeader();
+  if (!$('#v-flyer').hidden && !$('#flyform').contains(document.activeElement)) renderFlyer();
+  if (!$('#v-apresentacao').hidden && !$('#insp').contains(document.activeElement)) renderDeck();
+  if ($('#show').classList.contains('on')) drawShow();
+}
+async function pull() {
+  if (!API || document.hidden) return;
+  try {
+    const r = await fetch(API + '?t=' + Date.now()); const j = await r.json(); if (!j.ok) throw 0;
+    if (!Object.keys(j.docs).length && !seeded) { seeded = true; await seed(); return pull(); }
+    applyDocs(j.docs); if (!Object.keys(pending).length) { lastOk = lastOk || new Date(); setStat('ok'); }
+  } catch { setStat('erro'); }
+}
+async function seed() {
+  const ops = [];
+  for (const t of SEED.tasks) { const { id, ...d } = t; ops.push({ op: 'set', path: 'tasks/' + id, data: d }); }
+  for (const t of SEED.slides) { const { id, ...d } = t; ops.push({ op: 'set', path: 'slides/' + id, data: d }); }
+  for (const t of SEED.secs) { const { id, ...d } = t; ops.push({ op: 'set', path: 'proposta/' + id, data: d }); }
+  ops.push({ op: 'set', path: 'config/geral', data: SEED.cfg }, { op: 'set', path: 'config/flyer', data: SEED.flyer });
+  try { await api({ op: 'batch', ops, por: 'conteúdo inicial' }); } catch { setStat('erro'); }
+}
+try { $('#quem').value = localStorage.getItem('painel-nome') || ''; } catch { }
+$('#quem').addEventListener('change', () => { try { localStorage.setItem('painel-nome', $('#quem').value); } catch { } });
+addEventListener('beforeunload', e => { if (Object.keys(pending).length) { e.preventDefault(); e.returnValue = ''; } });
+if (API) { setStat('load'); pull(); setInterval(pull, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); }
+else { useSeed(''); setStat('local'); }
+route(); renderHeader();
+setInterval(() => { renderHeader(); }, 3600000);
+}
+</script>
+</body>
+</html>
