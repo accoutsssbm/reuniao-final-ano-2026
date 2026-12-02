@@ -26,3 +26,14 @@ Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implanta
 ## Sons da premiação
 `audio/rufar.mp3` toca em loop no slide de destaque até o clique que revela o vencedor; `audio/aplausos.mp3` toca nessa revelação. Para trocar, substitua os arquivos mantendo os nomes.
 Origem (Wikimedia Commons): "Drum Roll - Concert Band - United States Air Force Band" (domínio público) e "Sound Effects - Applause after a concert" (CC0), recortados.
+
+## Senhas de acesso
+As senhas ficam em `config.js` (`PAINEL_SENHAS`), gravadas como SHA-256. Três perfis:
+- admin: vê e edita tudo;
+- comissao: tudo, menos os slides de Premiação (Destaques do Ano);
+- coordenador: só a aba Apresentação e só os slides em que ele aparece em "Quem preenche".
+
+O bloqueio é feito no navegador. Ele impede o acesso casual, mas os dados da planilha continuam chegando a quem abre a página; quem souber usar as ferramentas do navegador consegue ver o conteúdo. Não guarde no painel nada que precise de sigilo real.
+
+## Slides fixos
+"Nosso jeito" (`img/nosso-jeito.jpg`) e "Segurança: 5 regras" (`img/regras-seguranca.png`) entram sozinhos logo depois da capa e não podem ser excluídos nem movidos.

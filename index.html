@@ -133,7 +133,7 @@ h2{font:700 26px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;marg
 .insp label{display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
 .insp input,.insp textarea,.insp select{border:1px solid var(--line);border-radius:7px;padding:7px;background:var(--bg);font-size:14px;color:var(--ink);font-weight:400}
 .insp textarea{min-height:90px;resize:vertical}
-.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--soft);font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:var(--soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%;flex:none;align-self:flex-start}
 .badge.ok{background:#DDEFD9;color:#1F5F2B}.badge.pend{background:#FFF0B8;color:#6B5200}
 .pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pal label{display:flex;gap:6px;align-items:center;font-size:12px}
@@ -176,12 +176,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sl .ovi,.sl .ovi *{font-style:italic!important}
 .sl .ovt,.sl .ovt *{text-transform:var(--et)!important}
 /* editor visual */
-.edbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--mut)}
 #stage{touch-action:none;cursor:default}
 #stage *,.th *{animation:none!important}
 #stage [data-el],#stage [data-x]{cursor:move}
 #selbox{position:absolute;border:2px dashed #1a73e8;pointer-events:none;z-index:5;box-sizing:border-box}
-#selh{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;background:#1a73e8;border:2px solid #fff;border-radius:3px;pointer-events:auto;cursor:nwse-resize;touch-action:none}
 .selp{display:grid;gap:8px;background:var(--soft);border-radius:10px;padding:10px}
 .selp .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .selp .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -202,6 +200,60 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #upbox.err .upbar i{animation:none;left:0;width:100%;background:#C4321B}
 @keyframes upgo{to{left:100%}}
 .sl .disp{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.92}
+.sl .ovu,.sl .ovu *{text-decoration-line:var(--ed)!important}
+.sl .ovs,.sl .ovs *{letter-spacing:var(--es)!important}
+.sl .ovl,.sl .ovl *{line-height:var(--el)!important}
+.sl .ovg{background:var(--eg)!important}
+/* faixa de formatação (no formato do PowerPoint) */
+.ribbon{display:flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 4px;margin-bottom:12px;row-gap:6px}
+.rg{display:flex;flex-direction:column;gap:3px;padding:0 8px;border-right:1px solid var(--line)}
+.rg:last-child{border-right:0}
+.rgc{display:grid;gap:3px;align-content:start;flex:1}
+.rr{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.rgn{font-size:11px;color:var(--mut);text-align:center;margin-top:2px}
+.rb{position:relative;min-width:30px;height:30px;border:1px solid transparent;background:transparent;border-radius:5px;padding:0 6px;font-size:14px;line-height:1;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink)}
+.rb:hover:not(:disabled){background:var(--soft);border-color:var(--line)}
+.rb[aria-pressed=true]{background:light-dark(#DCE6F7,#23344F);border-color:light-dark(#9DB8E6,#4D6EA6)}
+.rb svg{display:block}
+.rb .cbar{display:block;width:18px;height:4px;border-radius:1px}
+.rb input[type=color]{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;border:0;cursor:pointer}
+.ribbon select,.ribbon input[type=number]{height:30px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font-size:13px;padding:0 4px}
+.ribbon input[type=number]{width:66px}
+.ribbon .rbl{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
+.ribbon :disabled{opacity:.38;cursor:default}
+.ribbon .rbtxt{font-size:12px;padding:0 6px;border:1px solid var(--line);background:var(--bg)}
+.ribbon input.sm{width:54px}
+#selbox .hd{position:absolute;width:12px;height:12px;background:#fff;border:2px solid #1a73e8;border-radius:50%;pointer-events:auto;touch-action:none;margin:-6px 0 0 -6px}
+#selbox .hd[data-h=nw],#selbox .hd[data-h=se]{cursor:nwse-resize}#selbox .hd[data-h=ne],#selbox .hd[data-h=sw]{cursor:nesw-resize}
+#selbox .hd[data-h=n],#selbox .hd[data-h=s]{cursor:ns-resize}#selbox .hd[data-h=e],#selbox .hd[data-h=w]{cursor:ew-resize}
+/* listas editáveis (organograma, cards, fotos) */
+.lst{display:grid;gap:8px}
+.li{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:6px;background:var(--bg)}
+.li .lh{display:flex;gap:8px;align-items:center}
+.li .lh img{width:52px;height:52px;object-fit:cover;border-radius:50%;background:var(--soft);flex:none}
+.li .lh img.sq{border-radius:6px;width:64px;height:44px}
+.li input,.li select,.li textarea{width:100%;max-width:100%}
+.li textarea{min-height:52px!important}
+.li .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+/* acesso */
+#gate{position:fixed;inset:0;z-index:90;background:var(--k);display:grid;place-items:center;padding:16px}
+#gate[hidden]{display:none}
+#gate form{background:var(--card);color:var(--ink);border-radius:14px;padding:26px;width:min(380px,100%);display:grid;gap:12px;border-top:6px solid var(--y)}
+#gate h3{margin:0;font:800 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+#gate input{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:16px;width:100%}
+#gate .err{color:#C4321B;font-size:13px;min-height:18px;margin:0}
+.acc{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.coordsel{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:14px}
+/* transição entre slides na apresentação */
+#showstage .shs{position:absolute;inset:0}
+#showstage .shs.in{animation:shin .55s ease both}
+@keyframes shin{from{opacity:0}to{opacity:1}}
+#show .sl .rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#showstage .shs.in,#show .sl .rise{animation:none}}
+/* apresentação usa mais largura em telas grandes */
+body:has(#v-apresentacao:not([hidden])) :is(main,.topin,.tabs,.sbin,.note){max-width:1840px}
+@media(max-width:700px){.ribbon{flex-wrap:nowrap;overflow-x:auto}.rg{flex:none}.who input{width:150px}.deckbar .btn{padding:7px 10px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -217,7 +269,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <a href="#apresentacao" data-t="apresentacao">Apresentação</a>
   </nav>
 </header>
-<div class="savebar"><div class="sbin"><span id="sstat" class="sstat"></span><span class="sp"></span><label class="who">Seu nome <input id="quem" autocomplete="name" placeholder="para registrar quem editou"></label></div></div>
+<div class="savebar"><div class="sbin"><span id="sstat" class="sstat"></span><span class="sp"></span><span class="acc" id="acc" hidden></span><label class="who">Seu nome <input id="quem" autocomplete="name" placeholder="para registrar quem editou"></label></div></div>
 <p class="note" id="note"></p>
 <main>
   <section id="v-plano">
@@ -259,7 +311,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <button class="btn" id="delslide">Excluir</button>
       <button class="btn" id="palbtn">Cores e logo</button>
     </div>
-    <div class="deck"><div class="thumbs" id="thumbs"></div><div><div class="edbar" id="edbar"><span>Inserir:</span><button class="btn sm" data-ins="texto">Texto</button><button class="btn sm" data-ins="ret">Retângulo</button><button class="btn sm" data-ins="circ">Círculo</button><button class="btn sm" data-ins="tri">Triângulo</button><button class="btn sm" data-ins="estrela">Estrela</button><button class="btn sm" data-ins="seta">Seta</button><button class="btn sm" data-ins="linha">Linha</button><button class="btn sm" data-ins="img">Imagem</button></div><div class="stagewrap" id="stagewrap"><div class="scaler" id="stage"></div><div id="selbox" hidden><div id="selh" title="Arraste para mudar o tamanho"></div></div></div><p class="cap" id="slmeta"></p></div><div class="insp" id="insp"></div></div>
+    <div class="coordsel" id="coordsel" hidden></div>
+    <div class="ribbon" id="ribbon" aria-label="Formatação"></div>
+    <div class="deck"><div class="thumbs" id="thumbs"></div><div><div class="stagewrap" id="stagewrap"><div class="scaler" id="stage"></div><div id="selbox" hidden><i class="hd" data-h="nw" style="left:0;top:0"></i><i class="hd" data-h="n" style="left:50%;top:0"></i><i class="hd" data-h="ne" style="left:100%;top:0"></i><i class="hd" data-h="e" style="left:100%;top:50%"></i><i class="hd" data-h="se" style="left:100%;top:100%"></i><i class="hd" data-h="s" style="left:50%;top:100%"></i><i class="hd" data-h="sw" style="left:0;top:100%"></i><i class="hd" data-h="w" style="left:0;top:50%"></i></div></div><p class="cap" id="slmeta"></p></div><div class="insp" id="insp"></div></div>
   </section>
 </main>
 
@@ -267,6 +321,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <div id="show" role="dialog" aria-label="Apresentação"><div class="scaler" id="showstage"></div><div class="hud"><span id="shownum"></span><button id="sprev">◀</button><button id="snext">▶</button><button id="sexit">Sair (Esc)</button></div></div>
 <input type="file" id="filein" accept="image/*" hidden>
+<div id="gate" hidden><form id="gateform"><img src="img/logo.png" alt="Sotreq CAT" style="height:40px;justify-self:start"><h3>Painel da Reunião 2026</h3><label style="display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600">Senha de acesso<input type="password" id="gatepw" autocomplete="current-password" required></label><p class="err" id="gateerr" role="alert"></p><button class="btn y" type="submit">Entrar</button></form></div>
 <div id="upbox" hidden role="status" aria-live="polite"><img id="upimg" alt=""><div style="flex:1;min-width:0"><div class="upt" id="upt"></div><div class="ups" id="ups"></div><div class="upbar"><i></i></div></div><button class="btn sm" id="upretry" hidden>Tentar de novo</button></div>
 
 <script>
@@ -324,7 +379,8 @@ try { localStorage.getItem('x'); } catch { }
 /* ---------- abas ---------- */
 const TABS = ['plano','proposta','flyer','apresentacao'];
 function route() {
-  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plano';
+  let t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'plano';
+  if (ACESSO.nivel === 'coordenador') t = 'apresentacao';
   for (const k of TABS) $('#v-'+k).hidden = k !== t;
   document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? 'page' : 'false'));
   if (t === 'flyer') renderFlyer();
@@ -475,9 +531,31 @@ $('#doc').addEventListener('focusout', () => setTimeout(() => { if (!editingSec 
 function saveCfg() { save('config/geral', clone(S.cfg)); }
 
 /* ================= UPLOAD DE IMAGEM ================= */
-let pickCb = null, pickMax = 1400;
-function pickImage(cb, max) { pickCb = cb; pickMax = max || 1400; $('#filein').value = ''; $('#filein').click(); }
+let pickCb = null, pickMax = 1400, pickMany = null;
+function pickImage(cb, max) { pickCb = cb; pickMany = null; pickMax = max || 1400; $('#filein').multiple = false; $('#filein').value = ''; $('#filein').click(); }
+/* várias fotos de uma vez: cada uma é enviada em sequência e entregue com um nome tirado do arquivo */
+function pickImages(cbEach, max) { pickMany = cbEach; pickCb = null; pickMax = max || 1400; $('#filein').multiple = true; $('#filein').value = ''; $('#filein').click(); }
+function nomeDoArquivo(f) {
+  let n = String(f.name || '').replace(/\.[^.]+$/, '');
+  if (n.includes(' - ')) n = n.split(' - ').pop();
+  n = n.replace(/[_]+/g, ' ').trim();
+  return /^(img|dsc|pxl|whatsapp|screenshot|captura|foto|image|imagem|photo|wp)\b/i.test(n) || !/[a-zà-ú]{2}/i.test(n) ? '' : n;
+}
+async function enviarLote(files, max, cbEach) {
+  const n = files.length; let ok = 0, falhas = 0;
+  for (let i = 0; i < n; i++) {
+    up.show(`Enviando ${i + 1} de ${n}…`, '', ''); up.tick(0);
+    try {
+      const dataUrl = await shrink(files[i], max); $('#upimg').src = dataUrl;
+      const url = API ? (await api({ op: 'img', dataUrl })).url : dataUrl;
+      cbEach(url, nomeDoArquivo(files[i])); ok++;
+    } catch { falhas++; }
+  }
+  if (falhas) up.fail(`${ok} de ${n} fotos enviadas`, `${falhas} não foram enviadas. Verifique a conexão e adicione de novo as que faltaram.`);
+  else up.done(n === 1 ? 'Foto enviada' : `${n} fotos enviadas`);
+}
 $('#filein').addEventListener('change', async e => {
+  if (pickMany) { const files = [...e.target.files]; const cb = pickMany; pickMany = null; if (files.length) enviarLote(files, pickMax, cb); return; }
   const f = e.target.files[0]; if (!f || !pickCb) return;
   const cb = pickCb; pickCb = null;
   up.show('Preparando a foto…', 'Reduzindo o tamanho antes de enviar', '');
@@ -489,7 +567,7 @@ $('#filein').addEventListener('change', async e => {
 const up = {
   t0: 0, tm: null,
   show(t, s, img) { const b = $('#upbox'); b.hidden = false; b.className = ''; $('#upt').textContent = t; $('#ups').textContent = s; if (img !== undefined) $('#upimg').src = img; $('#upretry').hidden = true; clearTimeout(this.hide); },
-  tick(kb) { clearInterval(this.tm); this.t0 = Date.now(); const f = () => { const sec = Math.round((Date.now() - this.t0) / 1000); $('#ups').textContent = `${kb} KB · ${sec} s` + (sec >= 15 ? ' · fotos grandes podem levar até 1 minuto, não feche a página' : ''); }; f(); this.tm = setInterval(f, 1000); },
+  tick(kb) { clearInterval(this.tm); this.t0 = Date.now(); const f = () => { const sec = Math.round((Date.now() - this.t0) / 1000); $('#ups').textContent = `${kb ? kb + ' KB · ' : ''}${sec} s` + (sec >= 15 ? ' · fotos grandes podem levar até 1 minuto, não feche a página' : ''); }; f(); this.tm = setInterval(f, 1000); },
   done(t) { clearInterval(this.tm); $('#upbox').className = 'ok'; $('#upt').textContent = t; $('#ups').textContent = `Concluído em ${Math.max(1, Math.round((Date.now() - this.t0) / 1000))} s`; this.hide = setTimeout(() => { $('#upbox').hidden = true; }, 3000); },
   fail(t, s) { clearInterval(this.tm); $('#upbox').hidden = false; $('#upbox').className = 'err'; $('#upt').textContent = t; $('#ups').textContent = s || ''; }
 };
@@ -596,16 +674,24 @@ const TYPES = {
   divisor: { n: 'Divisor de seção', f: [['numero', 'Número ou rótulo'], ['titulo', 'Título'], ['subtitulo', 'Subtítulo'], ['img', 'Foto (opcional)', 'img']] },
   topicos: { n: 'Tópicos', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['itens', 'Tópicos, um por linha', 'area'], ['img', 'Imagem (opcional)', 'img']] },
   kpis: { n: 'Indicadores', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['kpis', 'Indicadores: nome | valor | meta | comentário, um por linha', 'area'], ['texto', 'Comentário geral', 'area']] },
-  coord: { n: 'Coordenador (equipe)', f: [['titulo', 'Equipe / título'], ['nome', 'Coordenador(a)'], ['organo', 'Organograma: nome | função, um por linha', 'area'], ['img', 'Organograma em imagem (opcional)', 'img'], ['resultados', 'Resultados 2026, um por linha', 'area'], ['desafios', 'Desafios 2027, um por linha', 'area']] },
+  organo: { n: 'Organograma (equipe)', f: [['titulo', 'Equipe / título'], ['nome', 'Coordenador(a)'], ['membros', 'Pessoas do organograma', 'membros'], ['img', 'Organograma pronto em imagem (opcional, substitui o desenho)', 'img']] },
+  cards: { n: 'Resultados / desafios (cards)', f: [['titulo', 'Título'], ['nome', 'Linha abaixo do título'], ['tag', 'Etiqueta'], ['itens', 'Cards (título, texto e imagem)', 'cards'], ['texto', 'Frase de rodapé (opcional)']] },
   dinamica: { n: 'Dinâmica', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['passos', 'Passos, um por linha', 'area'], ['aviso', 'Aviso em destaque'], ['img', 'Imagem', 'img']] },
   quem: { n: 'Quem é quem?', f: [['curiosidade', 'Curiosidade', 'area'], ['resposta', 'Resposta (aparece no clique)'], ['img', 'Foto da resposta (opcional)', 'img']] },
   premio: { n: 'Premiação', f: [['categoria', 'Categoria'], ['descricao', 'Descrição do prêmio'], ['vencedor', 'Vencedor(a) (aparece no clique)'], ['img', 'Foto do vencedor (opcional)', 'img']] },
   homenagem: { n: 'Homenagem', f: [['titulo', 'Título'], ['nomes', 'Homenageados, um por linha', 'area'], ['texto', 'Mensagem', 'area'], ['img', 'Foto', 'img']] },
-  fim: { n: 'Encerramento', f: [['titulo', 'Título'], ['titulo2', 'Segunda linha (destaque)'], ['texto', 'Texto'], ['img', 'Foto de fundo', 'img']] }
+  fim: { n: 'Encerramento', f: [['titulo', 'Título'], ['titulo2', 'Segunda linha (destaque)'], ['texto', 'Texto'], ['img', 'Foto de fundo', 'img']] },
+  branco: { n: 'Em branco', f: [['titulo', 'Título (opcional)'], ['moldura', 'Mostrar a barra lateral e o logo do modelo', 'check'], ['img', 'Imagem de fundo em tela cheia (opcional)', 'img']] }
 };
 const COMMON = [['resp', 'Quem preenche'], ['status', 'Situação', 'status'], ['notas', 'Notas do apresentador', 'area']];
 let cur = 0, reveal = {};
-const sorted = () => [...S.slides].sort((a, b) => a.ordem - b.ordem);
+const slideById = id => S.slides.find(x => x.id === id) || {};
+function novoItem(s, k, img, nome) {
+  if (k === 'membros') { const M = s.membros || []; const topo = M.find(m => !m.pai); return { id: newId('m'), nome: nome || '', funcao: '', img: img || '', pai: topo ? topo.id : '' }; }
+  return { t: '', d: '', img: img || '' };
+}
+const allSlides = () => [...S.slides].sort((a, b) => a.ordem - b.ordem);
+const sorted = () => allSlides().filter(podeVer);
 const lines = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
 const pipes = t => lines(t).map(l => l.split('|').map(s => s.trim()));
 function palVars() { const p = Object.assign({}, PRESETS['Sotreq (amarelo e grafite)'], (S.cfg.palette || {}).cores || {}); return Object.entries(p).map(([k, v]) => `--${k}:${esc(v)}`).join(';'); }
@@ -631,11 +717,9 @@ function slideHTML(s, rv) {
     topicos: () => frame(`<div class="body" style="display:grid;grid-template-columns:${safeImg(s.img) ? '1fr 560px' : '1fr'};gap:50px;top:170px"><div class="pnl"${E('itens','texto')} style="padding-top:44px">${s.tag ? `<span class="tag"${E('tag','etiqueta')}>${esc(s.tag)}</span>` : ''}<ul class="bl">${lines(s.itens).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>${safeImg(s.img) ? `<div${E('img','imagem')} style="border-radius:16px;overflow:hidden">${imgOr(s.img, '', '', cr)}</div>` : ''}</div>`, s.titulo),
     kpis: () => { const k = pipes(s.kpis); const c = Math.min(3, Math.max(1, k.length));
       return frame(`<div class="body" style="top:160px;display:flex;flex-direction:column;gap:26px">${s.tag ? `<span class="tag"${E('tag','etiqueta')} style="align-self:flex-start">${esc(s.tag)}</span>` : ''}<div${E('kpis','texto')} style="display:grid;grid-template-columns:repeat(${c},1fr);gap:22px">${k.map(([n, v, m, cm]) => `<div class="pnl" style="padding:22px 26px"><div style="font:600 20px Inter;color:var(--sm);text-transform:uppercase;letter-spacing:1px">${esc(n)}</div><div class="disp" style="font-size:78px;color:var(--sk);margin-top:6px">${esc(v || '—')}</div>${m ? `<div style="font:500 20px Inter;margin-top:4px">Meta: ${esc(m)}</div>` : ''}${cm ? `<div style="font:400 18px/1.35 Inter;color:var(--sm);margin-top:8px">${esc(cm)}</div>` : ''}</div>`).join('')}</div>${s.texto ? `<div${E('texto','texto')} style="font:400 24px/1.45 Inter;border-left:6px solid var(--sp);padding-left:20px">${esc(s.texto)}</div>` : ''}</div>`, s.titulo); },
-    coord: () => { const org = pipes(s.organo);
-      return frame(`<div${E('nome','subtitulo')} style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.nome)}</div><div class="body" style="top:180px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
-        <div class="pnl"${E('org','texto')} style="padding-top:44px"><span class="tag"${E('tag1','etiqueta')}>Organograma</span>${safeImg(s.img) ? `<div style="height:520px;overflow:hidden">${imgOr(s.img, '', 'object-fit:contain', cr)}</div>` : `<div style="display:grid;gap:10px">${org.map(([n, f]) => `<div style="background:var(--sb);border-radius:10px;padding:10px 14px;border-left:6px solid var(--sp)"><div style="font:600 22px Inter">${esc(n)}</div><div style="font:400 18px Inter;color:var(--sm)">${esc(f)}</div></div>`).join('')}</div>`}</div>
-        <div class="pnl"${E('res','texto')} style="padding-top:44px"><span class="tag"${E('tag2','etiqueta')}>Resultados 2026</span><ul class="bl" style="font-size:24px">${lines(s.resultados).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
-        <div class="pnl"${E('des','texto')} style="padding-top:44px"><span class="tag"${E('tag3','etiqueta')}>Desafios 2027</span><ul class="bl" style="font-size:24px">${lines(s.desafios).map(l => `<li>${esc(l)}</li>`).join('')}</ul></div></div>`, s.titulo); },
+    organo: () => frame(`<div${E('nome','subtitulo')} style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.nome)}</div>${safeImg(s.img) ? `<div${E('img','imagem')} style="position:absolute;left:90px;right:60px;top:160px;bottom:40px;overflow:hidden">${imgOr(s.img, '', 'object-fit:contain', cr)}</div>` : orgHTML(s.membros)}`, s.titulo),
+    cards: () => cardsHTML(s),
+    branco: () => `${safeImg(s.img) ? `<div${E('img','imagem')} style="position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden">${imgOr(s.img, '', '', cr)}</div>` : ''}${s.moldura ? frame('', s.titulo) : (s.titulo ? `<div class="ttl"${E('titulo','titulo')}>${esc(s.titulo)}</div>` : '')}`,
     dinamica: () => frame(`<div class="body" style="top:170px;display:grid;grid-template-columns:1fr 560px;gap:50px"><div style="display:flex;flex-direction:column;gap:24px"><div class="pnl"${E('passos','texto')} style="padding-top:44px">${s.tag ? `<span class="tag"${E('tag','etiqueta')}>${esc(s.tag)}</span>` : ''}<ol style="margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:p">${lines(s.passos).map((l, i) => `<li style="display:flex;gap:18px;align-items:flex-start;font:400 27px/1.3 Inter"><span style="flex:none;width:46px;height:46px;border-radius:23px;background:var(--sp);color:var(--spt);font:800 26px/46px 'Barlow Condensed';text-align:center">${i + 1}</span><span>${esc(l)}</span></li>`).join('')}</ol></div>${s.aviso ? `<div${E('aviso','texto')} style="background:var(--sd);color:#fff;border-radius:14px;padding:20px 26px;font:600 28px/1.3 Inter;display:flex;gap:16px;align-items:center">${icon('estrela', 36, 'currentColor')}<span>${esc(s.aviso)}</span></div>` : ''}</div><div${E('img','imagem')} style="border-radius:16px;overflow:hidden">${imgOr(s.img, 'Imagem da dinâmica', '', cr)}</div></div>`, s.titulo),
     quem: () => frame(`<div style="position:absolute;left:90px;top:130px"><span class="tag"${E('tag','etiqueta')}>Quem é quem?</span></div><div${E('curiosidade','texto')} style="position:absolute;left:140px;right:140px;top:240px;text-align:center"><div style="font:300 120px/1 Inter;color:var(--sp)">“</div><div style="font:400 46px/1.3 Inter;color:var(--sk)">${esc(s.curiosidade)}</div></div>
       <div style="position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;align-items:center;gap:24px">${rv ? `${safeImg(s.img) ? `<div${E('img','imagem')} style="width:130px;height:130px;border-radius:50%;overflow:hidden;border:5px solid var(--sp);box-sizing:border-box;flex:none"><img src="${safeImg(s.img)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;${cropCss(cr)}"></div>` : ''}<span class="disp"${E('resposta','destaque')} style="font-size:80px;color:var(--sk);animation:pop .5s">${esc(s.resposta)}</span>` : `<span style="font:500 26px Inter;color:var(--sm);border:2px dashed var(--sm);border-radius:40px;padding:14px 30px">Clique para revelar</span>`}</div>`),
@@ -648,6 +732,56 @@ function slideHTML(s, rv) {
   };
   return decorate(`<div class="sl" style="${palVars()}">${(R[s.tipo] || R.topicos)()}${extrasHTML(s)}</div>`, s);
 }
+/* organograma em árvore: foto redonda, nome e função, ligados por linhas */
+function orgHTML(M) {
+  M = (M || []).filter(m => m && (m.nome || m.funcao || m.img));
+  if (!M.length) return `<div class="ph" style="position:absolute;left:90px;right:60px;top:170px;bottom:50px;border-radius:16px">Adicione as pessoas do organograma no painel à direita</div>`;
+  const ids = new Set(M.map(m => m.id)), seen = new Set();
+  const kids = m => M.filter(c => c.pai === m.id && c.id !== m.id);
+  const build = (m, d) => { seen.add(m.id); const ch = kids(m).filter(c => !seen.has(c.id)).map(c => build(c, d + 1)); return { m, d, ch, lf: Math.max(1, ch.reduce((a, c) => a + c.lf, 0)) }; };
+  const roots = M.filter(m => !m.pai || !ids.has(m.pai) || m.pai === m.id).map(m => build(m, 0));
+  M.filter(m => !seen.has(m.id)).forEach(m => roots.push(build(m, 0)));
+  let D = 0; const walk = n => { D = Math.max(D, n.d + 1); n.ch.forEach(walk); }; roots.forEach(walk);
+  const L = roots.reduce((a, r) => a + r.lf, 0), X0 = 90, W = 1450, Y0 = 160, H = 720;
+  const unit = Math.min(320, W / L), lh = Math.min(260, H / D);
+  const dm = Math.round(Math.max(36, Math.min(150, unit * .62, lh * .5)));
+  const fs = Math.round(Math.max(11, Math.min(26, dm * .2, (lh - dm - 34) / 4.4)));
+  const th = Math.round(fs * 4.4), left = X0 + (W - unit * L) / 2, tot = (D - 1) * lh + dm + th, y0 = Y0 + Math.max(0, (H - tot) / 2);
+  let nodes = '', path = '', k = 0;
+  const place = (n, x0) => {
+    const cx = x0 + n.lf * unit / 2, top = y0 + n.d * lh; n.cx = cx; n.top = top;
+    let xx = x0; n.ch.forEach(c => { place(c, xx); xx += c.lf * unit; });
+    const m = n.m, im = safeImg(m.img);
+    nodes += `<div class="rise" style="pointer-events:auto;position:absolute;left:${cx - unit / 2 + 4}px;top:${top}px;width:${unit - 8}px;text-align:center;animation-delay:${.15 + n.d * .25 + (k++) * .03}s">
+      <div style="width:${dm}px;height:${dm}px;margin:0 auto;border-radius:50%;overflow:hidden;border:${Math.max(3, dm * .05)}px solid var(--sp);background:var(--sl);box-sizing:border-box">${im ? `<img src="${im}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;${cropCss(m.crop)}">` : `<div style="width:100%;height:100%;display:grid;place-items:center">${icon('equipe', dm * .5, 'var(--sm)')}</div>`}</div>
+      <div style="font:700 ${fs}px/1.15 Inter;color:var(--sk);text-transform:uppercase;margin-top:${Math.round(fs * .45)}px;overflow-wrap:anywhere">${esc(m.nome)}</div>
+      <div style="font:400 ${Math.round(fs * .82)}px/1.25 Inter;color:var(--sm);margin-top:2px;overflow-wrap:anywhere">${esc(m.funcao)}</div></div>`;
+    if (n.ch.length) {
+      const y1 = top + dm + th + 4, y2 = n.ch[0].top - 12, ym = Math.round((y1 + y2) / 2);
+      path += `M${cx} ${y1}V${ym}`;
+      if (n.ch.length > 1) path += `M${n.ch[0].cx} ${ym}H${n.ch[n.ch.length - 1].cx}`;
+      n.ch.forEach(c => { path += `M${c.cx} ${ym}V${y2}`; });
+    }
+  };
+  let xx = left; roots.forEach(r => { place(r, xx); xx += r.lf * unit; });
+  const bx = Math.floor(left), by = Math.floor(y0);
+  return `<div${E('org','texto')} style="position:absolute;left:${bx}px;top:${by}px;width:${Math.ceil(unit * L)}px;height:${Math.ceil(tot)}px"><div style="position:absolute;left:${-bx}px;top:${-by}px;width:1600px;height:900px;pointer-events:none"><svg width="1600" height="900" style="position:absolute;left:0;top:0" aria-hidden="true"><path d="${path}" fill="none" stroke="var(--sm)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>${nodes}</div></div>`;
+}
+/* resultados e desafios em cards, com imagem opcional em cada um */
+function cardsHTML(s) {
+  const it = (s.itens || []).filter(c => c && (c.t || c.d || c.img)), n = it.length;
+  const cols = n <= 3 ? Math.max(1, n) : n === 4 ? 4 : n <= 6 ? 3 : 4, rows = Math.max(1, Math.ceil(n / cols));
+  const top = s.tag ? 214 : 176, bot = s.texto ? 120 : 50, gh = 900 - top - bot, ch = (gh - (rows - 1) * 24) / rows;
+  const fs = Math.round(Math.max(18, Math.min(40, ch * .1, 2600 / (cols * 30))));
+  const cards = it.map((c, i) => { const im = safeImg(c.img), txt = c.t || c.d, num = String(i + 1).padStart(2, '0');
+    const corpo = im
+      ? `<div style="padding:${Math.round(fs * .6)}px ${Math.round(fs * .8)}px;display:flex;gap:${Math.round(fs * .55)}px;align-items:flex-start;flex:1;min-height:0"><span style="flex:none;width:${Math.round(fs * 1.8)}px;height:${Math.round(fs * 1.8)}px;border-radius:50%;background:var(--sp);color:var(--spt);font:800 ${Math.round(fs * 1.05)}px/${Math.round(fs * 1.8)}px 'Barlow Condensed';text-align:center">${i + 1}</span><div style="min-width:0">${c.t ? `<div style="font:700 ${fs}px/1.2 Inter;color:var(--sk)">${esc(c.t)}</div>` : ''}${c.d ? `<div style="font:400 ${Math.round(fs * .72)}px/1.35 Inter;color:var(--st);margin-top:6px;white-space:pre-line">${esc(c.d)}</div>` : ''}</div></div>`
+      : `<div style="padding:${Math.round(fs * 1.1)}px ${Math.round(fs * 1.1)}px;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0"><div style="font:800 ${Math.round(fs * 2.6)}px/1 'Barlow Condensed';color:var(--sp)">${num}</div><div style="height:4px;width:${Math.round(fs * 2.2)}px;background:var(--sk);opacity:.2;margin:${Math.round(fs * .5)}px 0"></div>${c.t ? `<div style="font:700 ${Math.round(fs * 1.12)}px/1.2 Inter;color:var(--sk)">${esc(c.t)}</div>` : ''}${c.d ? `<div style="font:400 ${Math.round(fs * .78)}px/1.4 Inter;color:var(--st);margin-top:8px;white-space:pre-line">${esc(c.d)}</div>` : ''}</div>`;
+    return `<div class="rise" style="background:var(--sl);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border-top:8px solid var(--sp);min-height:0;animation-delay:${.15 + i * .12}s">${im ? `<div style="${txt ? `height:${Math.round(ch * .56)}px;flex:none` : 'flex:1'};overflow:hidden;min-height:0"><img src="${im}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;${cropCss(c.crop)}"></div>` : ''}${txt ? corpo : ''}</div>`; }).join('');
+  return frame(`<div${E('nome','subtitulo')} style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.nome)}</div>${s.tag ? `<span class="tag"${E('tag','etiqueta')} style="position:absolute;left:90px;top:158px">${esc(s.tag)}</span>` : ''}
+    <div${E('itens','texto')} style="position:absolute;left:90px;right:60px;top:${top}px;height:${gh}px;display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr));gap:24px">${cards || `<div class="ph" style="grid-column:1/-1;border-radius:16px">Adicione os cards no painel à direita: um título curto, um texto e, se quiser, uma imagem</div>`}</div>
+    ${s.texto ? `<div${E('texto','texto')} style="position:absolute;left:90px;right:60px;bottom:40px;font:500 26px/1.35 Inter;border-left:6px solid var(--sp);padding-left:20px">${esc(s.texto)}</div>` : ''}`, s.titulo);
+}
 const styleAnim = document.createElement('style');
 styleAnim.textContent = '@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}@keyframes drum{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.sl *{animation:none!important}}';
 document.head.appendChild(styleAnim);
@@ -656,14 +790,15 @@ function fitStage() { const w = $('#stagewrap'); if (w) $('#stage').style.transf
 function renderDeck() {
   const L = sorted(); if (cur >= L.length) cur = Math.max(0, L.length - 1);
   $('#addtype').innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
-  $('#thumbs').innerHTML = L.map((s, i) => `<button class="th" data-i="${i}" aria-current="${i === cur}"><div class="tw"><div class="scaler" style="transform:scale(${180 / 1600})">${slideHTML(s, true)}</div></div><small><span>${i + 1}. ${esc(TYPES[s.tipo]?.n || '')}</span><span class="badge ${s.status === 'pronto' ? 'ok' : 'pend'}">${s.status === 'pronto' ? 'pronto' : esc(s.resp || 'a preencher')}</span></small></button>`).join('') || '<p class="sub">Nenhum slide ainda.</p>';
+  $('#thumbs').innerHTML = L.map((s, i) => `<button class="th" data-i="${i}" aria-current="${i === cur}"><div class="tw"><div class="scaler" style="transform:scale(${180 / 1600})">${slideHTML(s, true)}</div></div><small><span>${i + 1}. ${esc(s.rotulo || TYPES[s.tipo]?.n || '')}</span><span class="badge ${s.status === 'pronto' ? 'ok' : 'pend'}">${s.status === 'pronto' ? 'pronto' : esc(s.resp || 'a preencher')}</span></small></button>`).join('') || '<p class="sub">Nenhum slide ainda.</p>';
   document.querySelectorAll('.th .scaler').forEach(sc => { const tw = sc.parentElement; sc.style.transform = `scale(${(tw.clientWidth || 180) / 1600})`; });
   const s = L[cur];
   $('#stage').innerHTML = s ? slideHTML(s, true) : ''; fitStage(); drawSel();
-  $('#slmeta').textContent = s ? `Slide ${cur + 1} de ${L.length} · ${TYPES[s.tipo]?.n || ''} · preenche: ${s.resp || '—'}` : '';
+  $('#slmeta').textContent = s ? `Slide ${cur + 1} de ${L.length} · ${s.rotulo || TYPES[s.tipo]?.n || ''} · preenche: ${s.resp || '—'}` : '';
   renderInsp();
 }
 function renderInsp() {
+  renderRibbon();
   const box = $('#insp'); if (box.contains(document.activeElement) && document.activeElement.matches('input,textarea,select')) return;
   const s = sorted()[cur]; if (!s) { box.innerHTML = ''; return; }
   const T = TYPES[s.tipo] || TYPES.topicos;
@@ -672,17 +807,34 @@ function renderInsp() {
     if (kind === 'area') return `<label>${l}<textarea data-sk="${k}">${esc(s[k])}</textarea></label>`;
     if (kind === 'check') return `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-sk="${k}" ${s[k] ? 'checked' : ''}> ${l}</label>`;
     if (kind === 'status') return `<label>${l}<select data-sk="${k}"><option value="pendente" ${s[k] !== 'pronto' ? 'selected' : ''}>A preencher</option><option value="pronto" ${s[k] === 'pronto' ? 'selected' : ''}>Pronto</option></select></label>`;
-    if (kind === 'fotos') return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l}</div><div style="display:grid;gap:6px">${(s.fotos || []).map((p, i) => `<div class="imgf" data-fi="${i}"><img src="${safeImg(p.img)}" alt=""><input data-fn value="${esc(p.nome)}" aria-label="Nome" style="flex:1"><button class="del" data-fdel aria-label="Remover">×</button></div>`).join('')}</div><button class="btn sm" data-fadd style="margin-top:6px">+ Adicionar foto</button></div>`;
-    return `<label>${l}<input data-sk="${k}" value="${esc(s[k])}"></label>`;
+    if (kind === 'fotos') return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l} · ${(s.fotos || []).length}</div><div class="row" style="margin-bottom:6px"><button class="btn sm y" data-fadd>+ Adicionar fotos (várias de uma vez)</button></div><div style="display:grid;gap:6px">${(s.fotos || []).map((p, i) => `<div class="imgf" data-fi="${i}"><img src="${safeImg(p.img)}" alt=""><input data-fn value="${esc(p.nome)}" aria-label="Nome" placeholder="Nome" style="flex:1"><button class="del" data-fdel aria-label="Remover">×</button></div>`).join('')}</div></div>`;
+    if (kind === 'membros') { const M = s.membros || [];
+      return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l} · ${M.length}</div><p class="sub" style="margin:0 0 6px;font-size:12px">A primeira pessoa sem “Responde a” fica no topo. Para montar os níveis, escolha a quem cada pessoa responde.</p>
+        <div class="row" style="margin-bottom:6px"><button class="btn sm y" data-ladd="membros">+ Pessoa</button><button class="btn sm" data-lfotos="membros">+ Várias fotos de uma vez</button></div>
+        <div class="lst">${M.map((m, i) => `<div class="li" data-l="membros" data-li="${i}"><div class="lh">${safeImg(m.img) ? `<img src="${safeImg(m.img)}" alt="">` : '<img alt="" style="visibility:hidden">'}<div style="display:grid;gap:4px;flex:1;min-width:0"><input data-lk="nome" value="${esc(m.nome)}" placeholder="Nome" aria-label="Nome"><input data-lk="funcao" value="${esc(m.funcao)}" placeholder="Função" aria-label="Função"></div></div>
+          <label style="font-size:12px">Responde a<select data-lk="pai"><option value="">— topo do organograma —</option>${M.filter(o => o.id !== m.id).map(o => `<option value="${esc(o.id)}" ${m.pai === o.id ? 'selected' : ''}>${esc(o.nome || '(sem nome)')}</option>`).join('')}</select></label>
+          <div class="row"><button class="btn sm" data-limg>${m.img ? 'Trocar foto' : 'Foto'}</button>${m.img ? '<button class="btn sm" data-limgx>Sem foto</button>' : ''}<button class="btn sm" data-lmv="-1" aria-label="Subir">↑</button><button class="btn sm" data-lmv="1" aria-label="Descer">↓</button><button class="btn sm" data-ldel>Remover</button></div>
+          ${m.img ? cropUI(m.crop, `data-cl="membros" data-ci="${i}"`) : ''}</div>`).join('')}</div></div>`; }
+    if (kind === 'cards') { const C = s.itens || [];
+      return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l} · ${C.length}</div><p class="sub" style="margin:0 0 6px;font-size:12px">Até 8 cards ficam bem. Cada card pode ter só texto, só imagem ou os dois.</p>
+        <div class="row" style="margin-bottom:6px"><button class="btn sm y" data-ladd="itens">+ Card</button><button class="btn sm" data-lfotos="itens">+ Várias imagens de uma vez</button></div>
+        <div class="lst">${C.map((c, i) => `<div class="li" data-l="itens" data-li="${i}"><div class="lh">${safeImg(c.img) ? `<img class="sq" src="${safeImg(c.img)}" alt="">` : ''}<input data-lk="t" value="${esc(c.t)}" placeholder="Título do card" aria-label="Título do card"></div>
+          <textarea data-lk="d" placeholder="Texto (opcional)" aria-label="Texto do card">${esc(c.d)}</textarea>
+          <div class="row"><button class="btn sm" data-limg>${c.img ? 'Trocar imagem' : 'Imagem'}</button>${c.img ? '<button class="btn sm" data-limgx>Sem imagem</button>' : ''}<button class="btn sm" data-lmv="-1" aria-label="Subir">↑</button><button class="btn sm" data-lmv="1" aria-label="Descer">↓</button><button class="btn sm" data-ldel>Remover</button></div>
+          ${c.img ? cropUI(c.crop, `data-cl="itens" data-ci="${i}"`) : ''}</div>`).join('')}</div></div>`; }
+    return `<label>${l}<input data-sk="${k}" value="${esc(s[k])}" ${k === 'resp' && ACESSO.nivel === 'coordenador' ? 'readonly' : ''}></label>`;
   };
   if (sel && sel.sid !== s.id) sel = null;
-  box.innerHTML = (sel ? selPanel(s) : slidePanel(s)) + `<div class="row" style="justify-content:space-between"><b>${esc(T.n)}</b><span class="badge">${cur + 1}/${S.slides.length}</span></div>${T.f.map(f).join('')}<hr style="border:0;border-top:1px solid var(--line);width:100%">${COMMON.map(f).join('')}`;
+  box.innerHTML = (sel ? selPanel(s) : slidePanel(s)) + `<div class="row" style="justify-content:space-between"><b>${esc(T.n)}</b><span class="badge">${cur + 1}/${sorted().length}</span></div>${T.f.map(f).join('')}<hr style="border:0;border-top:1px solid var(--line);width:100%">${COMMON.map(f).join('')}`;
 }
 function saveSlide(s, now) { const go = () => { const { id, ...d } = s; save('slides/' + id, clone(d)); }; if (now) { clearTimeout(timers['sl' + s.id]); go(); } else later('sl' + s.id, go, 700); }
 function refreshStage(light) { const s = sorted()[cur]; $('#stage').innerHTML = s ? slideHTML(s, true) : ''; drawSel(); if (light) return; const th = document.querySelector(`.th[data-i="${cur}"] .scaler`); if (th && s) th.innerHTML = slideHTML(s, true); }
 $('#insp').addEventListener('input', e => {
   const s = sorted()[cur]; if (!s) return; const el = e.target;
   if (el.dataset.p && sel) { setProp(s, el.dataset.p, el.value, el); refreshStage(true); saveSlide(s); return; }
+  if (el.dataset.crop && el.dataset.cl) { const it = (s[el.dataset.cl] || [])[+el.dataset.ci]; if (!it) return; (it.crop = it.crop || {})[el.dataset.crop] = +el.value; refreshStage(true); saveSlide(s); return; }
+  if (el.dataset.lk) { const it = (s[el.closest('[data-l]').dataset.l] || [])[+el.closest('[data-li]').dataset.li]; if (!it) return; it[el.dataset.lk] = el.value; refreshStage(); saveSlide(s);
+    if (el.dataset.lk === 'nome' && it.id) $('#insp').querySelectorAll(`select[data-lk="pai"] option[value="${CSS.escape(it.id)}"]`).forEach(o => { o.textContent = el.value || '(sem nome)'; }); if (el.tagName === 'SELECT') { el.blur(); renderInsp(); } return; }
   if (el.dataset.crop) { const c = el.dataset.cx ? ((s.extras || []).find(x => x.id === el.dataset.cx) || {}) : null; const tgt = c ? (c.crop = c.crop || {}) : (((s.crop = s.crop || {})[el.dataset.cf]) = (s.crop[el.dataset.cf] || {})); tgt[el.dataset.crop] = +el.value; refreshStage(true); saveSlide(s); return; }
   if (el.dataset.sk) s[el.dataset.sk] = el.type === 'checkbox' ? el.checked : el.value;
   else if (el.hasAttribute('data-fn')) s.fotos[+el.closest('[data-fi]').dataset.fi].nome = el.value;
@@ -695,19 +847,40 @@ $('#insp').addEventListener('click', e => {
   if (b.dataset.act) { acao(s, b.dataset.act, b); return; }
   if (b.dataset.simg) { pickImage(url => { s[b.dataset.simg] = url; saveSlide(s, true); renderDeck(); }); }
   else if (b.dataset.sclr) { s[b.dataset.sclr] = ''; saveSlide(s, true); renderDeck(); }
-  else if (b.hasAttribute('data-fadd')) { pickImage(url => { s.fotos = [...(s.fotos || []), { img: url, nome: '' }]; saveSlide(s, true); renderDeck(); }, 600); }
+  else if (b.hasAttribute('data-fadd')) { pickImages((url, nome) => { const z = slideById(s.id); z.fotos = [...(z.fotos || []), { img: url, nome }]; saveSlide(z, true); renderDeck(); }, 600); }
+  else if (b.dataset.ladd) { const k = b.dataset.ladd; s[k] = [...(s[k] || []), novoItem(s, k, '', '')]; saveSlide(s, true); renderDeck(); setTimeout(() => { const q = $('#insp').querySelectorAll(`[data-l="${k}"] input[data-lk]`); const last = [...q].filter(x => x.dataset.lk === (k === 'membros' ? 'nome' : 't')).pop(); if (last) last.focus(); }, 30); }
+  else if (b.dataset.lfotos) { const k = b.dataset.lfotos; pickImages((url, nome) => { const z = slideById(s.id); z[k] = [...(z[k] || []), novoItem(z, k, url, nome)]; saveSlide(z, true); renderDeck(); }, k === 'membros' ? 600 : 1400); }
+  else if (b.closest('[data-li]')) {
+    const box = b.closest('[data-li]'), k = box.dataset.l, i = +box.dataset.li, A = s[k] || [], it = A[i]; if (!it) return;
+    if (b.hasAttribute('data-limg')) return pickImage(url => { const z = slideById(s.id), y = (z[k] || [])[i]; if (y) { y.img = url; delete y.crop; saveSlide(z, true); renderDeck(); } }, k === 'membros' ? 600 : 1400);
+    if (b.hasAttribute('data-limgx')) { it.img = ''; delete it.crop; }
+    else if (b.dataset.lmv) { const j = i + +b.dataset.lmv; if (j < 0 || j >= A.length) return; [A[i], A[j]] = [A[j], A[i]]; }
+    else if (b.hasAttribute('data-ldel')) { if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Confirmar'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Remover'; }, 3000); return; } A.splice(i, 1); if (k === 'membros') A.forEach(m => { if (m.pai === it.id) m.pai = it.pai || ''; }); }
+    else if (b.dataset.act === 'crop-reset') return;
+    else return;
+    saveSlide(s, true); renderDeck();
+  }
   else if (b.hasAttribute('data-fdel')) { s.fotos.splice(+b.closest('[data-fi]').dataset.fi, 1); saveSlide(s, true); renderDeck(); }
 });
 $('#thumbs').addEventListener('click', e => { const b = e.target.closest('.th'); if (!b) return; cur = +b.dataset.i; sel = null; renderDeck(); });
 function renumber(L) { L.forEach((s, i) => { if (s.ordem !== i + 1) { s.ordem = i + 1; saveSlide(s, true); } }); }
-$('#addslide').addEventListener('click', () => { const L = sorted(); const t = $('#addtype').value; const s = { id: newId('sl'), tipo: t, ordem: 0, resp: '', status: 'pendente', titulo: TYPES[t].n }; L.splice(cur + 1, 0, s); S.slides.push(s); renumber(L); cur = cur + 1; renderDeck(); });
-$('#dup').addEventListener('click', () => { const L = sorted(); const o = L[cur]; if (!o) return; const s = Object.assign(clone(o), { id: newId('sl') }); L.splice(cur + 1, 0, s); S.slides.push(s); renumber(L); cur++; renderDeck(); });
-$('#up').addEventListener('click', () => { const L = sorted(); if (cur < 1) return; [L[cur - 1], L[cur]] = [L[cur], L[cur - 1]]; renumber(L); cur--; renderDeck(); });
-$('#down').addEventListener('click', () => { const L = sorted(); if (cur >= L.length - 1) return; [L[cur + 1], L[cur]] = [L[cur], L[cur + 1]]; renumber(L); cur++; renderDeck(); });
+/* inserir, mover e excluir sempre sobre a lista completa, para não bagunçar a ordem dos slides que o perfil não vê */
+function inserirDepois(s) { const L = allSlides(), a = sorted()[cur], i = a ? L.indexOf(a) : L.length - 1; L.splice(i + 1, 0, s); S.slides.push(s); renumber(L); cur = Math.max(0, sorted().indexOf(s)); renderDeck(); }
+$('#addslide').addEventListener('click', () => { const t = $('#addtype').value; inserirDepois({ id: newId('sl'), tipo: t, ordem: 0, resp: ACESSO.nivel === 'coordenador' ? ACESSO.nome : '', status: 'pendente', titulo: t === 'branco' ? '' : TYPES[t].n }); });
+$('#dup').addEventListener('click', () => { const o = sorted()[cur]; if (!o) return; const c = Object.assign(clone(o), { id: newId('sl') }); delete c.fixo; inserirDepois(c); });
+function mover(d) {
+  const V = sorted(), a = V[cur], b = V[cur + d]; if (!a || !b) return;
+  if (a.fixo || b.fixo) { note('Os slides “Nosso jeito” e “Segurança” ficam fixos logo depois da capa.'); return; }
+  const L = allSlides(); L.splice(L.indexOf(a), 1); L.splice(L.indexOf(b) + (d > 0 ? 1 : 0), 0, a); renumber(L); cur += d; renderDeck();
+}
+$('#up').addEventListener('click', () => mover(-1));
+$('#down').addEventListener('click', () => mover(1));
 $('#delslide').addEventListener('click', e => {
-  const b = e.currentTarget; if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Confirmar exclusão'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Excluir'; }, 3000); return; }
+  const b = e.currentTarget, s = sorted()[cur]; if (!s) return;
+  if (s.fixo) { note('Este slide é fixo e não pode ser excluído.'); return; }
+  if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Confirmar exclusão'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Excluir'; }, 3000); return; }
   delete b.dataset.arm; b.textContent = 'Excluir';
-  const L = sorted(); const s = L[cur]; if (!s) return; S.slides = S.slides.filter(x => x.id !== s.id); remove('slides/' + s.id); L.splice(cur, 1); renumber(L); cur = Math.max(0, cur - 1); renderDeck();
+  const L = allSlides(); S.slides = S.slides.filter(x => x.id !== s.id); remove('slides/' + s.id); L.splice(L.indexOf(s), 1); renumber(L); cur = Math.max(0, cur - 1); renderDeck();
 });
 
 /* ================= EDITOR VISUAL DOS SLIDES ================= */
@@ -728,12 +901,25 @@ function extrasHTML(s) {
   return (s.extras || []).map((x, i) => {
     const fill = x.nofill ? 'transparent' : esc(x.cor || '#FFC20E'), bw = +x.bw || 0, bc = esc(x.bc || '#000000');
     let inner = '';
-    if (x.tipo === 'texto') inner = `<div style="width:100%;height:100%;font-family:${fontStack(x.font || 'Inter')};font-size:${+x.fs || 48}px;line-height:1.2;color:${esc(x.cor || '#222222')};text-align:${esc(x.al || 'center')};font-weight:${x.b ? 700 : 400};font-style:${x.i ? 'italic' : 'normal'};text-transform:${esc(x.caixa || 'none')};white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.texto)}</div>`;
+    if (x.tipo === 'texto') {
+      const hl = t => x.hl ? `<span style="background:${esc(x.hl)};-webkit-box-decoration-break:clone;box-decoration-break:clone">${t}</span>` : t;
+      const deco = [x.u && 'underline', x.s && 'line-through'].filter(Boolean).join(' ') || 'none', pad = x.fill || bw ? 'padding:.25em .4em;' : '';
+      const txt = x.lista ? `<${x.lista === 'num' ? 'ol' : 'ul'} style="margin:0;padding-left:1.3em;white-space:normal">${String(x.texto || '').split('\n').map(l => `<li>${hl(esc(l))}</li>`).join('')}</${x.lista === 'num' ? 'ol' : 'ul'}>` : hl(esc(x.texto));
+      inner = `<div style="width:100%;min-height:${+x.h || 100}px;box-sizing:border-box;${pad}background:${esc(x.fill || 'transparent')};border:${bw}px solid ${bc};font-family:${fontStack(x.font || 'Inter')};font-size:${+x.fs || 48}px;line-height:${esc(x.lh || 1.2)};letter-spacing:${esc(x.ls || 'normal')};text-decoration-line:${deco};color:${esc(x.cor || '#222222')};text-align:${esc(x.al || 'center')};font-weight:${x.b ? 700 : 400};font-style:${x.i ? 'italic' : 'normal'};text-transform:${esc(x.caixa || 'none')};white-space:pre-wrap;overflow-wrap:anywhere">${txt}</div>`;
+    }
     else if (x.tipo === 'img') inner = `<div style="width:100%;height:100%;overflow:hidden;border-radius:${+x.raio || 0}px;border:${bw}px solid ${bc};box-sizing:border-box">${safeImg(x.img) ? `<img src="${safeImg(x.img)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;${cropCss(x.crop)}">` : '<div class="ph" style="width:100%;height:100%">Imagem</div>'}</div>`;
     else if (POLY[x.tipo]) inner = `<svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="display:block;overflow:visible"><polygon points="${POLY[x.tipo]}" fill="${fill}" stroke="${bw ? bc : 'none'}" stroke-width="${bw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
     else inner = `<div style="width:100%;height:100%;background:${fill};border:${bw}px solid ${bc};border-radius:${x.tipo === 'circ' ? '50%' : (+x.raio || 0) + 'px'};box-sizing:border-box"></div>`;
-    return `<div data-x="${esc(x.id)}" style="position:absolute;left:${+x.x || 0}px;top:${+x.y || 0}px;width:${+x.w || 100}px;height:${+x.h || 100}px;transform:rotate(${+x.rot || 0}deg);opacity:${x.op ?? 1};z-index:${10 + i}">${inner}</div>`;
+    return `<div data-x="${esc(x.id)}" style="position:absolute;left:${+x.x || 0}px;top:${+x.y || 0}px;width:${+x.w || 100}px;${x.tipo === 'texto' ? 'min-' : ''}height:${+x.h || 100}px;transform:rotate(${+x.rot || 0}deg);opacity:${x.op ?? 1};z-index:${10 + i}">${inner}</div>`;
   }).join('');
+}
+/* multiplica os tamanhos de letra do elemento e de tudo que está dentro dele (mantém a proporção entre título e texto) */
+const FS_CLASSE = [['ttl', 54], ['tag', 18], ['bl', 28], ['foot', 16]];
+function escalaFonte(el, k) {
+  [el, ...el.querySelectorAll('*')].forEach(n => {
+    let fs = parseFloat(n.style.fontSize); if (!fs) { const c = FS_CLASSE.find(([c]) => n.classList.contains(c)); if (c) fs = c[1]; }
+    if (fs) n.style.fontSize = (fs * k).toFixed(1) + 'px';
+  });
 }
 /* aplica posição, tamanho, fonte e cor salvos para cada elemento do modelo */
 function decorate(html, s) {
@@ -752,6 +938,13 @@ function decorate(html, s) {
     if (o.b != null) { el.classList.add('ovb'); el.style.setProperty('--ew', o.b ? 800 : 400); }
     if (o.i) el.classList.add('ovi');
     if (caixa) { el.classList.add('ovt'); el.style.setProperty('--et', caixa); }
+    if (o.u || o.s) { el.classList.add('ovu'); el.style.setProperty('--ed', [o.u && 'underline', o.s && 'line-through'].filter(Boolean).join(' ')); }
+    if (o.ls) { el.classList.add('ovs'); el.style.setProperty('--es', o.ls); }
+    if (o.lh) { el.classList.add('ovl'); el.style.setProperty('--el', o.lh); }
+    if (o.bg) { el.classList.add('ovg'); el.style.setProperty('--eg', o.bg); }
+    if (o.fz && o.fz !== 1) escalaFonte(el, +o.fz);
+    if (o.w) { el.style.width = o.w + 'px'; el.style.maxWidth = 'none'; if (!(el.style.right && !el.style.left)) el.style.right = 'auto'; }
+    if (o.h) { el.style.height = o.h + 'px'; el.style.maxHeight = 'none'; if (!(el.style.bottom && !el.style.top)) el.style.bottom = 'auto'; }
   });
   return tp.innerHTML;
 }
@@ -783,18 +976,29 @@ $('#stage').addEventListener('pointerdown', e => {
   sel = tg.dataset.x ? { sid: s.id, x: tg.dataset.x } : { sid: s.id, k: tg.dataset.el, role: tg.dataset.role };
   startDrag(e, s, 'move'); drawSel(); e.preventDefault();
 });
-$('#selh').addEventListener('pointerdown', e => { const s = curSlide(); if (!s || !sel) return; startDrag(e, s, 'size'); e.preventDefault(); e.stopPropagation(); });
-function startDrag(e, s, modo) {
+$('#selbox').addEventListener('pointerdown', e => { const h = e.target.closest('.hd'); const s = curSlide(); if (!h || !s || !sel) return; startDrag(e, s, 'size', h.dataset.h); e.preventDefault(); e.stopPropagation(); });
+const travado = (s, x) => x ? (x.lock ?? x.tipo === 'img') : (((s.est || {})[sel.k] || {}).lock ?? sel.role === 'imagem');
+function startDrag(e, s, modo, dir) {
   const x = selX(s), el = selEl(); const o = x ? null : ((s.est || {})[sel.k] || {});
-  drag = { modo, s, mx: e.clientX, my: e.clientY, k: k$(), moved: false, x: x ? { ...x } : null, o: o ? { dx: +o.dx || 0, dy: +o.dy || 0, sc: +o.sc || 1 } : null, bw: el ? el.getBoundingClientRect().width / k$() : 100 };
+  drag = { modo, dir: dir || 'se', s, mx: e.clientX, my: e.clientY, k: k$(), moved: false, x: x ? { ...x } : null,
+    o: o ? { dx: +o.dx || 0, dy: +o.dy || 0, sc: +o.sc || 1, w: +o.w || (el ? el.offsetWidth : 100), h: +o.h || (el ? el.offsetHeight : 100) } : null };
+}
+/* novo tamanho a partir da alça arrastada; com proporção travada (ou Shift) a altura acompanha a largura */
+function redim(w0, h0, dx, dy, dir, lock) {
+  let w = w0 + (dir.includes('e') ? dx : dir.includes('w') ? -dx : 0), h = h0 + (dir.includes('s') ? dy : dir.includes('n') ? -dy : 0);
+  w = Math.max(10, w); h = Math.max(4, h);
+  if (lock && h0 && w0) { if (dir === 'n' || dir === 's') w = h * w0 / h0; else h = w * h0 / w0; }
+  return { w: Math.round(w), h: Math.round(h), ox: dir.includes('w') ? w0 - Math.round(w) : 0, oy: dir.includes('n') ? h0 - Math.round(h) : 0 };
 }
 addEventListener('pointermove', e => {
   if (!drag) return; const ddx = (e.clientX - drag.mx) / drag.k, ddy = (e.clientY - drag.my) / drag.k;
   if (!drag.moved && Math.hypot(ddx, ddy) * drag.k < 3) return; drag.moved = true;
   const s = drag.s, x = selX(s);
   if (drag.modo === 'move') { if (x) { x.x = Math.round(drag.x.x + ddx); x.y = Math.round(drag.x.y + ddy); } else { const o = selO(s); o.dx = Math.round(drag.o.dx + ddx); o.dy = Math.round(drag.o.dy + ddy); } }
-  else if (x) { let w = Math.max(10, Math.round(drag.x.w + ddx)), h = Math.max(4, Math.round(drag.x.h + ddy)); if (e.shiftKey || x.tipo === 'circ' && drag.x.w === drag.x.h) h = Math.round(w * drag.x.h / drag.x.w); x.w = w; x.h = h; }
-  else { const o = selO(s); const base = drag.bw / drag.o.sc; o.sc = Math.max(.2, Math.min(5, +(drag.o.sc + 2 * ddx / base).toFixed(3))); }
+  else if (x) { const r = redim(+drag.x.w, +drag.x.h, ddx, ddy, drag.dir, e.shiftKey || travado(s, x) || (x.tipo === 'circ' && drag.x.w === drag.x.h)); x.w = r.w; x.h = r.h; x.x = Math.round(+drag.x.x + r.ox); x.y = Math.round(+drag.x.y + r.oy); }
+  else { const o = selO(s), sc = drag.o.sc, d = drag.dir, r = redim(drag.o.w, drag.o.h, ddx / sc, ddy / sc, d, e.shiftKey || travado(s, null));
+    if (d !== 'n' && d !== 's' || r.w !== drag.o.w) o.w = r.w; if (d !== 'e' && d !== 'w' || r.h !== drag.o.h) o.h = r.h;
+    o.dx = Math.round(drag.o.dx + r.ox * sc); o.dy = Math.round(drag.o.dy + r.oy * sc); }
   afterEdit(s, true);
 });
 addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.moved) afterEdit(d.s); renderInsp(); });
@@ -810,53 +1014,163 @@ addEventListener('keydown', e => {
 
 /* inserir texto, formas e imagens */
 function palHex(k) { return Object.assign({}, PRESETS['Sotreq (amarelo e grafite)'], (S.cfg.palette || {}).cores || {})[k]; }
-$('#edbar').addEventListener('click', e => {
-  const b = e.target.closest('[data-ins]'); const s = curSlide(); if (!b || !s) return; const tp = b.dataset.ins;
+$('#ribbon').addEventListener('click', e => {
+  const b = e.target.closest('[data-ins]'); const s = curSlide(); if (!b || !s) return; inserir(s, b.dataset.ins);
+});
+$('#ribbon').addEventListener('change', e => { if (!e.target.matches('[data-ins-sel]')) return; const s = curSlide(), v = e.target.value; e.target.value = ''; if (s && v) inserir(s, v); });
+function inserir(s, tp) {
   const add = x => { x.id = newId('x'); x.tipo = tp; s.extras = [...(s.extras || []), x]; sel = { sid: s.id, x: x.id }; saveSlide(s, true); renderDeck(); };
   if (tp === 'img') return pickImage(url => { const im = new Image(); im.onload = () => { const w = 480, h = Math.round(w * im.naturalHeight / im.naturalWidth) || 360; add({ img: url, x: 560, y: Math.max(20, 450 - h / 2), w, h: Math.min(h, 860) }); }; im.onerror = () => add({ img: url, x: 560, y: 270, w: 480, h: 360 }); im.src = url; });
   const escuro = ['premio', 'divisor', 'fim'].includes(s.tipo);
   const D = { texto: { x: 500, y: 400, w: 600, h: 90, texto: 'Digite seu texto', font: 'Inter', fs: 56, cor: escuro ? '#FFFFFF' : palHex('sk'), al: 'center' }, ret: { x: 650, y: 330, w: 300, h: 240, cor: palHex('sp') }, circ: { x: 680, y: 330, w: 240, h: 240, cor: palHex('sp') }, tri: { x: 680, y: 330, w: 240, h: 220, cor: palHex('sp') }, estrela: { x: 680, y: 330, w: 240, h: 240, cor: palHex('sp') }, seta: { x: 650, y: 370, w: 300, h: 160, cor: palHex('sp') }, linha: { x: 550, y: 446, w: 500, h: 8, cor: palHex('sm') } };
   add(D[tp]);
-});
+}
 
 /* painel de propriedades do elemento selecionado */
-const pressed = v => `aria-pressed="${!!v}"`;
-function fontSel(v) { return `<select data-p="font">${FONTS.map(([g, l]) => `<optgroup label="${g}">${l.map(f => `<option value="${esc(f)}" ${f === (v || '') ? 'selected' : ''} ${f ? `style="font-family:${fontStack(f)};font-size:16px"` : ''}>${f || 'Padrão do modelo'}</option>`).join('')}</optgroup>`).join('')}</select>`; }
+function fontSel(v) { return `<select data-r="font" aria-label="Fonte" style="width:128px">${FONTS.map(([g, l]) => `<optgroup label="${g}">${l.map(f => `<option value="${esc(f)}" ${f === (v || '') ? 'selected' : ''} ${f ? `style="font-family:${fontStack(f)};font-size:16px"` : ''}>${f || 'Padrão do modelo'}</option>`).join('')}</optgroup>`).join('')}</select>`; }
 const cropUI = (c, attr) => `<div class="crop"><b style="font-size:12px">Enquadramento da foto</b><label>Zoom <input type="range" min="100" max="400" value="${c?.z || 100}" data-crop="z" ${attr}></label><label>Horizontal <input type="range" min="0" max="100" value="${c?.px ?? 50}" data-crop="px" ${attr}></label><label>Vertical <input type="range" min="0" max="100" value="${c?.py ?? 50}" data-crop="py" ${attr}></label><button class="btn sm" data-act="crop-reset" ${attr}>Redefinir enquadramento</button></div>`;
-const alignUI = () => `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">Posição no slide</div><div class="g3"><button class="btn sm" data-act="al-l">Esquerda</button><button class="btn sm" data-act="cx">Centro</button><button class="btn sm" data-act="al-r">Direita</button><button class="btn sm" data-act="al-t">Topo</button><button class="btn sm" data-act="cy">Meio</button><button class="btn sm" data-act="al-b">Base</button></div></div>`;
+/* ===== faixa de formatação: Inserir · Fonte · Parágrafo · Desenho · Organizar · Tamanho ===== */
+const PX2PT = .6, PX2CM = 33.867 / 1600;
+const SZ = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60, 66, 72, 80, 88, 96, 108, 120, 144, 168, 200];
+const svgI = (d, w = 18) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const AL = { left: 'M4 6h16M4 10h10M4 14h16M4 18h10', center: 'M4 6h16M7 10h10M4 14h16M7 18h10', right: 'M4 6h16M10 10h10M4 14h16M10 18h10', justify: 'M4 6h16M4 10h16M4 14h16M4 18h16' };
+const ALN = { left: 'Alinhar à esquerda', center: 'Centralizar', right: 'Alinhar à direita', justify: 'Justificar' };
+function buildRibbon() {
+  const rb = (a, inner, t, need) => `<button type="button" class="rb" data-ra="${a}" title="${t}" aria-label="${t}" data-need="${need}">${inner}</button>`;
+  const opt = (v, l) => `<option value="${v}">${l}</option>`;
+  const grp = (nome, rows, cls) => `<div class="rg ${cls || ''}" role="group" aria-label="${nome}"><div class="rgc">${rows.map(r => `<div class="rr">${r}</div>`).join('')}</div><span class="rgn">${nome}</span></div>`;
+  const cor = (k, letra, t, need) => `<label class="rb" title="${t}" data-need="${need}"><span>${letra}</span><i class="cbar" data-bar="${k}"></i><input type="color" data-r="${k}" aria-label="${t}"></label>`;
+  $('#ribbon').innerHTML =
+    grp('Inserir', [`<button type="button" class="rb rbtxt" data-ins="texto">Texto</button><button type="button" class="rb rbtxt" data-ins="img">Imagem</button>`,
+      `<select data-ins-sel aria-label="Inserir forma" style="width:118px">${opt('', 'Formas ▾') + [['ret', 'Retângulo'], ['circ', 'Círculo'], ['tri', 'Triângulo'], ['estrela', 'Estrela'], ['seta', 'Seta'], ['linha', 'Linha']].map(([k, l]) => opt(k, l)).join('')}</select>`]) +
+    grp('Fonte', [
+      fontSel('').replace('<select', '<select data-need="text"') + `<input type="number" class="sm" data-r="fs" min="4" max="400" step="0.5" title="Tamanho da fonte (pt)" aria-label="Tamanho da fonte em pontos" data-need="text">` + rb('fs+', '<span style="font-size:15px">A<sup>+</sup></span>', 'Aumentar fonte', 'text') + rb('fs-', '<span style="font-size:12px">A<sup>−</sup></span>', 'Diminuir fonte', 'text') + rb('clear', svgI('<path d="M5 20h9M9 4h11M14 4 9 20"/><path d="m17 14 5 5m0-5-5 5"/>'), 'Limpar formatação', 'text'),
+      rb('b', '<b>N</b>', 'Negrito', 'text') + rb('i', '<i style="font-family:serif">I</i>', 'Itálico', 'text') + rb('u', '<u>S</u>', 'Sublinhado', 'text') + rb('s', '<s>ab</s>', 'Tachado', 'text') +
+      `<select data-r="ls" title="Espaçamento entre caracteres" aria-label="Espaçamento entre caracteres" data-need="text" style="width:96px">${opt('', 'AV ↔ Normal') + opt('-0.05em', 'Muito apertado') + opt('-0.02em', 'Apertado') + opt('0.05em', 'Expandido') + opt('0.12em', 'Muito expandido')}</select>` +
+      `<select data-r="caixa" title="Maiúsculas e minúsculas" aria-label="Maiúsculas e minúsculas" data-need="text" style="width:96px">${opt('', 'Aa Padrão') + opt('none', 'Como digitado') + opt('uppercase', 'MAIÚSCULAS') + opt('lowercase', 'minúsculas') + opt('capitalize', 'Cada Palavra')}</select>` +
+      cor('hl', '<span style="font-size:12px;font-weight:700">ab</span>', 'Cor de realce do texto', 'xtext') + rb('hl-none', '<span style="font-size:13px">×</span>', 'Sem realce', 'xtext') + cor('cor', '<b>A</b>', 'Cor da fonte', 'text')
+    ]) +
+    grp('Parágrafo', [
+      rb('lista:bul', svgI('<circle cx="4" cy="7" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="17" r="1"/><path d="M9 7h11M9 12h11M9 17h11"/>'), 'Marcadores', 'xtext') + rb('lista:num', svgI('<path d="M3 5h2v4M3 9h3M10 7h11M10 12h11M10 17h11M3 14h3l-3 4h3"/>'), 'Numeração', 'xtext') +
+      `<select data-r="lh" title="Espaçamento entre linhas" aria-label="Espaçamento entre linhas" data-need="text">${opt('', '↕ Padrão') + ['1', '1.15', '1.5', '2', '2.5', '3'].map(v => opt(v, '↕ ' + v.replace('.', ','))).join('')}</select>`,
+      Object.keys(AL).map(k => rb('al:' + k, svgI(`<path d="${AL[k]}"/>`), ALN[k], 'text')).join('')
+    ]) +
+    grp('Desenho', [
+      cor('fill', svgI('<path d="m19 11-8-8-8.5 8.5a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0Z"/><path d="M20 15s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4Z"/>', 16), 'Preenchimento da forma', 'fill') + rb('nofill', '<span style="font-size:11px">sem<br>preench.</span>', 'Sem preenchimento', 'fill'),
+      cor('bc', svgI('<rect x="4" y="4" width="16" height="16" rx="2"/>', 16), 'Contorno da forma', 'line') + `<input type="number" class="sm" data-r="bw" min="0" max="40" step="0.5" title="Espessura do contorno (pt)" aria-label="Espessura do contorno em pontos" data-need="line">` + rb('noline', '<span style="font-size:11px">sem<br>contorno</span>', 'Sem contorno', 'line')
+    ]) +
+    grp('Organizar', [
+      rb('front', '<span style="font-size:12px">Avançar</span>', 'Trazer para a frente', 'x') + rb('back', '<span style="font-size:12px">Recuar</span>', 'Enviar para trás', 'x') +
+      `<select data-r="alinhar" title="Alinhar no slide" aria-label="Alinhar no slide" data-need="any" style="width:92px">${opt('', 'Alinhar') + opt('al-l', 'À esquerda') + opt('cx', 'Centralizar') + opt('al-r', 'À direita') + opt('al-t', 'Em cima') + opt('cy', 'No meio') + opt('al-b', 'Embaixo')}</select>`,
+      `<label class="rbl" title="Girar (graus)">Girar<input type="number" class="sm" data-r="rot" min="-180" max="180" step="1" aria-label="Girar em graus" data-need="any">°</label>` + rb('rot90', svgI('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', 16), 'Girar 90°', 'any')
+    ]) +
+    grp('Tamanho', [
+      `<label class="rbl" title="Altura (cm)">↕<input type="number" data-r="h" min="0.1" step="0.01" aria-label="Altura em centímetros" data-need="any">cm</label><label class="rbl" title="Bloquear proporção: altura e largura mudam juntas"><input type="checkbox" data-r="lock" data-need="any">Travar</label>`,
+      `<label class="rbl" title="Largura (cm)">↔<input type="number" data-r="w" min="0.1" step="0.01" aria-label="Largura em centímetros" data-need="any">cm</label>`
+    ]);
+}
+/* o que está selecionado e que tipo de controle se aplica a ele */
+function ctxSel() {
+  const s = curSlide(); if (!s || !sel || sel.sid !== s.id) return null; const el = selEl(); if (!el) return null; const x = selX(s);
+  const kind = x ? x.tipo : (sel.role === 'imagem' ? 'tplimg' : 'tpl');
+  return { s, x, el, kind, o: x || (s.est || {})[sel.k] || {}, shape: !!x && !['texto', 'img'].includes(x.tipo) };
+}
+function txtEl(el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() ? 1 : 3 }); const n = w.nextNode(); return n ? n.parentElement : el; }
+const curFsPx = el => parseFloat(getComputedStyle(txtEl(el)).fontSize) || 16;
+const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
+function precisa(c, need) {
+  if (!c) return false; if (need === 'any') return true;
+  if (need === 'text') return c.kind === 'texto' || c.kind === 'tpl';
+  if (need === 'xtext') return c.kind === 'texto';
+  if (need === 'fill') return c.shape || c.kind === 'texto' || c.kind === 'tpl' || c.kind === 'tplimg';
+  if (need === 'line') return !!c.x && c.kind !== 'linha';
+  if (need === 'x') return !!c.x;
+  return false;
+}
+function renderRibbon() {
+  const R = $('#ribbon'); if (!R) return; const c = ctxSel();
+  R.querySelectorAll('[data-need]').forEach(n => { const f = n.matches('label') ? n.querySelector('input') : n; if (f) f.disabled = !precisa(c, n.dataset.need); });
+  R.querySelectorAll('label.rb[data-need]').forEach(l => { l.style.opacity = l.querySelector('input').disabled ? .38 : ''; });
+  R.querySelectorAll('[data-ins],[data-ins-sel]').forEach(b => { b.disabled = !curSlide(); });
+  const set = (k, v) => { const f = R.querySelector(`[data-r="${k}"]`); if (!f || f === document.activeElement) return; if (f.type === 'checkbox') f.checked = !!v; else f.value = v ?? ''; };
+  const bar = (k, v) => { const b = R.querySelector(`[data-bar="${k}"]`); if (b) b.style.background = v || 'transparent'; };
+  const prs = (a, v) => { const b = R.querySelector(`[data-ra="${a}"]`); if (b) b.setAttribute('aria-pressed', !!v); };
+  if (!c) { ['fs', 'w', 'h', 'rot', 'bw'].forEach(k => set(k, '')); ['b', 'i', 'u', 's', 'lista:bul', 'lista:num', ...Object.keys(AL).map(k => 'al:' + k)].forEach(a => prs(a, false)); ['hl', 'cor', 'fill', 'bc'].forEach(k => bar(k, '')); set('font', ''); set('ls', ''); set('lh', ''); set('caixa', ''); set('lock', false); return; }
+  const { x, el, o } = c, te = txtEl(el), cs = getComputedStyle(te);
+  set('font', o.font || ''); set('fs', round((x ? (+x.fs || 48) : curFsPx(el)) * PX2PT, 1));
+  ['b', 'i', 'u', 's'].forEach(a => prs(a, a === 'b' && !x && o.b == null ? +cs.fontWeight >= 600 : a === 'i' && !x && !o.i ? cs.fontStyle === 'italic' : o[a]));
+  set('ls', o.ls || ''); set('caixa', o.caixa || ''); set('lh', o.lh || '');
+  const corTxt = x ? (x.tipo === 'texto' ? x.cor || '#222222' : '#222222') : (o.cor || hexOf(cs.color)); set('cor', corTxt); bar('cor', c.kind === 'texto' || c.kind === 'tpl' ? corTxt : '');
+  set('hl', x && x.hl || '#FFFF00'); bar('hl', x && x.hl);
+  prs('lista:bul', x && x.lista === 'bul'); prs('lista:num', x && x.lista === 'num');
+  const al = o.al || (x ? 'center' : cs.textAlign === 'start' ? 'left' : cs.textAlign); Object.keys(AL).forEach(k => prs('al:' + k, al === k));
+  const fill = c.shape ? (x.nofill ? '' : x.cor) : x ? x.fill : o.bg; set('fill', fill || '#FFCD11'); bar('fill', fill);
+  set('bc', x && x.bc || '#000000'); bar('bc', x && +x.bw ? x.bc || '#000000' : ''); set('bw', x ? round((+x.bw || 0) * PX2PT, 1) : '');
+  set('rot', +o.rot || 0);
+  const w = x ? +x.w : (+o.w || el.offsetWidth), h = x ? +x.h : (+o.h || el.offsetHeight); set('w', round(w * PX2CM)); set('h', round(h * PX2CM));
+  set('lock', travado(c.s, x));
+}
+const limpaFmt = ['font', 'b', 'i', 'u', 's', 'ls', 'lh', 'caixa', 'hl', 'lista', 'fz'];
+function ribAplicar(k, v, f, final) {
+  const c = ctxSel(); if (!c) return; const { s, x, el } = c; const t = x || selO(s);
+  const num = String(v).replace(',', '.');
+  if (k === 'font' || k === 'ls' || k === 'lh' || k === 'caixa') { if (v) t[k] = v; else delete t[k]; }
+  else if (k === 'fs') { const pt = parseFloat(num); if (!(pt > 0)) return; const px = pt / PX2PT; if (x) x.fs = round(px, 1); else { const cp = curFsPx(el); t.fz = Math.max(.2, Math.min(6, round((+t.fz || 1) * px / cp, 4))); if (Math.abs(t.fz - 1) < .005) delete t.fz; } }
+  else if (k === 'cor') t.cor = v;
+  else if (k === 'hl') x.hl = v;
+  else if (k === 'fill') { if (c.shape) { x.cor = v; x.nofill = false; } else if (x) x.fill = v; else t.bg = v; }
+  else if (k === 'bc') { x.bc = v; if (!+x.bw) x.bw = 3; }
+  else if (k === 'bw') { const pt = parseFloat(num); if (!(pt >= 0)) return; x.bw = round(pt / PX2PT, 1); }
+  else if (k === 'rot') { t.rot = Math.max(-180, Math.min(180, +num || 0)); }
+  else if (k === 'w' || k === 'h') {
+    const cm = parseFloat(num); if (!(cm > 0)) return; const px = Math.max(4, Math.round(cm / PX2CM));
+    const w0 = x ? +x.w : (+t.w || el.offsetWidth), h0 = x ? +x.h : (+t.h || el.offsetHeight), lk = travado(s, x);
+    if (k === 'w') { t.w = px; if (lk && w0) t.h = Math.round(px * h0 / w0); } else { t.h = px; if (lk && h0) t.w = Math.round(px * w0 / h0); }
+  }
+  else if (k === 'lock') t.lock = f.checked;
+  else if (k === 'alinhar') { if (!v) return; alignTo(s, v); f.value = ''; }
+  else return;
+  refreshStage(!final); drawSel(); saveSlide(s, final); if (final) renderRibbon();
+}
+$('#ribbon').addEventListener('input', e => { const f = e.target, k = f.dataset.r; if (!k || f.type === 'number' || f.type === 'checkbox' || f.tagName === 'SELECT') return; ribAplicar(k, f.value, f, false); });
+$('#ribbon').addEventListener('change', e => { const f = e.target, k = f.dataset.r; if (!k) return; ribAplicar(k, f.value, f, true); });
+$('#ribbon').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'number') { e.target.blur(); } });
+$('#ribbon').addEventListener('click', e => {
+  const b = e.target.closest('[data-ra]'); if (!b || b.disabled) return; const c = ctxSel(); if (!c) return; const { s, x } = c; const t = x || selO(s), a = b.dataset.ra;
+  if (a === 'fs+' || a === 'fs-') { const pt = round((x ? (+x.fs || 48) : curFsPx(c.el)) * PX2PT, 1); const nx = a === 'fs+' ? SZ.find(v => v > pt + .01) || pt + 12 : [...SZ].reverse().find(v => v < pt - .01) || Math.max(4, pt - 1); return ribAplicar('fs', nx, null, true); }
+  if (a === 'clear') { limpaFmt.forEach(k => delete t[k]); if (!x) { delete t.cor; delete t.al; delete t.bg; } }
+  else if (['b', 'i', 'u', 's'].includes(a)) t[a] = !(b.getAttribute('aria-pressed') === 'true');
+  else if (a.startsWith('al:')) t.al = a.slice(3);
+  else if (a.startsWith('lista:')) { const v = a.slice(6); x.lista = x.lista === v ? '' : v; if (x.lista && (!x.al || x.al === 'center')) x.al = 'left'; }
+  else if (a === 'hl-none') delete x.hl;
+  else if (a === 'nofill') { if (c.shape) x.nofill = true; else if (x) delete x.fill; else delete t.bg; }
+  else if (a === 'noline') x.bw = 0;
+  else if (a === 'rot90') { let r = (+t.rot || 0) + 90; if (r > 180) r -= 360; t.rot = r; }
+  else if (a === 'front' || a === 'back') return acao(s, a, b);
+  else return;
+  saveSlide(s, true); refreshStage(); drawSel(); renderRibbon();
+});
 const hexOf = c => { const m = String(c).match(/\d+/g); return m && m.length >= 3 ? '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('') : '#222222'; };
-const textUI = (o, isX) => `<label>Fonte${fontSel(o.font)}</label>
-  <div class="g2">${isX ? `<label>Tamanho da letra<input type="number" min="8" max="400" data-p="fs" value="${+o.fs || 48}"></label>` : ''}<label>Cor do texto<input type="color" data-p="cor" value="${esc(o.cor || hexOf(getComputedStyle(selEl() || document.body).color))}"></label></div>
-  <div class="g3"><button class="btn sm" data-act="b" ${pressed(o.b)}><b>Negrito</b></button><button class="btn sm" data-act="i" ${pressed(o.i)}><i>Itálico</i></button><select data-p="caixa" aria-label="Maiúsculas"><option value="" ${!o.caixa ? 'selected' : ''}>Padrão</option><option value="none" ${o.caixa === 'none' ? 'selected' : ''}>Como digitado</option><option value="uppercase" ${o.caixa === 'uppercase' ? 'selected' : ''}>MAIÚSCULAS</option></select></div>
-  <div class="g3"><button class="btn sm" data-act="al:left" ${pressed(o.al === 'left')}>Alinhar à esq.</button><button class="btn sm" data-act="al:center" ${pressed(o.al === 'center')}>Centralizar</button><button class="btn sm" data-act="al:right" ${pressed(o.al === 'right')}>Alinhar à dir.</button></div>`;
 function selPanel(s) {
   const x = selX(s);
+  const dica = `<p class="sub" style="margin:0;font-size:12px">Use a faixa acima do slide para fonte, parágrafo, cores, posição e tamanho. Arraste no slide para mover; as bolinhas azuis mudam o tamanho (Shift mantém a proporção). Setas do teclado movem 1 px (com Shift, 10 px).</p>`;
   if (x) {
-    const shape = x.tipo !== 'texto' && x.tipo !== 'img';
     return `<div class="selp"><div class="row" style="justify-content:space-between"><b>${XN[x.tipo] || 'Elemento'}</b><button class="btn sm" data-act="unsel">Fechar</button></div>
-      ${x.tipo === 'texto' ? `<label>Texto<textarea data-p="texto" style="min-height:60px">${esc(x.texto)}</textarea></label>${textUI(x, true)}` : ''}
+      ${x.tipo === 'texto' ? `<label>Texto<textarea data-p="texto" style="min-height:80px">${esc(x.texto)}</textarea></label>` : ''}
       ${x.tipo === 'img' ? `<button class="btn sm" data-act="img-troca">Trocar imagem</button>${cropUI(x.crop, `data-cx="${esc(x.id)}"`)}` : ''}
-      ${shape ? `<div class="g2"><label>Cor de preenchimento<input type="color" data-p="cor" value="${esc(x.cor || '#FFC20E')}"></label><label style="display:flex;gap:6px;align-items:center;margin-top:16px"><input type="checkbox" data-p="nofill" ${x.nofill ? 'checked' : ''}> Sem preenchimento</label></div>` : ''}
-      ${x.tipo !== 'texto' ? `<div class="g2"><label>Cor da borda<input type="color" data-p="bc" value="${esc(x.bc || '#000000')}"></label><label>Espessura da borda<input type="number" min="0" max="60" data-p="bw" value="${+x.bw || 0}"></label></div>` : ''}
-      ${x.tipo === 'ret' || x.tipo === 'img' ? `<label>Cantos arredondados<input type="range" min="0" max="300" data-p="raio" value="${+x.raio || 0}"></label>` : ''}
-      <div class="g2"><label>Largura (px)<input type="number" min="10" max="3200" data-p="w" value="${+x.w}"></label><label>Altura (px)<input type="number" min="4" max="1800" data-p="h" value="${+x.h}"></label></div>
-      ${alignUI()}
-      <div class="g2"><label>Girar (graus)<input type="range" min="-180" max="180" data-p="rot" value="${+x.rot || 0}"></label><label>Transparência<input type="range" min="10" max="100" data-p="op" value="${Math.round((x.op ?? 1) * 100)}"></label></div>
-      <div class="g2"><button class="btn sm" data-act="front">Trazer para frente</button><button class="btn sm" data-act="back">Enviar para trás</button><button class="btn sm" data-act="dup">Duplicar</button><button class="btn sm" data-act="del">Excluir</button></div>
-      <p class="sub" style="margin:0;font-size:12px">Arraste no slide para mover; o quadrado azul muda o tamanho (Shift mantém a proporção). Setas do teclado movem 1 px (com Shift, 10 px).</p></div>`;
+      ${x.tipo === 'ret' || x.tipo === 'img' || x.tipo === 'texto' ? `<label>Cantos arredondados<input type="range" min="0" max="300" data-p="raio" value="${+x.raio || 0}"></label>` : ''}
+      <label>Transparência<input type="range" min="10" max="100" data-p="op" value="${Math.round((x.op ?? 1) * 100)}"></label>
+      <div class="g2"><button class="btn sm" data-act="dup">Duplicar</button><button class="btn sm" data-act="del">Excluir</button></div>${dica}</div>`;
   }
   const o = (s.est || {})[sel.k] || {}, role = sel.role, df = (S.cfg.fontes || {})[role] || {};
   const nome = ELN[sel.k] || 'Elemento';
   return `<div class="selp"><div class="row" style="justify-content:space-between"><b>${esc(nome)}</b><button class="btn sm" data-act="unsel">Fechar</button></div>
-    ${role !== 'imagem' ? `${textUI(o, false)}
-      <button class="btn sm" data-act="doc-font">Usar esta fonte em todos os “${ROLES[role]}” da apresentação</button>
-      <p class="sub" style="margin:0;font-size:12px">Fonte padrão de ${ROLES[role]}: ${esc(df.font || 'a do modelo')}. Escolher uma fonte acima muda só este elemento; o botão aplica a todos os ${ROLES[role].toLowerCase()} e nada mais.</p>` : ''}
+    ${role !== 'imagem' ? `<button class="btn sm" data-act="doc-font">Usar esta fonte em todos os “${ROLES[role]}” da apresentação</button>
+      <p class="sub" style="margin:0;font-size:12px">Fonte padrão de ${ROLES[role]}: ${esc(df.font || 'a do modelo')}. A fonte escolhida na faixa muda só este elemento; o botão aplica a todos os ${ROLES[role].toLowerCase()}.</p>` : ''}
     ${sel.k === 'img' && s.img ? cropUI((s.crop || {}).img, 'data-cf="img"') : ''}
-    <label>Tamanho (${Math.round((+o.sc || 1) * 100)}%)<input type="range" min="20" max="400" data-p="sc" value="${Math.round((+o.sc || 1) * 100)}"></label>
-    ${alignUI()}
-    <div class="g2"><label>Girar (graus)<input type="range" min="-180" max="180" data-p="rot" value="${+o.rot || 0}"></label><label>Transparência<input type="range" min="10" max="100" data-p="op" value="${Math.round((o.op ?? 1) * 100)}"></label></div>
-    <div class="g2"><button class="btn sm" data-act="reset-el">Restaurar este elemento</button><button class="btn sm" data-act="hide">Ocultar</button></div>
-    <p class="sub" style="margin:0;font-size:12px">Arraste no slide para mover; o quadrado azul muda o tamanho. Setas do teclado movem 1 px (com Shift, 10 px).</p></div>`;
+    <label>Escala (${Math.round((+o.sc || 1) * 100)}%)<input type="range" min="20" max="400" data-p="sc" value="${Math.round((+o.sc || 1) * 100)}"></label>
+    <label>Transparência<input type="range" min="10" max="100" data-p="op" value="${Math.round((o.op ?? 1) * 100)}"></label>
+    <div class="g2"><button class="btn sm" data-act="reset-el">Restaurar este elemento</button><button class="btn sm" data-act="hide">Ocultar</button></div>${dica}</div>`;
 }
 function slidePanel(s) {
   const hid = Object.entries(s.est || {}).filter(([, o]) => o.hide);
@@ -875,7 +1189,7 @@ function setProp(s, p, v, el) {
     return;
   }
   const o = selO(s);
-  if (p === 'sc') { o.sc = (+v) / 100; const lb = el.closest('label'); if (lb) lb.firstChild.textContent = `Tamanho (${v}%)`; }
+  if (p === 'sc') { o.sc = (+v) / 100; const lb = el.closest('label'); if (lb) lb.firstChild.textContent = `Escala (${v}%)`; }
   else if (p === 'rot') o.rot = +v;
   else if (p === 'op') o.op = (+v) / 100;
   else if (p === 'font' || p === 'caixa') { if (v) o[p] = v; else delete o[p]; }
@@ -901,11 +1215,11 @@ function acao(s, a, b) {
   else if (a === 'reset-el' && !x) { delete s.est[sel.k]; }
   else if (a === 'reset-slide') { if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Confirmar: restaurar o layout'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Restaurar o layout original deste slide'; }, 3000); return; } s.est = {}; sel = null; }
   else if (a === 'img-troca' && x) { return pickImage(url => { x.img = url; saveSlide(s, true); renderDeck(); }); }
-  else if (a === 'crop-reset') { if (b.dataset.cx) { if (x) delete x.crop; } else if (s.crop) delete s.crop[b.dataset.cf]; }
+  else if (a === 'crop-reset') { if (b.dataset.cl) { const it = (s[b.dataset.cl] || [])[+b.dataset.ci]; if (it) delete it.crop; } else if (b.dataset.cx) { if (x) delete x.crop; } else if (s.crop) delete s.crop[b.dataset.cf]; }
   else if (a === 'doc-font' && !x) {
     const o = selO(s), role = sel.role, F = S.cfg.fontes = S.cfg.fontes || {};
     if (o.font || o.caixa) F[role] = { font: o.font || '', caixa: o.caixa || '' }; else delete F[role];
-    sorted().forEach(z => { let ch = false; Object.values(z.est || {}).forEach(e => { if (e.role === role && (e.font || e.caixa)) { delete e.font; delete e.caixa; ch = true; } }); if (ch && z !== s) saveSlide(z, true); });
+    allSlides().forEach(z => { let ch = false; Object.values(z.est || {}).forEach(e => { if (e.role === role && (e.font || e.caixa)) { delete e.font; delete e.caixa; ch = true; } }); if (ch && z !== s) saveSlide(z, true); });
     saveCfg(); renderDeck(); saveSlide(s, true); note(`Fonte aplicada a todos os ${ROLES[role].toLowerCase()} da apresentação.`); return;
   }
   else return;
@@ -950,9 +1264,18 @@ function somShow(s) {
   if (!key) return pararSom(!on);
   if (key.endsWith(':s')) suspense(); else if (antes === s.id + ':s') aplausos(); else pararSom();
 }
-function drawShow() { const L = sorted(); const s = L[si]; $('#showstage').innerHTML = s ? slideHTML(s, !!reveal[s.id] || !['quem', 'premio'].includes(s.tipo)) : ''; $('#shownum').textContent = `${si + 1} / ${L.length}`; fitShow(); somShow(s); }
-function step(d) { const L = sorted(); const s = L[si]; if (d > 0 && s && ['quem', 'premio'].includes(s.tipo) && !reveal[s.id]) { reveal[s.id] = 1; drawShow(); return; } si = Math.max(0, Math.min(L.length - 1, si + d)); drawShow(); }
-async function startShow(from) { reveal = {}; si = from; $('#show').classList.add('on'); drawShow(); try { await $('#show').requestFullscreen(); } catch { } fitShow(); }
+/* troca de slide com esmaecimento suave: o novo aparece por cima do anterior, que sai em seguida */
+let showId = '';
+function drawShow(trans) {
+  const L = sorted(); const s = L[si], st = $('#showstage');
+  const html = s ? slideHTML(s, !!reveal[s.id] || !['quem', 'premio'].includes(s.tipo)) : '';
+  const atual = st.lastElementChild;
+  if (!trans || !atual || (s && s.id === showId)) { if (atual) { atual.innerHTML = html; [...st.children].slice(0, -1).forEach(n => n.remove()); } else st.innerHTML = `<div class="shs">${html}</div>`; }
+  else { const n = document.createElement('div'); n.className = 'shs in'; n.innerHTML = html; st.appendChild(n); n.addEventListener('animationend', () => { [...st.children].forEach(c => { if (c !== n) c.remove(); }); n.classList.remove('in'); }, { once: true }); }
+  showId = s ? s.id : ''; $('#shownum').textContent = `${si + 1} / ${L.length}`; fitShow(); somShow(s);
+}
+function step(d) { const L = sorted(); const s = L[si]; if (d > 0 && s && ['quem', 'premio'].includes(s.tipo) && !reveal[s.id]) { reveal[s.id] = 1; drawShow(); return; } const n = Math.max(0, Math.min(L.length - 1, si + d)); if (n === si) return; si = n; drawShow(true); }
+async function startShow(from) { reveal = {}; si = from; showId = ''; $('#showstage').innerHTML = ''; $('#show').classList.add('on'); drawShow(); try { await $('#show').requestFullscreen(); } catch { } fitShow(); }
 function endShow() { $('#show').classList.remove('on'); somShow(null); if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); }
 $('#present').addEventListener('click', () => startShow(0));
 $('#presentHere').addEventListener('click', () => startShow(cur));
@@ -966,18 +1289,94 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') endShow();
 });
 
+/* ================= ACESSO POR SENHA =================
+   Filtro feito no navegador: impede o acesso casual, mas os dados continuam vindo da planilha para todos. */
+const SENHAS = Object.assign({}, window.PAINEL_SENHAS || {});
+const NIVEIS = { admin: 'Administrador', comissao: 'Comissão', coordenador: 'Coordenador' };
+const ACESSO = { nivel: Object.keys(SENHAS).length ? '' : 'admin', nome: '' };
+function podeVer(s) {
+  if (ACESSO.nivel === 'admin') return true;
+  if (ACESSO.nivel === 'comissao') return s.tipo !== 'premio';
+  if (ACESSO.nivel === 'coordenador') return !!ACESSO.nome && s.resp === ACESSO.nome;
+  return false;
+}
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function nivelDoHash(h) { return Object.keys(SENHAS).find(k => SENHAS[k] && SENHAS[k] === h) || ''; }
+function aplicarAcesso() {
+  const coord = ACESSO.nivel === 'coordenador', on = Object.keys(SENHAS).length > 0;
+  document.querySelectorAll('.tabs a').forEach(a => { a.hidden = coord && a.dataset.t !== 'apresentacao'; });
+  document.querySelector('main').hidden = !ACESSO.nivel;
+  $('#palbtn').hidden = coord;
+  $('#acc').hidden = !on;
+  $('#acc').innerHTML = on ? `Acesso: ${esc(NIVEIS[ACESSO.nivel] || '')}${coord && ACESSO.nome ? ' · ' + esc(ACESSO.nome) : ''} <button class="btn sm" id="sair">Sair</button>` : '';
+  renderCoordSel(); route();
+}
+const nomesCoord = () => [...new Set(S.slides.filter(s => ['organo', 'cards'].includes(s.tipo) && s.resp).map(s => s.resp))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+function renderCoordSel() {
+  const box = $('#coordsel'), on = ACESSO.nivel === 'coordenador'; box.hidden = !on; if (!on || box.contains(document.activeElement)) return;
+  const N = nomesCoord(); if (ACESSO.nome && !N.includes(ACESSO.nome)) N.push(ACESSO.nome);
+  box.innerHTML = `<b>Seus slides:</b><select class="btn sm" id="coordnome" aria-label="Seu nome"><option value="">Escolha o seu nome</option>${N.map(n => `<option ${n === ACESSO.nome ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>${ACESSO.nome ? '' : '<span class="sub" style="margin:0">Escolha o seu nome para ver e editar os seus slides.</span>'}`;
+}
+$('#coordsel').addEventListener('change', e => { if (e.target.id !== 'coordnome') return; ACESSO.nome = e.target.value; try { localStorage.setItem('painel-coord', ACESSO.nome); } catch { } cur = 0; sel = null; aplicarAcesso(); renderDeck(); });
+$('#acc').addEventListener('click', e => { if (e.target.id !== 'sair') return; try { localStorage.removeItem('painel-acesso'); localStorage.removeItem('painel-coord'); } catch { } location.hash = ''; location.reload(); });
+$('#gateform').addEventListener('submit', async e => {
+  e.preventDefault(); const h = await sha($('#gatepw').value.trim()); const n = nivelDoHash(h);
+  if (!n) { $('#gateerr').textContent = 'Senha incorreta.'; $('#gatepw').select(); return; }
+  try { localStorage.setItem('painel-acesso', h); } catch { }
+  ACESSO.nivel = n; $('#gate').hidden = true; $('#gatepw').value = ''; aplicarAcesso(); renderAll();
+});
+function iniciarAcesso() {
+  if (!Object.keys(SENHAS).length) { aplicarAcesso(); return; }
+  let h = '', nm = ''; try { h = localStorage.getItem('painel-acesso') || ''; nm = localStorage.getItem('painel-coord') || ''; } catch { }
+  ACESSO.nivel = nivelDoHash(h); ACESSO.nome = ACESSO.nivel === 'coordenador' ? nm : '';
+  if (!ACESSO.nivel) { $('#gate').hidden = false; setTimeout(() => $('#gatepw').focus(), 50); }
+  aplicarAcesso();
+}
+
+/* ================= MIGRAÇÃO DA ESTRUTURA DOS SLIDES =================
+   1) o slide antigo de coordenador vira três: organograma, resultados e desafios;
+   2) "Nosso jeito" e "Segurança" entram fixos logo depois da capa.
+   Os ids novos são fixos (derivados do antigo) para que duas pessoas abrindo ao mesmo tempo não dupliquem slides. */
+function migrar(list) {
+  const ids = new Set(list.map(s => s.id)), out = [], mudou = [];
+  for (const s of [...list].sort((a, b) => a.ordem - b.ordem)) {
+    if (s.tipo !== 'coord') { out.push(s); continue; }
+    const base = { resp: s.resp || '', status: s.status || 'pendente', notas: s.notas || '' };
+    const org = pipes(s.organo).map(([n, f]) => ({ id: newId('m'), nome: n || '', funcao: f || '', img: '', pai: '' }));
+    org.forEach((m, i) => { if (i) m.pai = org[0].id; });
+    const o = Object.assign({ id: s.id, tipo: 'organo', ordem: s.ordem, titulo: s.titulo || '', nome: s.nome || '', membros: org, img: s.img || '', extras: s.extras || [] }, base);
+    if (s.crop && s.crop.img) o.crop = { img: s.crop.img };
+    out.push(o); mudou.push(o);
+    [['r', 'Resultados 2026', s.resultados, .3], ['d', 'Desafios 2027', s.desafios, .6]].forEach(([suf, tag, txt, dd]) => {
+      if (ids.has(s.id + suf)) return;
+      const c = Object.assign({ id: s.id + suf, tipo: 'cards', ordem: s.ordem + dd, titulo: s.titulo || '', nome: s.nome || '', tag, itens: lines(txt).map(t => ({ t, d: '', img: '' })), texto: '' }, base);
+      out.push(c); mudou.push(c);
+    });
+  }
+  const capa = out.filter(s => s.tipo === 'capa').sort((a, b) => a.ordem - b.ordem)[0], o0 = capa ? capa.ordem : 0;
+  [['slnj', 'img/nosso-jeito.jpg', .2, 'Nosso jeito'], ['slrg', 'img/regras-seguranca.png', .4, 'Segurança: 5 regras']].forEach(([id, img, dd, n]) => {
+    if (out.some(s => s.id === id)) return;
+    const f = { id, tipo: 'branco', ordem: o0 + dd, fixo: true, rotulo: n, resp: 'Vitoria', status: 'pronto', notas: 'Slide fixo logo depois da capa.', titulo: '', moldura: false, img };
+    out.push(f); mudou.push(f);
+  });
+  if (mudou.length) out.sort((a, b) => a.ordem - b.ordem).forEach((s, i) => { if (s.ordem !== i + 1) { s.ordem = i + 1; if (!mudou.includes(s)) mudou.push(s); } });
+  return { out, mudou };
+}
+function aplicarMigracao() { const m = migrar(S.slides); if (!m.mudou.length) return; S.slides = m.out; m.mudou.forEach(s => saveSlide(s, true)); }
+
 /* ================= DADOS ================= */
 function renderAll() { renderPlano(); renderProposta(); if (!$('#v-flyer').hidden) renderFlyer(); if (!$('#v-apresentacao').hidden) renderDeck(); }
 function useSeed(msg) {
   if (!SEED) return;
-  S.tasks = clone(SEED.tasks); S.slides = clone(SEED.slides); S.secs = clone(SEED.secs); S.cfg = clone(SEED.cfg); S.flyer = clone(SEED.flyer);
+  S.tasks = clone(SEED.tasks); S.slides = migrar(clone(SEED.slides)).out; S.secs = clone(SEED.secs); S.cfg = clone(SEED.cfg); S.flyer = clone(SEED.flyer);
   note(msg); renderAll();
 }
 function applyDocs(docs) {
   for (const [p, v] of Object.entries(pending)) { if (v.del) delete docs[p]; else docs[p] = v.data; }
   const coll = c => Object.keys(docs).filter(k => k.startsWith(c + '/')).map(k => Object.assign({ id: k.slice(c.length + 1) }, clone(docs[k])));
   S.tasks = coll('tasks'); S.secs = coll('proposta');
-  const sel = sorted()[cur]; S.slides = coll('slides'); if (sel) { const i = sorted().findIndex(x => x.id === sel.id); if (i >= 0) cur = i; }
+  const sel = sorted()[cur]; S.slides = coll('slides'); aplicarMigracao(); if (sel) { const i = sorted().findIndex(x => x.id === sel.id); if (i >= 0) cur = i; }
+  renderCoordSel();
   S.cfg = clone(docs['config/geral'] || {});
   if (!$('#flyform').contains(document.activeElement)) S.flyer = clone(docs['config/flyer'] || {});
   renderPlano(); renderProposta(); renderHeader();
@@ -996,7 +1395,7 @@ async function pull() {
 async function seed() {
   const ops = [];
   for (const t of SEED.tasks) { const { id, ...d } = t; ops.push({ op: 'set', path: 'tasks/' + id, data: d }); }
-  for (const t of SEED.slides) { const { id, ...d } = t; ops.push({ op: 'set', path: 'slides/' + id, data: d }); }
+  for (const t of migrar(clone(SEED.slides)).out) { const { id, ...d } = t; ops.push({ op: 'set', path: 'slides/' + id, data: d }); }
   for (const t of SEED.secs) { const { id, ...d } = t; ops.push({ op: 'set', path: 'proposta/' + id, data: d }); }
   ops.push({ op: 'set', path: 'config/geral', data: SEED.cfg }, { op: 'set', path: 'config/flyer', data: SEED.flyer });
   try { await api({ op: 'batch', ops, por: 'conteúdo inicial' }); } catch { setStat('erro'); }
@@ -1006,7 +1405,7 @@ $('#quem').addEventListener('change', () => { try { localStorage.setItem('painel
 addEventListener('beforeunload', e => { if (Object.keys(pending).length) { e.preventDefault(); e.returnValue = ''; } });
 if (API) { setStat('load'); pull(); setInterval(pull, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); }
 else { useSeed(''); setStat('local'); }
-route(); renderHeader();
+buildRibbon(); iniciarAcesso(); renderHeader();
 setInterval(() => { renderHeader(); }, 3600000);
 }
 </script>
