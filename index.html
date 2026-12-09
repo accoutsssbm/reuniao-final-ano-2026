@@ -675,6 +675,7 @@ const TYPES = {
   topicos: { n: 'Tópicos', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['itens', 'Tópicos, um por linha', 'area'], ['img', 'Imagem (opcional)', 'img']] },
   kpis: { n: 'Indicadores', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['kpis', 'Indicadores: nome | valor | meta | comentário, um por linha', 'area'], ['texto', 'Comentário geral', 'area']] },
   organo: { n: 'Organograma (equipe)', f: [['titulo', 'Equipe / título'], ['nome', 'Coordenador(a)'], ['membros', 'Pessoas do organograma', 'membros'], ['img', 'Organograma pronto em imagem (opcional, substitui o desenho)', 'img']] },
+  estrutura: { n: 'Organograma por sites e frentes', f: [['titulo', 'Título'], ['subtitulo', 'Subtítulo'], ['liderNome', 'Coordenador(a): nome'], ['liderCargo', 'Coordenador(a): cargo'], ['liderArea', 'Coordenador(a): área'], ['liderImg', 'Foto do coordenador(a)', 'img'], ['contaNum', 'Total: número em destaque'], ['contaRot', 'Total: rótulo'], ['contaSub', 'Total: linha de baixo'], ['grupos', 'Sites, frentes e pessoas', 'grupos']] },
   cards: { n: 'Resultados / desafios (cards)', f: [['titulo', 'Título'], ['nome', 'Linha abaixo do título'], ['tag', 'Etiqueta'], ['itens', 'Cards (título, texto e imagem)', 'cards'], ['texto', 'Frase de rodapé (opcional)']] },
   dinamica: { n: 'Dinâmica', f: [['titulo', 'Título'], ['tag', 'Etiqueta'], ['passos', 'Passos, um por linha', 'area'], ['aviso', 'Aviso em destaque'], ['img', 'Imagem', 'img']] },
   quem: { n: 'Quem é quem?', f: [['curiosidade', 'Curiosidade', 'area'], ['resposta', 'Resposta (aparece no clique)'], ['img', 'Foto da resposta (opcional)', 'img']] },
@@ -719,6 +720,7 @@ function slideHTML(s, rv) {
       return frame(`<div class="body" style="top:160px;display:flex;flex-direction:column;gap:26px">${s.tag ? `<span class="tag"${E('tag','etiqueta')} style="align-self:flex-start">${esc(s.tag)}</span>` : ''}<div${E('kpis','texto')} style="display:grid;grid-template-columns:repeat(${c},1fr);gap:22px">${k.map(([n, v, m, cm]) => `<div class="pnl" style="padding:22px 26px"><div style="font:600 20px Inter;color:var(--sm);text-transform:uppercase;letter-spacing:1px">${esc(n)}</div><div class="disp" style="font-size:78px;color:var(--sk);margin-top:6px">${esc(v || '—')}</div>${m ? `<div style="font:500 20px Inter;margin-top:4px">Meta: ${esc(m)}</div>` : ''}${cm ? `<div style="font:400 18px/1.35 Inter;color:var(--sm);margin-top:8px">${esc(cm)}</div>` : ''}</div>`).join('')}</div>${s.texto ? `<div${E('texto','texto')} style="font:400 24px/1.45 Inter;border-left:6px solid var(--sp);padding-left:20px">${esc(s.texto)}</div>` : ''}</div>`, s.titulo); },
     organo: () => frame(`<div${E('nome','subtitulo')} style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.nome)}</div>${safeImg(s.img) ? `<div${E('img','imagem')} style="position:absolute;left:90px;right:60px;top:160px;bottom:40px;overflow:hidden">${imgOr(s.img, '', 'object-fit:contain', cr)}</div>` : orgHTML(s.membros)}`, s.titulo),
     cards: () => cardsHTML(s),
+    estrutura: () => estruturaHTML(s),
     branco: () => `${safeImg(s.img) ? `<div${E('img','imagem')} style="position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden">${imgOr(s.img, '', '', cr)}</div>` : ''}${s.moldura ? frame('', s.titulo) : (s.titulo ? `<div class="ttl"${E('titulo','titulo')}>${esc(s.titulo)}</div>` : '')}`,
     dinamica: () => frame(`<div class="body" style="top:170px;display:grid;grid-template-columns:1fr 560px;gap:50px"><div style="display:flex;flex-direction:column;gap:24px"><div class="pnl"${E('passos','texto')} style="padding-top:44px">${s.tag ? `<span class="tag"${E('tag','etiqueta')}>${esc(s.tag)}</span>` : ''}<ol style="margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:p">${lines(s.passos).map((l, i) => `<li style="display:flex;gap:18px;align-items:flex-start;font:400 27px/1.3 Inter"><span style="flex:none;width:46px;height:46px;border-radius:23px;background:var(--sp);color:var(--spt);font:800 26px/46px 'Barlow Condensed';text-align:center">${i + 1}</span><span>${esc(l)}</span></li>`).join('')}</ol></div>${s.aviso ? `<div${E('aviso','texto')} style="background:var(--sd);color:#fff;border-radius:14px;padding:20px 26px;font:600 28px/1.3 Inter;display:flex;gap:16px;align-items:center">${icon('estrela', 36, 'currentColor')}<span>${esc(s.aviso)}</span></div>` : ''}</div><div${E('img','imagem')} style="border-radius:16px;overflow:hidden">${imgOr(s.img, 'Imagem da dinâmica', '', cr)}</div></div>`, s.titulo),
     quem: () => frame(`<div style="position:absolute;left:90px;top:130px"><span class="tag"${E('tag','etiqueta')}>Quem é quem?</span></div><div${E('curiosidade','texto')} style="position:absolute;left:140px;right:140px;top:240px;text-align:center"><div style="font:300 120px/1 Inter;color:var(--sp)">“</div><div style="font:400 46px/1.3 Inter;color:var(--sk)">${esc(s.curiosidade)}</div></div>
@@ -815,6 +817,7 @@ function renderInsp() {
           <label style="font-size:12px">Responde a<select data-lk="pai"><option value="">— topo do organograma —</option>${M.filter(o => o.id !== m.id).map(o => `<option value="${esc(o.id)}" ${m.pai === o.id ? 'selected' : ''}>${esc(o.nome || '(sem nome)')}</option>`).join('')}</select></label>
           <div class="row"><button class="btn sm" data-limg>${m.img ? 'Trocar foto' : 'Foto'}</button>${m.img ? '<button class="btn sm" data-limgx>Sem foto</button>' : ''}<button class="btn sm" data-lmv="-1" aria-label="Subir">↑</button><button class="btn sm" data-lmv="1" aria-label="Descer">↓</button><button class="btn sm" data-ldel>Remover</button></div>
           ${m.img ? cropUI(m.crop, `data-cl="membros" data-ci="${i}"`) : ''}</div>`).join('')}</div></div>`; }
+    if (kind === 'grupos') return gruposUI(s, l);
     if (kind === 'cards') { const C = s.itens || [];
       return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l} · ${C.length}</div><p class="sub" style="margin:0 0 6px;font-size:12px">Até 8 cards ficam bem. Cada card pode ter só texto, só imagem ou os dois.</p>
         <div class="row" style="margin-bottom:6px"><button class="btn sm y" data-ladd="itens">+ Card</button><button class="btn sm" data-lfotos="itens">+ Várias imagens de uma vez</button></div>
@@ -883,6 +886,134 @@ $('#delslide').addEventListener('click', e => {
   const L = allSlides(); S.slides = S.slides.filter(x => x.id !== s.id); remove('slides/' + s.id); L.splice(L.indexOf(s), 1); renumber(L); cur = Math.max(0, cur - 1); renderDeck();
 });
 
+/* organograma por sites e frentes: coordenador no topo, um painel por site/frente e um cartão por pessoa (tudo editável no painel lateral) */
+const iniciais = n => { n = String(n || '').trim(); if (!n) return ''; if (/^tbd$/i.test(n)) return 'TBD'; if (/^\d/.test(n)) return n.replace(/^\d+\s*/, '').slice(0, 4).toUpperCase(); return n.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase(); };
+function avatarHTML(p, d) {
+  const im = safeImg(p.img), ini = iniciais(p.nome), bw = d > 70 ? 4 : 3;
+  return `<div style="flex:none;width:${d}px;height:${d}px;border-radius:50%;overflow:hidden;border:${bw}px solid var(--sp);background:#D9D9D6;box-sizing:border-box;display:grid;place-items:center">${im ? `<img src="${im}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;${cropCss(p.crop)}">` : `<span style="font:700 ${Math.round(d * (ini.length > 2 ? .24 : .32))}px Inter;color:var(--sm)">${esc(ini)}</span>`}</div>`;
+}
+const colunasDe = g => { const C = []; (g.frentes || []).forEach(f => { if (f.junto && C.length) C[C.length - 1].push(f); else C.push([f]); }); return C; };
+function estruturaHTML(s) {
+  const X0 = 90, X1 = 1554, MID = (X0 + X1) / 2;
+  const G = (s.grupos || []).filter(g => g && (g.frentes || []).length);
+  let h = '';
+  // coordenador(a) no topo
+  const LW = 528, LH = 103, LY = 122, LX = MID - LW / 2;
+  h += `<div${E('lider','destaque')} style="position:absolute;left:${LX}px;top:${LY}px;width:${LW}px;height:${LH}px;background:#fff;border:3px solid var(--sp);border-radius:12px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 14px">${avatarHTML({ nome: s.liderNome, img: s.liderImg, crop: (s.crop || {}).liderImg }, 79)}
+    <div style="min-width:0"><div style="font:700 25px/1.15 Inter;color:var(--sk)">${esc(s.liderNome)}</div><div style="font:400 17.5px/1.25 Inter;color:var(--sm)">${esc(s.liderCargo)}</div><div style="font:700 15px/1.3 Inter;color:#5E5E5A">${esc(s.liderArea)}</div></div></div>`;
+  if (s.contaNum || s.contaRot) h += `<div${E('conta','destaque')} style="position:absolute;right:${1600 - X1}px;top:137px;display:flex;align-items:center;gap:12px"><span style="font:700 67px/1 'Barlow Condensed';color:var(--sk)">${esc(s.contaNum)}</span><span style="display:grid"><b style="font:700 18px/1.25 Inter;color:var(--sk)">${esc(s.contaRot)}</b><span style="font:400 16px/1.25 Inter;color:#5E5E5A">${esc(s.contaSub)}</span></span></div>`;
+  if (!G.length) return frame(`<div${E('subtitulo','subtitulo')} style="position:absolute;left:90px;top:104px;font:500 24px Inter;color:var(--sm)">${esc(s.subtitulo)}</div>${h}<div class="ph" style="position:absolute;left:90px;right:60px;top:280px;bottom:40px;border-radius:16px">Adicione os sites, as frentes e as pessoas no painel à direita</div>`, s.titulo);
+  const GAP = 24, PAD = 17, CG = 14, CS = G.map(colunasDe);
+  const ncol = CS.reduce((a, c) => a + c.length, 0);
+  const livre = (X1 - X0) - GAP * (G.length - 1) - CS.reduce((a, c) => a + 2 * PAD + CG * (c.length - 1), 0);
+  const colW = livre / ncol, LB = LY + LH, PY = LB + 50, PB = 866, BUS = LB + 24, topIn = PY + 60, avail = PB - 14 - topIn;
+  const colunas = CS.flat(), coord = G.some(g => g.estilo === 'coord');
+  const linhasT = f => Math.ceil((String(f.titulo).length * 12 + 12) / colW);
+  const firsts = colunas.map(c => c[0]).filter(f => f.titulo);
+  const hdrV = firsts.length ? Math.max(...firsts.map(f => linhasT(f) * 23 + (f.detalhe ? 22 : 0) + 12)) : 0;
+  let vertical = true;
+  const HDR = f => !f.titulo ? 0 : vertical ? hdrV : (f.detalhe ? 53 : 34);
+  const VH = coord ? 300 : 186, VG = 14, HG = 8;
+  const np = f => (f.pessoas || []).length;
+  const precisaV = c => c.reduce((a, f) => a + HDR(f) + np(f) * VH + Math.max(0, np(f) - 1) * VG, 0) + (c.length - 1) * 12;
+  vertical = coord || (colunas.every(c => precisaV(c) <= avail) && colW >= 192);
+  let rowH = 114;
+  if (!vertical) for (const c of colunas) { const n = c.reduce((a, f) => a + np(f), 0); if (!n) continue; const hd = c.reduce((a, f) => a + HDR(f), 0) + (c.length - 1) * 12; rowH = Math.min(rowH, (avail - hd - (n - c.length) * HG) / n); }
+  const fN = coord ? 19 : vertical ? 21 : rowH >= 66 ? 18 : 17.5, fR = vertical ? 17 : rowH >= 66 ? 16 : 15;
+  const blocoV = vertical ? Math.max(0, ...colunas.map(precisaV)) : 0;
+  let x = X0, path = `M${MID} ${LB}V${BUS}`; const centros = [];
+  G.forEach((g, gi) => {
+    const C = CS[gi], pw = 2 * PAD + C.length * colW + (C.length - 1) * CG;
+    h += `<div style="position:absolute;left:${x}px;top:${PY}px;width:${pw}px;height:${PB - PY}px;background:var(--sl);border-radius:17px"></div>`;
+    h += `<span class="tag" style="position:absolute;left:${x + pw / 2}px;top:${PY - 19}px;transform:translateX(-50%);white-space:nowrap">${esc(g.nome)}</span>`;
+    if (g.nota) h += `<div style="position:absolute;left:${x + 10}px;width:${pw - 20}px;top:${PY + 24}px;font:400 16px/1.3 Inter;color:#5E5E5A;text-align:center">${esc(g.nota)}</div>`;
+    centros.push(x + pw / 2);
+    C.forEach((col, ci) => {
+      const cx = x + PAD + ci * (colW + CG);
+      let y = vertical ? topIn + Math.max(0, (avail - blocoV) / 2) : topIn;
+      col.forEach((f, fi) => {
+        if (fi) y += 12;
+        if (f.titulo) {
+          h += `<div style="position:absolute;left:${cx}px;top:${y}px;width:${colW}px;height:${HDR(f) - 7}px;display:flex;flex-direction:column;justify-content:center;text-align:${vertical ? 'center' : 'left'}"><div style="font:700 17px/1.3 Inter;letter-spacing:1px;text-transform:uppercase;color:var(--sk)">${esc(f.titulo)}</div>${f.detalhe ? `<div style="font:400 15px/1.3 Inter;color:#5E5E5A">${esc(f.detalhe)}</div>` : ''}</div>`;
+          y += HDR(f);
+        }
+        (f.pessoas || []).forEach((p, pi) => {
+          if (pi) y += vertical ? VG : HG;
+          if (vertical) {
+            const cw = Math.min(colW, coord ? 276 : 246), xx = cx + (colW - cw) / 2, d = coord ? 103 : 77;
+            h += `<div style="position:absolute;left:${xx}px;top:${y}px;width:${cw}px;height:${VH}px;background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding:17px 10px 0;box-sizing:border-box"><div style="display:flex;justify-content:center">${avatarHTML(p, d)}</div>
+              <div style="font:700 ${fN}px/1.2 Inter;color:var(--sk);margin-top:9px">${esc(p.nome)}</div><div style="font:400 ${fR}px/1.3 Inter;color:var(--sm)">${esc(p.funcao)}</div>${p.area ? `<div style="font:700 16px/1.3 Inter;color:#5E5E5A">${esc(p.area)}</div>` : ''}${p.equipe ? `<div style="font:700 16px/1.3 Inter;color:#C79A00">${esc(p.equipe)}</div>` : ''}</div>`;
+            y += VH;
+          } else {
+            const d = Math.round(Math.min(rowH - 14, 62));
+            h += `<div style="position:absolute;left:${cx}px;top:${y}px;width:${colW}px;height:${rowH}px;background:#fff;border-radius:8px;overflow:hidden;display:flex;align-items:center;gap:12px;padding:0 8px 0 7px;box-sizing:border-box">${avatarHTML(p, d)}<div style="min-width:0"><div style="font:700 ${fN}px/1.2 Inter;color:var(--sk)">${esc(p.nome)}</div><div style="font:400 ${fR}px/1.2 Inter;color:var(--sm)">${esc(p.funcao)}</div></div></div>`;
+            y += rowH;
+          }
+        });
+      });
+    });
+    x += pw + GAP;
+  });
+  const a = Math.min(MID, ...centros), b = Math.max(MID, ...centros);
+  if (b > a) path += `M${a} ${BUS}H${b}`;
+  centros.forEach(c => { path += `M${c} ${BUS}V${PY - 19}`; });
+  return frame(`<div${E('subtitulo','subtitulo')} style="position:absolute;left:90px;top:104px;width:${LX - 110}px;font:500 22px/1.25 Inter;color:var(--sm)">${esc(s.subtitulo)}</div><svg width="1600" height="900" style="position:absolute;left:0;top:0;pointer-events:none" aria-hidden="true"><path d="${path}" fill="none" stroke="#A6A6A6" stroke-width="2"/></svg><div${E('estr','texto')} style="position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none"><div style="pointer-events:auto">${h}</div></div>`, s.titulo);
+}
+/* editor lateral do organograma por sites e frentes */
+function gruposUI(s, l) {
+  const G = s.grupos || [], inp = (k, v, ph, a) => `<input ${a}="${k}" value="${esc(v)}" placeholder="${ph}" aria-label="${ph}">`;
+  return `<div><div style="font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px">${l} · ${G.length}</div><p class="sub" style="margin:0 0 6px;font-size:12px">Cada painel é um site ou área (etiqueta amarela). Dentro dele, cada frente vira uma coluna; marque “embaixo da anterior” para empilhar na mesma coluna.</p>
+    <div class="lst">${G.map((g, gi) => `<div class="li" data-gg="${gi}"><div class="row" style="justify-content:space-between"><b>Painel ${gi + 1}</b><span class="row"><button class="btn sm" data-gact="mvg" data-d="-1" aria-label="Subir painel">↑</button><button class="btn sm" data-gact="mvg" data-d="1" aria-label="Descer painel">↓</button><button class="btn sm" data-gact="delg">Remover</button></span></div>
+      ${inp('nome', g.nome, 'Nome do painel (site ou área)', 'data-gk')}${inp('nota', g.nota, 'Linha abaixo (ex.: 3 frentes · 5 integrantes)', 'data-gk')}
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-gk="estilo" ${g.estilo === 'coord' ? 'checked' : ''}> Cartões grandes (com área e número de pessoas)</label>
+      ${(g.frentes || []).map((f, fi) => `<div data-gf="${fi}" style="border-left:4px solid var(--y);padding-left:8px;display:grid;gap:5px;margin-top:4px">
+        <div class="row" style="justify-content:space-between"><b style="font-size:13px">Frente ${fi + 1}</b><span class="row"><button class="btn sm" data-gact="mvf" data-d="-1" aria-label="Subir frente">↑</button><button class="btn sm" data-gact="mvf" data-d="1" aria-label="Descer frente">↓</button><button class="btn sm" data-gact="delf">Remover</button></span></div>
+        ${inp('titulo', f.titulo, 'Título da frente', 'data-fk')}${inp('detalhe', f.detalhe, 'Detalhe (opcional)', 'data-fk')}
+        ${fi ? `<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-fk="junto" ${f.junto ? 'checked' : ''}> Embaixo da frente anterior (mesma coluna)</label>` : ''}
+        ${(f.pessoas || []).map((p, pi) => `<div data-gp="${pi}" style="border:1px solid var(--line);border-radius:8px;padding:6px;display:grid;gap:4px;background:var(--card)"><div class="lh" style="display:flex;gap:8px;align-items:center">${safeImg(p.img) ? `<img src="${safeImg(p.img)}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">` : `<span style="width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none">${esc(iniciais(p.nome))}</span>`}<div style="display:grid;gap:4px;flex:1;min-width:0">${inp('nome', p.nome, 'Nome', 'data-pk')}${inp('funcao', p.funcao, 'Função', 'data-pk')}</div></div>
+          ${g.estilo === 'coord' ? `${inp('area', p.area, 'Área (opcional)', 'data-pk')}${inp('equipe', p.equipe, 'Destaque (ex.: 8 pessoas)', 'data-pk')}` : ''}
+          <div class="row"><button class="btn sm" data-gact="foto">${p.img ? 'Trocar foto' : 'Foto'}</button>${p.img ? '<button class="btn sm" data-gact="semfoto">Sem foto</button>' : ''}<button class="btn sm" data-gact="mvp" data-d="-1" aria-label="Subir pessoa">↑</button><button class="btn sm" data-gact="mvp" data-d="1" aria-label="Descer pessoa">↓</button><button class="btn sm" data-gact="delp">Remover</button></div></div>`).join('')}
+        <div class="row"><button class="btn sm y" data-gact="addp">+ Pessoa</button></div></div>`).join('')}
+      <div class="row"><button class="btn sm" data-gact="addf">+ Frente</button></div></div>`).join('')}</div>
+    <div class="row" style="margin-top:6px"><button class="btn sm y" data-gact="addg">+ Painel (site ou área)</button></div></div>`;
+}
+function alvoGrupo(s, el) {
+  const g = (s.grupos || [])[+(el.closest('[data-gg]') || {}).dataset?.gg];
+  const fe = el.closest('[data-gf]'), f = g && fe ? (g.frentes || [])[+fe.dataset.gf] : null;
+  const pe = el.closest('[data-gp]'), p = f && pe ? (f.pessoas || [])[+pe.dataset.gp] : null;
+  return { g, f, p };
+}
+$('#insp').addEventListener('input', e => {
+  const s = sorted()[cur], el = e.target; if (!s || s.tipo !== 'estrutura' || !el.closest('[data-gg]')) return;
+  const { g, f, p } = alvoGrupo(s, el), v = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.pk && p) p[el.dataset.pk] = v;
+  else if (el.dataset.fk && f) f[el.dataset.fk] = v;
+  else if (el.dataset.gk && g) { if (el.dataset.gk === 'estilo') { g.estilo = v ? 'coord' : ''; el.blur(); } else g[el.dataset.gk] = v; }
+  else return;
+  refreshStage(); saveSlide(s);
+  if (el.type === 'checkbox') { el.blur(); setTimeout(renderDeck, 0); }
+});
+$('#insp').addEventListener('click', e => {
+  const s = sorted()[cur], b = e.target.closest('button[data-gact]'); if (!s || !b || s.tipo !== 'estrutura') return;
+  const act = b.dataset.gact, d = +b.dataset.d || 0, G = s.grupos = s.grupos || [], { g, f, p } = alvoGrupo(s, b);
+  const mv = (A, i) => { const j = i + d; if (j < 0 || j >= A.length) return false; [A[i], A[j]] = [A[j], A[i]]; return true; };
+  const armar = () => { if (b.dataset.arm) return true; b.dataset.arm = 1; b.textContent = 'Confirmar'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Remover'; }, 3000); return false; };
+  const gi = G.indexOf(g), fi = g ? (g.frentes || []).indexOf(f) : -1, pi = f ? (f.pessoas || []).indexOf(p) : -1;
+  if (act === 'addg') G.push({ nome: 'Novo site', nota: '', frentes: [{ titulo: '', detalhe: '', pessoas: [] }] });
+  else if (act === 'mvg') { if (!mv(G, gi)) return; }
+  else if (act === 'delg') { if (!armar()) return; G.splice(gi, 1); }
+  else if (act === 'addf') (g.frentes = g.frentes || []).push({ titulo: '', detalhe: '', pessoas: [] });
+  else if (act === 'mvf') { if (!mv(g.frentes, fi)) return; }
+  else if (act === 'delf') { if (!armar()) return; g.frentes.splice(fi, 1); }
+  else if (act === 'addp') (f.pessoas = f.pessoas || []).push({ nome: '', funcao: '', img: '' });
+  else if (act === 'mvp') { if (!mv(f.pessoas, pi)) return; }
+  else if (act === 'delp') { if (!armar()) return; f.pessoas.splice(pi, 1); }
+  else if (act === 'semfoto') { p.img = ''; delete p.crop; }
+  else if (act === 'foto') return pickImage(url => { const z = slideById(s.id), q = (((z.grupos || [])[gi] || {}).frentes || [])[fi]?.pessoas?.[pi]; if (q) { q.img = url; delete q.crop; saveSlide(z, true); renderDeck(); } }, 600);
+  else return;
+  saveSlide(s, true); renderDeck();
+});
+
 /* ================= EDITOR VISUAL DOS SLIDES ================= */
 const FONTS = [
   ['Padrão do modelo', ['']],
@@ -893,7 +1024,7 @@ const FONTS = [
 const CURSIVAS = FONTS[1][1];
 const fontStack = f => `'${f}',${CURSIVAS.includes(f) ? 'cursive' : 'sans-serif'}`;
 const ROLES = { titulo: 'Títulos', subtitulo: 'Subtítulos', etiqueta: 'Etiquetas', texto: 'Textos e listas', destaque: 'Nomes em destaque', imagem: 'Imagens' };
-const ELN = { img: 'Foto', icone: 'Ícone', fotos: 'Fotos', tag: 'Etiqueta', tag1: 'Etiqueta', tag2: 'Etiqueta', tag3: 'Etiqueta', rotulo: 'Etiqueta', eyebrow: 'Linha acima', titulo: 'Título', titulo2: 'Segunda linha', subtitulo: 'Subtítulo', descricao: 'Descrição', data: 'Data', rodape: 'Rodapé', vencedor: 'Nome do vencedor', resposta: 'Resposta', numero: 'Número', nome: 'Nome', nomes: 'Nomes', itens: 'Lista', passos: 'Passos', aviso: 'Aviso', curiosidade: 'Curiosidade', kpis: 'Indicadores', texto: 'Texto', org: 'Organograma', res: 'Resultados', des: 'Desafios' };
+const ELN = { img: 'Foto', icone: 'Ícone', fotos: 'Fotos', tag: 'Etiqueta', tag1: 'Etiqueta', tag2: 'Etiqueta', tag3: 'Etiqueta', rotulo: 'Etiqueta', eyebrow: 'Linha acima', titulo: 'Título', titulo2: 'Segunda linha', subtitulo: 'Subtítulo', descricao: 'Descrição', data: 'Data', rodape: 'Rodapé', vencedor: 'Nome do vencedor', resposta: 'Resposta', numero: 'Número', nome: 'Nome', nomes: 'Nomes', itens: 'Lista', passos: 'Passos', aviso: 'Aviso', curiosidade: 'Curiosidade', kpis: 'Indicadores', texto: 'Texto', org: 'Organograma', estr: 'Organograma', lider: 'Coordenador(a)', conta: 'Total', res: 'Resultados', des: 'Desafios' };
 const XN = { texto: 'Caixa de texto', ret: 'Retângulo', circ: 'Círculo', tri: 'Triângulo', estrela: 'Estrela', seta: 'Seta', linha: 'Linha', img: 'Imagem' };
 const POLY = { tri: '50,0 100,100 0,100', estrela: '50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35', seta: '0,30 60,30 60,0 100,50 60,100 60,70 0,70' };
 
@@ -1311,7 +1442,7 @@ function aplicarAcesso() {
   $('#acc').innerHTML = on ? `Acesso: ${esc(NIVEIS[ACESSO.nivel] || '')}${coord && ACESSO.nome ? ' · ' + esc(ACESSO.nome) : ''} <button class="btn sm" id="sair">Sair</button>` : '';
   renderCoordSel(); route();
 }
-const nomesCoord = () => [...new Set(S.slides.filter(s => ['organo', 'cards'].includes(s.tipo) && s.resp).map(s => s.resp))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+const nomesCoord = () => [...new Set(S.slides.filter(s => ['organo', 'estrutura', 'cards'].includes(s.tipo) && s.resp).map(s => s.resp))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
 function renderCoordSel() {
   const box = $('#coordsel'), on = ACESSO.nivel === 'coordenador'; box.hidden = !on; if (!on || box.contains(document.activeElement)) return;
   const N = nomesCoord(); if (ACESSO.nome && !N.includes(ACESSO.nome)) N.push(ACESSO.nome);
