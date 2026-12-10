@@ -27,6 +27,11 @@ Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implanta
 `audio/rufar.mp3` toca em loop no slide de destaque até o clique que revela o vencedor; `audio/aplausos.mp3` toca nessa revelação. Para trocar, substitua os arquivos mantendo os nomes.
 Origem (Wikimedia Commons): "Drum Roll - Concert Band - United States Air Force Band" (domínio público) e "Sound Effects - Applause after a concert" (CC0), recortados.
 
+## Exportar PPTX e PDF
+Na aba Apresentação, "Exportar PPTX" baixa a apresentação em PowerPoint, montada no navegador a partir dos slides do painel. Textos, formas e fotos saem como objetos editáveis. A transição de esmaecimento, as animações de entrada e os sons da premiação vão junto. "Quem é quem?" e Premiação viram dois slides, o de suspense e o da revelação. O PowerPoint só aceita WAV como som de transição, por isso a exportação usa `audio/rufar-pptx.wav` (com a subida de volume já gravada) e `audio/aplausos-pptx.wav`. Se trocar os MP3, gere os WAV de novo.
+"Exportar PDF" abre a impressão do navegador com um slide por página: escolha "Salvar como PDF".
+Os textos usam as fontes Inter e Barlow Condensed (Google Fonts). Instale as duas no computador que vai apresentar o PPTX para que ele fique igual ao painel.
+
 ## Senhas de acesso
 As senhas ficam em `config.js` (`PAINEL_SENHAS`), gravadas como SHA-256. Três perfis:
 - admin: vê e edita tudo;

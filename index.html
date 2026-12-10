@@ -178,6 +178,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 /* editor visual */
 #stage{touch-action:none;cursor:default}
 #stage *,.th *{animation:none!important}
+/* exportação */
+#xhost{position:fixed;left:-30000px;top:0;width:1600px;height:900px;overflow:hidden;pointer-events:none}
+#xhost *,#printbox *{animation:none!important;transition:none!important}
+.xsempse::before,.xsempse::after{content:none!important}
+#printbox{display:none}
+@media print{@page{size:1600px 900px;margin:0}html,body{margin:0!important;background:#fff!important}body>*:not(#printbox){display:none!important}#printbox{display:block}#printbox .pg{position:relative;width:1600px;height:900px;overflow:hidden}#printbox .pg:not(:last-child){break-after:page}#printbox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #stage [data-el],#stage [data-x]{cursor:move}
 #selbox{position:absolute;border:2px dashed #1a73e8;pointer-events:none;z-index:5;box-sizing:border-box}
 .selp{display:grid;gap:8px;background:var(--soft);border-radius:10px;padding:10px}
@@ -303,6 +309,8 @@ body:has(#v-apresentacao:not([hidden])) :is(main,.topin,.tabs,.sbin,.note){max-w
     <div class="deckbar">
       <button class="btn k" id="present">▶ Apresentar em tela cheia</button>
       <button class="btn" id="presentHere">▶ A partir deste slide</button>
+      <button class="btn" id="exppptx" title="Baixa a apresentação em PowerPoint, com transições, animações e sons">Exportar PPTX</button>
+      <button class="btn" id="exppdf" title="Abre a impressão: escolha Salvar como PDF">Exportar PDF</button>
       <select class="btn" id="addtype" aria-label="Tipo de slide novo"></select>
       <button class="btn" id="addslide">+ Adicionar slide</button>
       <button class="btn" id="dup">Duplicar</button>
@@ -1419,6 +1427,296 @@ document.addEventListener('keydown', e => {
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); step(-1); }
   else if (e.key === 'Escape') endShow();
 });
+
+/* ================= EXPORTAR (PPTX e PDF) =================
+   PPTX: cada slide é refeito com formas, textos e imagens do PowerPoint, com a transição de esmaecimento,
+   as animações de entrada dos cards e do organograma e, na premiação, o rufar e os aplausos.
+   "Quem é quem?" e Premiação viram dois slides: antes e depois de revelar. PDF: impressão do navegador. */
+const carregarJS = src => new Promise((ok, bad) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+const XK = 1 / 120;  /* 1600 px = 13,333 pol (LAYOUT_WIDE) */
+const PT = .6;       /* 1 px do palco = 0,6 pt no slide */
+function cor(c) {
+  const m = String(c || '').match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/); if (!m) return null;
+  const a = m[4] == null ? 1 : +m[4]; if (a <= .01) return null;
+  return { hex: [m[1], m[2], m[3]].map(v => Math.round(+v).toString(16).padStart(2, '0')).join('').toUpperCase(), a };
+}
+const transp = a => Math.max(0, Math.min(100, Math.round((1 - a) * 100)));
+/* rotação e escala acumuladas dos transforms até o slide */
+function xform(el, root) {
+  let a = 1, b = 0, c = 0, d = 1;
+  for (let n = el; n && n !== root.parentElement; n = n.parentElement) {
+    const t = getComputedStyle(n).transform; if (!t || t === 'none') continue;
+    const m = t.match(/matrix\(([^)]+)\)/); if (!m) continue; const [A, B, C, D] = m[1].split(',').map(Number);
+    [a, b, c, d] = [A * a + C * b, B * a + D * b, A * c + C * d, B * c + D * d];
+  }
+  return { rot: Math.round(Math.atan2(b, a) * 180 / Math.PI * 10) / 10, sc: Math.hypot(a, b) || 1 };
+}
+function animDe(el) {
+  if (el.classList && el.classList.contains('rise')) return { t: 'rise', d: parseFloat(el.style.animationDelay) || 0, dur: .6 };
+  const n = el.style && el.style.animationName;
+  if (n === 'pop') return { t: 'pop', d: 0, dur: parseFloat(el.style.animationDuration) || .6 };
+  if (n === 'drum') return { t: 'drum', d: 0, dur: 1 };
+  return null;
+}
+/* troca ::before e ::after por elementos reais, para que entrem na varredura */
+function materializar(root) {
+  const P = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'display', 'background-color', 'border-radius', 'opacity', 'color', 'font-family', 'font-size', 'font-weight', 'line-height', 'transform'];
+  root.querySelectorAll('*').forEach(el => {
+    if (el instanceof SVGElement) return;
+    ['before', 'after'].forEach(w => {
+      const cs = getComputedStyle(el, '::' + w), ct = cs.content; if (!ct || ct === 'none' || ct === 'normal') return;
+      const sp = document.createElement('span'); P.forEach(p => sp.style.setProperty(p, cs.getPropertyValue(p)));
+      const txt = ct.replace(/^["']|["']$/g, ''); if (txt) sp.textContent = txt;
+      w === 'before' ? el.prepend(sp) : el.append(sp);
+    });
+    el.classList.add('xsempse');
+  });
+}
+function geo(el, r, tf) {
+  if (Math.abs(tf.rot) < .5) return { x: r.x, y: r.y, w: r.w, h: r.h, rot: 0 };
+  const w = (el.offsetWidth || el.clientWidth || el.parentElement.offsetWidth) * tf.sc, h = (el.offsetHeight || el.clientHeight || el.parentElement.offsetHeight) * tf.sc;
+  return { x: r.x + r.w / 2 - w / 2, y: r.y + r.h / 2 - h / 2, w, h, rot: tf.rot };
+}
+const interRect = (a, b) => { const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), r = Math.min(a.x + a.w, b.x + b.w), bt = Math.min(a.y + a.h, b.y + b.h); return { x, y, w: Math.max(0, r - x), h: Math.max(0, bt - y) }; };
+/* varre o slide renderizado e devolve a lista de formas, textos, imagens e desenhos, na ordem de pintura */
+function coletar(root) {
+  const R0 = root.getBoundingClientRect(), out = [];
+  const rel = q => ({ x: q.left - R0.left, y: q.top - R0.top, w: q.width, h: q.height });
+  const visit = (el, ctx) => {
+    const cs = getComputedStyle(el); if (cs.display === 'none') return;
+    const op = ctx.op * (+cs.opacity); if (op < .01) return;
+    const anim = animDe(el) || ctx.anim, vis = cs.visibility !== 'hidden', r = rel(el.getBoundingClientRect()), tf = xform(el, root);
+    if (el instanceof SVGSVGElement) { if (vis && r.w && r.h) out.push({ k: 'svg', el, g: geo(el, r, tf), op, anim }); return; }
+    if (el.tagName === 'IMG') { if (vis && r.w && r.h) out.push({ k: 'img', el, cs, r, g: geo(el, r, tf), op, anim, clip: ctx.clip }); return; }
+    if (el !== root && vis && r.w > .5 && r.h > .5) caixa(el, cs, geo(el, r, tf), op, anim, out);
+    let clip = ctx.clip;
+    if (el !== root && (cs.overflow !== 'visible' || cs.clipPath !== 'none')) {
+      const poly = cs.clipPath.startsWith('polygon') ? cs.clipPath : null;
+      clip = { box: clip ? interRect(clip.box, r) : r, r, cs, poly: poly || (clip && clip.poly) || null, pr: poly ? r : (clip && clip.pr) || null };
+    }
+    const nctx = { op, anim, clip };
+    el.childNodes.forEach(n => { if (n.nodeType === 1) visit(n, nctx); else if (n.nodeType === 3 && vis) texto(n, el, cs, tf, op, anim, out, R0); });
+  };
+  visit(root, { op: 1, anim: null, clip: null });
+  return out;
+}
+function raio(cs, g) {
+  const v = cs.borderTopLeftRadius; if (!v || v === '0px') return 0;
+  const m = Math.min(g.w, g.h); return v.endsWith('%') ? m * parseFloat(v) / 100 : Math.min(parseFloat(v), m / 2);
+}
+function caixa(el, cs, g, op, anim, out) {
+  let bg = cor(cs.backgroundColor);
+  if (!bg && /gradient/.test(cs.backgroundImage)) bg = { hex: 'EAEAE6', a: 1 };
+  const lados = ['Top', 'Right', 'Bottom', 'Left'].map(s => ({ w: parseFloat(cs[`border${s}Width`]) || 0, c: cor(cs[`border${s}Color`]), st: cs[`border${s}Style`] })).map(b => (b.w && b.c && b.st !== 'none' && b.st !== 'hidden') ? b : null);
+  const rr = raio(cs, g), elipse = rr && Math.abs(g.w - g.h) < 2 && rr >= g.w / 2 - .5;
+  const sh = cs.boxShadow && cs.boxShadow !== 'none' ? cs.boxShadow.match(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/) : null;
+  const sombra = sh ? (() => { const c = cor(sh[1]); return c ? { type: 'outer', color: c.hex, opacity: c.a * op, blur: +sh[4] * PT, offset: Math.hypot(+sh[2], +sh[3]) * PT, angle: Math.round((Math.atan2(+sh[3], +sh[2]) * 180 / Math.PI + 360) % 360) } : null; })() : null;
+  const igual = lados.every(b => b && lados[0] && b.w === lados[0].w && b.c.hex === lados[0].c.hex && b.st === lados[0].st);
+  const forma = elipse ? 'ellipse' : rr ? 'roundRect' : 'rect';
+  if (igual) {
+    const b = lados[0], m = b.w / 2;
+    out.push({ k: 'forma', forma, g: { ...g, x: g.x + m, y: g.y + m, w: g.w - b.w, h: g.h - b.w }, rr: Math.max(0, rr - m), fill: bg, op, anim, sombra, linha: { color: b.c.hex, width: b.w * PT, transparency: transp(b.c.a * op), dashType: b.st === 'dashed' ? 'dash' : b.st === 'dotted' ? 'sysDot' : 'solid' } });
+    return;
+  }
+  const t = lados[0];
+  if (t && rr && bg && !lados[1] && !lados[2] && !lados[3]) {  /* card com faixa no topo e cantos arredondados */
+    out.push({ k: 'forma', forma, g, rr, fill: t.c, op, anim, sombra });
+    out.push({ k: 'forma', forma, g: { ...g, y: g.y + t.w, h: g.h - t.w }, rr, fill: bg, op, anim });
+    return;
+  }
+  if (bg || sombra) out.push({ k: 'forma', forma, g, rr, fill: bg, op, anim, sombra });
+  const [T, R, B, L] = lados;
+  if (T) out.push({ k: 'forma', forma: 'rect', g: { x: g.x, y: g.y, w: g.w, h: T.w, rot: g.rot }, fill: T.c, op, anim });
+  if (B) out.push({ k: 'forma', forma: 'rect', g: { x: g.x, y: g.y + g.h - B.w, w: g.w, h: B.w, rot: g.rot }, fill: B.c, op, anim });
+  if (L) out.push({ k: 'forma', forma: 'rect', g: { x: g.x, y: g.y, w: L.w, h: g.h, rot: g.rot }, fill: L.c, op, anim });
+  if (R) out.push({ k: 'forma', forma: 'rect', g: { x: g.x + g.w - R.w, y: g.y, w: R.w, h: g.h, rot: g.rot }, fill: R.c, op, anim });
+}
+/* texto: as quebras de linha ficam exatamente onde o navegador quebrou */
+function texto(node, el, cs, tf, op, anim, out, R0) {
+  const t = node.textContent; if (!t.trim()) return;
+  const c = cor(cs.color); if (!c) return;
+  const pre = /pre/.test(cs.whiteSpace), rg = document.createRange(), L = [];
+  let cur = null;
+  for (let i = 0; i < t.length; i++) {
+    rg.setStart(node, i); rg.setEnd(node, i + 1); const q = rg.getClientRects()[0]; if (!q || (!q.width && !q.height)) continue;
+    if (!cur || q.top > cur.b - q.height * .4) { cur = { t: q.top, b: q.bottom, l: Infinity, r: -Infinity, s: '' }; L.push(cur); }
+    cur.s += t[i]; if (q.width > .1 && t[i].trim()) { cur.l = Math.min(cur.l, q.left); cur.r = Math.max(cur.r, q.right); }
+    cur.t = Math.min(cur.t, q.top); cur.b = Math.max(cur.b, q.bottom);
+  }
+  const linhas = L.map(l => ({ ...l, s: pre ? l.s.replace(/\n/g, '').replace(/\s+$/, '') : l.s.replace(/\s+/g, ' ').trim() })).filter(l => l.s && l.r > l.l);
+  if (!linhas.length) return;
+  const tt = cs.textTransform, caixaTxt = s => tt === 'uppercase' ? s.toLocaleUpperCase('pt-BR') : tt === 'lowercase' ? s.toLocaleLowerCase('pt-BR') : tt === 'capitalize' ? s.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toLocaleUpperCase('pt-BR')) : s;
+  const fs = parseFloat(cs.fontSize) * tf.sc, lh = (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.21 : parseFloat(cs.lineHeight)) * tf.sc;
+  const al = ['center'].includes(cs.textAlign) ? 'center' : ['right', 'end'].includes(cs.textAlign) ? 'right' : 'left';
+  const l0 = Math.min(...linhas.map(l => l.l)) - R0.left, r0 = Math.max(...linhas.map(l => l.r)) - R0.left;
+  const qh = linhas[0].b - linhas[0].t, y = linhas[0].t - R0.top - (lh - qh) / 2, h = lh * linhas.length;
+  let g = { x: l0, y, w: Math.max(4, r0 - l0), h, rot: 0 };
+  if (Math.abs(tf.rot) >= .5) { const cx = (l0 + r0) / 2, cy = (linhas[0].t + linhas[linhas.length - 1].b) / 2 - R0.top; g = { x: cx - g.w / 2, y: cy - h / 2, w: g.w, h, rot: tf.rot }; }
+  const deco = cs.textDecorationLine || '';
+  out.push({ k: 'texto', g, op, anim, linhas: linhas.map(l => caixaTxt(l.s)), al,
+    o: { fontFace: cs.fontFamily.split(',')[0].replace(/["']/g, '').trim() || 'Inter', fontSize: Math.max(1, Math.round(fs * PT * 10) / 10), bold: parseInt(cs.fontWeight) >= 600, italic: cs.fontStyle === 'italic',
+      color: c.hex, transparency: transp(c.a * op), charSpacing: cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) * tf.sc * PT * 10) / 10,
+      lineSpacing: Math.round(lh * PT * 10) / 10, underline: /underline/.test(deco) ? { style: 'sng' } : undefined, strike: /line-through/.test(deco) ? 'sngStrike' : undefined } });
+}
+const IMGC = new Map();
+function bitmap(u) {
+  /* o Drive recusa pedidos em excesso (429): espera e tenta de novo */
+  const baixar = async n => { const r = await fetch(u, { mode: 'cors', cache: 'force-cache' }); if (r.ok) return r.blob(); if (n < 5 && (r.status === 429 || r.status >= 500)) { await new Promise(ok => setTimeout(ok, 1500 * (n + 1))); return baixar(n + 1); } throw new Error(r.status); };
+  if (!IMGC.has(u)) IMGC.set(u, baixar(0).then(b => createImageBitmap(b)));
+  return IMGC.get(u);
+}
+/* recorta a imagem exatamente como aparece (cover/contain, zoom, posição, cantos e máscaras) */
+async function imgRaster(it) {
+  const el = it.el, cs = it.cs, u = el.currentSrc || el.src; let bmp; try { bmp = await bitmap(u); } catch { return null; }
+  const r = it.r, cl = it.clip, V = cl ? interRect(cl.box, r) : { ...r }; if (V.w < 1 || V.h < 1) return null;
+  const nw = bmp.width, nh = bmp.height, fit = cs.objectFit; let dw = r.w, dh = r.h;
+  if (fit === 'cover' || fit === 'contain') { const s = (fit === 'cover' ? Math.max : Math.min)(r.w / nw, r.h / nh); dw = nw * s; dh = nh * s; }
+  const pos = cs.objectPosition.split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : null);
+  const dx = r.x + (r.w - dw) * (pos[0] ?? .5), dy = r.y + (r.h - dh) * (pos[1] ?? .5);
+  const k = Math.min(1.6, 2200 / Math.max(V.w, V.h)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(V.w * k)); cv.height = Math.max(1, Math.round(V.h * k));
+  const ctx = cv.getContext('2d'); ctx.scale(k, k); ctx.translate(-V.x, -V.y);
+  let masc = false; const own = raio(cs, r);
+  ctx.save();
+  if (cl && cl.poly) { const pts = cl.poly.replace(/^polygon\(|\)$/g, '').split(',').map(p => p.trim().split(/\s+/).map((v, i) => v.endsWith('%') ? (i ? cl.pr.y + cl.pr.h * parseFloat(v) / 100 : cl.pr.x + cl.pr.w * parseFloat(v) / 100) : (i ? cl.pr.y : cl.pr.x) + parseFloat(v))); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip(); masc = true; }
+  const cr = cl && Math.abs(cl.box.x - cl.r.x) < 1 && Math.abs(cl.box.w - cl.r.w) < 1 ? raio(cl.cs, cl.r) : 0;
+  const rb = own ? { b: r, v: own } : cr ? { b: cl.r, v: cr } : null;
+  /* cantos redondos ou círculo do tamanho da área visível: a própria forma da imagem no PowerPoint faz o recorte (JPEG, arquivo menor) */
+  let forma = null;
+  if (rb && !masc && Math.abs(rb.b.x - V.x) < 1 && Math.abs(rb.b.y - V.y) < 1 && Math.abs(rb.b.w - V.w) < 1 && Math.abs(rb.b.h - V.h) < 1) forma = Math.abs(V.w - V.h) < 2 && rb.v >= V.w / 2 - .5 ? { t: 'ellipse' } : { t: 'roundRect', adj: Math.round(Math.min(.5, rb.v / Math.min(V.w, V.h)) * 100000) };
+  else if (rb) { ctx.beginPath(); ctx.roundRect(rb.b.x, rb.b.y, rb.b.w, rb.b.h, rb.v); ctx.clip(); masc = true; }
+  ctx.drawImage(bmp, dx, dy, dw, dh); ctx.restore();
+  const png = masc || /\.png($|\?)|^data:image\/png/i.test(u);
+  return { data: cv.toDataURL(png ? 'image/png' : 'image/jpeg', .88), forma, g: { x: V.x, y: V.y, w: V.w, h: V.h, rot: it.g.rot } };
+}
+/* desenhos em SVG (ícones, linhas do organograma, formas livres) viram PNG com as cores já resolvidas */
+async function svgRaster(it) {
+  const el = it.el, cl = el.cloneNode(true), src = [el, ...el.querySelectorAll('*')], dst = [cl, ...cl.querySelectorAll('*')];
+  const P = ['fill', 'stroke', 'stroke-width', 'opacity', 'fill-opacity', 'stroke-opacity', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray'];
+  src.forEach((n, i) => { const cs = getComputedStyle(n); P.forEach(p => dst[i].setAttribute(p, cs.getPropertyValue(p))); dst[i].removeAttribute('class'); });
+  cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); cl.setAttribute('width', it.g.w); cl.setAttribute('height', it.g.h); cl.removeAttribute('style'); cl.setAttribute('opacity', '1');
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  try { await img.decode(); } catch { return null; }
+  const k = Math.min(2, 3200 / Math.max(it.g.w, it.g.h)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(it.g.w * k)); cv.height = Math.max(1, Math.round(it.g.h * k));
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  return { data: cv.toDataURL('image/png'), g: it.g };
+}
+/* quadros exportados: Quem é quem? e Premiação têm o slide de suspense e o da revelação */
+function quadros() {
+  const Q = [];
+  sorted().forEach(s => {
+    if (['quem', 'premio'].includes(s.tipo)) { Q.push({ s, rv: false, fase: 'antes' }); Q.push({ s, rv: true, fase: 'revela' }); }
+    else Q.push({ s, rv: true });
+  });
+  return Q;
+}
+async function montarHost(html) {
+  let host = $('#xhost');
+  if (!host) { host = document.createElement('div'); host.id = 'xhost'; document.body.appendChild(host); }
+  host.innerHTML = html;
+  await Promise.all([...host.querySelectorAll('img')].map(i => i.decode().catch(() => { })));
+  await document.fonts.ready;
+  return host;
+}
+const tempo = (id, ms) => `<p:stCondLst><p:cond delay="${ms}"/></p:stCondLst>`;
+const alvo = sp => `<p:tgtEl><p:spTgt spid="${sp}"/></p:tgtEl>`;
+/* XML das animações (cada efeito começa sozinho, com o slide, no atraso que tem na tela cheia) */
+function timingXML(A) {
+  if (!A.length) return '';
+  let id = 4; const nid = () => ++id;
+  const visivel = sp => `<p:set><p:cBhvr><p:cTn id="${nid()}" dur="1" fill="hold">${tempo(0, 0)}</p:cTn>${alvo(sp)}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>`;
+  const fade = (sp, d) => `<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="${nid()}" dur="${d}"/>${alvo(sp)}</p:cBhvr></p:animEffect>`;
+  const anim = (sp, d, at, vals, extra = '') => `<p:anim calcmode="lin" valueType="num"><p:cBhvr additive="base"><p:cTn id="${nid()}" dur="${d}" fill="hold"${extra}/>${alvo(sp)}<p:attrNameLst><p:attrName>${at}</p:attrName></p:attrNameLst></p:cBhvr><p:tavLst>${vals.map(([tm, v]) => `<p:tav tm="${tm}"><p:val><p:strVal val="${v}"/></p:val></p:tav>`).join('')}</p:tavLst></p:anim>`;
+  const efeitos = A.map(a => {
+    const d = Math.round(a.dur * 1000), ms = Math.round(a.d * 1000);
+    if (a.t === 'drum') return `<p:par><p:cTn id="${nid()}" presetID="0" presetClass="path" presetSubtype="0" repeatCount="indefinite" fill="hold" grpId="0" nodeType="withEffect">${tempo(0, ms)}<p:childTnLst><p:animMotion origin="layout" path="M 0 0 L -0.0025 0 L 0.0025 0 L 0 0 E" pathEditMode="relative" ptsTypes=""><p:cBhvr><p:cTn id="${nid()}" dur="${d}" fill="hold"/>${alvo(a.sp)}<p:attrNameLst><p:attrName>ppt_x</p:attrName><p:attrName>ppt_y</p:attrName></p:attrNameLst></p:cBhvr></p:animMotion></p:childTnLst></p:cTn></p:par>`;
+    if (a.t === 'pop') return `<p:par><p:cTn id="${nid()}" presetID="53" presetClass="entr" presetSubtype="16" fill="hold" grpId="0" nodeType="withEffect">${tempo(0, ms)}<p:childTnLst>${visivel(a.sp)}${anim(a.sp, d, 'ppt_w', [[0, '#ppt_w*0.6'], [70000, '#ppt_w*1.08'], [100000, '#ppt_w']])}${anim(a.sp, d, 'ppt_h', [[0, '#ppt_h*0.6'], [70000, '#ppt_h*1.08'], [100000, '#ppt_h']])}${fade(a.sp, Math.round(d * .7))}</p:childTnLst></p:cTn></p:par>`;
+    return `<p:par><p:cTn id="${nid()}" presetID="42" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="withEffect">${tempo(0, ms)}<p:childTnLst>${visivel(a.sp)}${fade(a.sp, d)}${anim(a.sp, d, 'ppt_x', [[0, '#ppt_x'], [100000, '#ppt_x']], ' decel="100000"')}${anim(a.sp, d, 'ppt_y', [[0, '#ppt_y+0.029'], [100000, '#ppt_y']], ' decel="100000"')}</p:childTnLst></p:cTn></p:par>`;
+  }).join('');
+  const bld = [...new Set(A.filter(a => a.sp && a.tipo === 'tx').map(a => a.sp))].map(sp => `<p:bldP spid="${sp}" grpId="0" animBg="1"/>`).join('');
+  return `<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst><p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst><p:par><p:cTn id="4" fill="hold">${tempo(0, 0)}<p:childTnLst>${efeitos}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>${bld ? `<p:bldLst>${bld}</p:bldLst>` : ''}</p:timing>`;
+}
+let exportando = false;
+async function exportarPPTX() {
+  if (exportando) return; exportando = true;
+  const bt = $('#exppptx'); bt.disabled = true;
+  try {
+    note('Preparando o PPTX…');
+    await carregarJS('https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js');
+    await carregarJS('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');
+    const pptx = new window.PptxGenJS(); pptx.layout = 'LAYOUT_WIDE'; pptx.title = 'Reunião Final de Ano 2026'; pptx.company = 'Sotreq';
+    const Q = quadros(), meta = []; let falhas = 0;
+    for (let i = 0; i < Q.length; i++) {
+      const q = Q[i]; note(`Gerando o PPTX: slide ${i + 1} de ${Q.length}…`);
+      const host = await montarHost(slideHTML(q.s, q.rv)); const root = host.querySelector('.sl'); materializar(root);
+      const sl = pptx.addSlide(), bg = cor(getComputedStyle(root).backgroundColor); sl.background = { color: bg ? bg.hex : 'FFFFFF' };
+      const A = [], G = []; let n = 0;
+      const nome = (it, tipo) => { const nm = 'x' + (++n); if (it.anim) A.push({ ...it.anim, nome: nm, tipo }); return nm; };
+      const pos = g => ({ x: g.x * XK, y: g.y * XK, w: Math.max(.01, g.w * XK), h: Math.max(.01, g.h * XK), rotate: g.rot || undefined });
+      for (const it of coletar(root)) {
+        if (it.k === 'forma') {
+          const o = { ...pos(it.g), objectName: nome(it, 'sp'), fill: it.fill ? { color: it.fill.hex, transparency: transp(it.fill.a * it.op) } : { type: 'none' }, line: it.linha || { type: 'none' } };
+          if (it.forma === 'roundRect') o.rectRadius = Math.min(it.rr, Math.min(it.g.w, it.g.h) / 2) * XK;
+          if (it.sombra) o.shadow = it.sombra;
+          sl.addShape(it.forma === 'ellipse' ? pptx.ShapeType.ellipse : it.forma === 'roundRect' ? pptx.ShapeType.roundRect : pptx.ShapeType.rect, o);
+        } else if (it.k === 'texto') {
+          sl.addText(it.linhas.map((t, j) => ({ text: t, options: { breakLine: j < it.linhas.length - 1 } })), { ...pos(it.g), ...it.o, margin: 0, align: it.al, valign: 'top', wrap: !!it.g.rot, fit: 'none', objectName: nome(it, 'tx') });
+        } else {
+          const im = it.k === 'img' ? await imgRaster(it) : await svgRaster(it);
+          if (!im) { falhas++; continue; }
+          const nm = nome(it, 'pic'); if (im.forma) G.push({ nome: nm, ...im.forma });
+          sl.addImage({ data: im.data, ...pos(im.g), transparency: it.op < .99 ? transp(it.op) : undefined, objectName: nm });
+        }
+      }
+      if (q.s.notas && q.fase !== 'antes') sl.addNotes(String(q.s.notas));
+      const som = q.s.tipo === 'premio' ? (q.fase === 'antes' ? 'rufar' : 'aplausos') : '';
+      meta.push({ A, G, som, trans: i > 0 && q.fase !== 'revela' });
+    }
+    $('#xhost').remove();
+    note('Juntando transições, animações e sons…');
+    const zip = await window.JSZip.loadAsync(await pptx.write({ outputType: 'arraybuffer' }));
+    const sons = { rufar: 'audio/rufar-pptx.wav', aplausos: 'audio/aplausos-pptx.wav' }, usados = new Set(meta.map(m => m.som).filter(Boolean));
+    for (const k of usados) zip.file(`ppt/media/${k}.wav`, await (await fetch(sons[k])).arrayBuffer());
+    if (usados.size) { const ct = await zip.file('[Content_Types].xml').async('string'); if (!/Extension="wav"/.test(ct)) zip.file('[Content_Types].xml', ct.replace('<Default Extension="xml"', '<Default Extension="wav" ContentType="audio/wav"/><Default Extension="xml"')); }
+    let tocando = false;
+    for (let i = 0; i < meta.length; i++) {
+      const m = meta[i], f = `ppt/slides/slide${i + 1}.xml`, fr = `ppt/slides/_rels/slide${i + 1}.xml.rels`;
+      let xml = await zip.file(f).async('string');
+      const ids = {}; xml.replace(/<p:cNvPr id="(\d+)" name="(x\d+)"/g, (_, id, nm) => { ids[nm] = id; });
+      m.A.forEach(a => { a.sp = ids[a.nome]; });
+      m.G.forEach(g => { const i0 = xml.indexOf(`name="${g.nome}"`), alvoG = '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>', j = xml.indexOf(alvoG, i0); if (i0 < 0 || j < 0) return;
+        xml = xml.slice(0, j) + (g.t === 'ellipse' ? '<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>' : `<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ${g.adj}"/></a:avLst></a:prstGeom>`) + xml.slice(j + alvoG.length); });
+      let snd = '';
+      if (m.som) {
+        let rels = await zip.file(fr).async('string'); const rid = 'rIdSom1';
+        rels = rels.replace('</Relationships>', `<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/audio" Target="../media/${m.som}.wav"/></Relationships>`); zip.file(fr, rels);
+        snd = `<p:sndAc><p:stSnd${m.som === 'rufar' ? ' loop="1"' : ''}><p:snd r:embed="${rid}" name="${m.som}.wav"/></p:stSnd></p:sndAc>`; tocando = true;
+      } else if (tocando) { snd = '<p:sndAc><p:endSnd/></p:sndAc>'; tocando = false; }
+      const tr = m.trans || snd ? `<p:transition spd="fast">${m.trans ? '<p:fade/>' : ''}${snd}</p:transition>` : '';
+      xml = xml.replace('</p:sld>', tr + timingXML(m.A.filter(a => a.sp)) + '</p:sld>');
+      zip.file(f, xml);
+    }
+    /* pacote sem entradas de pasta e com [Content_Types].xml primeiro (o OneDrive e o PowerPoint on-line recusam o contrário) */
+    const zf = new window.JSZip(), nomes = Object.keys(zip.files).filter(k => !zip.files[k].dir).sort((x, y) => (y === '[Content_Types].xml') - (x === '[Content_Types].xml'));
+    for (const k of nomes) zf.file(k, await zip.files[k].async('uint8array'), { createFolders: false });
+    const blob = await zf.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', compression: 'DEFLATE' });
+    const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'Reuniao_Final_de_Ano_2026.pptx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    note(falhas ? `PPTX gerado. ${falhas} imagem(ns) não puderam ser lidas e ficaram de fora.` : 'PPTX gerado.');
+  } catch (e) { console.error(e); note('Não foi possível gerar o PPTX: ' + (e && e.message || e)); const h = $('#xhost'); if (h) h.remove(); }
+  finally { exportando = false; bt.disabled = false; }
+}
+/* PDF: um slide por página, já revelado, pela janela de impressão do navegador (Salvar como PDF) */
+async function exportarPDF() {
+  note('Preparando o PDF…');
+  let box = $('#printbox'); if (!box) { box = document.createElement('div'); box.id = 'printbox'; document.body.appendChild(box); }
+  box.innerHTML = sorted().map(s => `<div class="pg">${slideHTML(s, true)}</div>`).join('');
+  await Promise.all([...box.querySelectorAll('img')].map(i => i.decode().catch(() => { })));
+  await document.fonts.ready; note('');
+  const tt = document.title; document.title = 'Reuniao_Final_de_Ano_2026';
+  addEventListener('afterprint', () => { box.innerHTML = ''; document.title = tt; }, { once: true });
+  print();
+}
+$('#exppptx').addEventListener('click', exportarPPTX);
+$('#exppdf').addEventListener('click', exportarPDF);
 
 /* ================= ACESSO POR SENHA =================
    Filtro feito no navegador: impede o acesso casual, mas os dados continuam vindo da planilha para todos. */
